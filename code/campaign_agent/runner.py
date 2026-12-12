@@ -16,6 +16,7 @@ from pathlib import Path
 from .agent import CaseAgent
 from .models import CaseFacts
 from .output import OUTPUT_COLUMNS, to_csv_row, validate_row
+from .test_requirements import check_test_proposals, derive_test_requirement
 from .trace import CaseTrace, ModelUsage
 
 
@@ -41,8 +42,14 @@ def run_all(agent: CaseAgent, cases: list[CaseFacts], run_dir: Path, workers: in
         if path.exists() and not fresh:
             saved = json.loads(path.read_text(encoding="utf-8"))
             if saved.get("mode") == mode:
-                results[case.case_id] = (saved["row"], load_trace(saved["trace"]))
-                continue
+                row = saved["row"]
+                # Offline diagnostics can keep fallbacks. A model-backed run can
+                # repair a previously accepted plan that omitted a required test.
+                if mode == "offline" or not check_test_proposals(
+                    derive_test_requirement(case, agent.store.for_case(case)), json.loads(row["comparisons_json"])
+                ):
+                    results[case.case_id] = (row, load_trace(saved["trace"]))
+                    continue
         todo.append(case)
     progress(f"{len(results)} case(s) reused from {run_dir}, {len(todo)} to run")
 

@@ -14,6 +14,7 @@ from campaign_agent.case_file import limit_in_force
 from campaign_agent.evidence import EvidenceStore
 from campaign_agent.models import CaseFacts, Record
 from campaign_agent.output import JSON_COLUMNS, OUTPUT_COLUMNS, validate_row
+from campaign_agent.test_requirements import check_test_proposals
 
 
 def validate_submission(path: Path, cases: list[CaseFacts]) -> list[str]:
@@ -112,7 +113,10 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
             warns.append(f"no delivery or outcome report cited for funded pair {pair}")
     checks["evidence_grounded"] = not hidden and not unknown
 
-    # comparisons: real tests and arms; test arithmetic
+    # comparisons: required proposals, real test arms, and test arithmetic
+    proposal_issues = check_test_proposals(ctx.test_requirement, cells["comparisons_json"])
+    fails.extend(proposal_issues)
+    checks["test_proposal_complete"] = not proposal_issues
     for comp in cells["comparisons_json"]:
         if comp.get("status") == "analyzed":
             test = ctx.tests.get(comp.get("comparison_id"))
@@ -121,8 +125,6 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
             elif set(comp.get("arms") or []) - {a["arm_id"] for a in test["arms"]}:
                 fails.append(f"comparison {test['comparison_id']} lists arms that do not exist")
         elif comp.get("status") == "proposed":
-            if not comp.get("decision_rule"):
-                fails.append("proposed comparison has no decision rule")
             est, avail = comp.get("estimated_cost_usd"), comp.get("available_for_test_usd")
             if avail is not None and Decimal(str(avail)) != case.budget_usd - total:
                 warns.append(f"available_for_test_usd {avail} differs from budget minus rollout {case.budget_usd - total}")

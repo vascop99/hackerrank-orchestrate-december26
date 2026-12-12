@@ -65,6 +65,10 @@ Code checks `condition_check` against the latest visible snapshot. It also compu
 proposed comparison. Put `result_needed_by` only when the request states a date for the result. Leave
 unknown prices null.
 
+The case file's `test_requirement` is derived from the client's question. A required test, or a
+conditional test whose condition is met, needs a proposed comparison even if it is over budget.
+Code uses this requirement when reviewing the plan and returns a revision error if the proposal is missing.
+
 ## `asks`
 
 Every distinct thing the question asks for, each with the output field that answers it:

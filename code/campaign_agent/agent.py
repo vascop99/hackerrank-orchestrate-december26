@@ -25,6 +25,7 @@ from .metrics import latest_snapshot, money, pair_metrics, snapshot_status
 from .models import Allocation, CaseEvidence, CaseFacts, CaseSpec, Plan, Record
 from .output import to_csv_row, validate_row
 from .skills import SKILLS, read_skill, system_prompt
+from .test_requirements import check_test_proposals, derive_test_requirement
 from .trace import CaseTrace
 
 MAX_TURNS = 14
@@ -91,6 +92,7 @@ class CaseContext:
     def __init__(self, store: EvidenceStore, facts: CaseFacts):
         self.facts = facts
         self.evidence: CaseEvidence = store.for_case(facts)
+        self.test_requirement = derive_test_requirement(facts, self.evidence)
         self.file = json.loads(json.dumps(build_case_file(store, facts), default=_json_default))
         self.metrics: list[Record] = pair_metrics(facts, self.evidence)  # Decimal-valued, for the optimizer
         self.as_of = facts.as_of.isoformat()
@@ -282,7 +284,7 @@ def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], l
     spec = payload.get("test_spec") or {}
     condition_met = None
     check = spec.get("condition_check") or {}
-    if check.get("ad_variant_id"):
+    if ctx.test_requirement.mode != "conditional" and check.get("ad_variant_id"):
         snaps = ctx.latest(check["ad_variant_id"], check.get("scope_id") or "")
         if not snaps:
             errors.append(f"test_spec.condition_check: no delivery for {check['ad_variant_id']} in {check.get('scope_id')}")
@@ -311,10 +313,6 @@ def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], l
             if not (comp.get("finding") or "").strip():
                 errors.append("comparisons: an analyzed test needs a finding")
         elif status == "proposed":
-            if comp.get("comparison_id") is not None:
-                errors.append("comparisons: a proposed test has comparison_id null")
-            if not (comp.get("decision_rule") or "").strip():
-                errors.append("comparisons: a proposed test needs a decision_rule")
             if condition_met is False:
                 errors.append("comparisons: the test condition in test_spec is not met, so do not propose the test")
             comp = dict(comp)
@@ -338,6 +336,7 @@ def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], l
         else:
             errors.append(f"comparisons: status must be 'analyzed' or 'proposed', got {status!r}")
         comparisons.append(comp)
+    errors.extend(check_test_proposals(ctx.test_requirement, comparisons))
 
     rationale = " ".join((payload.get("rationale") or "").split())
     if not rationale:
@@ -432,7 +431,8 @@ class CaseAgent:
                 media[ad_id] = {"media_path": ad["media_path"], "notes_cached": notes is not None,
                                 **({"kind": notes.get("kind"), "summary": notes.get("summary"),
                                     "duration_s": notes.get("duration_s")} if notes else {})}
-        payload = dict(f, brief_knowledge=brief_knowledge, media_index=media)
+        payload = dict(f, brief_knowledge=brief_knowledge, media_index=media,
+                       test_requirement=asdict(ctx.test_requirement))
         return ("Here is the case file for one client request. Answer the request in `request.question` and finish by "
                 "calling submit_plan.\n\n<case_file>\n" + json.dumps(payload, ensure_ascii=False, separators=(",", ":"),
                                                                    default=_json_default) + "\n</case_file>")
@@ -441,6 +441,7 @@ class CaseAgent:
         trace = CaseTrace(facts.case_id)
         trace.record("request", facts=asdict(facts))
         ctx = CaseContext(self.store, facts)
+        trace.record("test_requirement", **asdict(ctx.test_requirement))
         trace.record("evidence", case_file_chars=len(json.dumps(ctx.file, default=_json_default)),
                      baseline=[{"ad_id": a, "scope_id": s, "amount_usd": v} for (a, s), v in ctx.baseline.items()],
                      after_cutoff=sorted(ctx.hidden_ids))
