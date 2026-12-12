@@ -65,3 +65,5 @@ The [Copilot sample request `case_637`](../dataset/sample_marketing_requests.csv
 | Inspect or revise an ad | A creative task with the variant or scope selector, the element to inspect, and the evidence detail requested. |
 
 For proposed tests, distinguish a request to design a test from an explicit instruction to reserve funds for it. If the request gives prices, compare both arms and fees with the post-rollout balance. In the submitted CSV, `unallocated_budget_usd` is always the case budget minus rollout allocations. See the [challenge’s test rules](../problem_statement.md#when-to-use-an-ab-comparison) and [JSON field guide](../dataset/output_json.md).
+
+Use the [allocation input contract](README.md#allocation-inputs-and-assumptions) for rollout rules consumed by the deterministic solver. For example, an explicit test reservation uses `test.budget_policy: reserve` and `test.reserve_usd`, while a proposal assessed after rollout uses `evaluate_after_rollout`.
