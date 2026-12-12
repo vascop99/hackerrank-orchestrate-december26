@@ -15,6 +15,7 @@ import math
 import operator
 from dataclasses import asdict
 from decimal import Decimal, InvalidOperation
+from subprocess import SubprocessError
 
 from .allocation import choose_allocations
 from .case_file import _json_default, build_case_file
@@ -538,10 +539,15 @@ class CaseAgent:
                 return "No cached notes for this media yet. Use view_media to look at it."
             return json.dumps({"ad_id": ad["ad_id"], "media_path": ad["media_path"], **notes}, ensure_ascii=False)
         if name == "view_media":
+            if not getattr(self.llm, "supports_images", True):
+                raise ToolError("This model cannot inspect images. Use deepseek-flash or cached media notes")
             source = self.store.root / ad["media_path"]
             if source.suffix.lower() != ".mp4":
                 return [{"type": "text", "text": f"{ad['ad_id']} image {ad['media_path']}"}, image_block(image_bytes(source))]
-            frames = video_frames(source, self.cache.frames_dir(ad["media_path"]))
+            try:
+                frames = video_frames(source, self.cache.frames_dir(ad["media_path"]))
+            except (OSError, RuntimeError, SubprocessError) as error:
+                raise ToolError(f"Could not sample video frames: {error}") from error
             seconds = (args.get("seconds") or list(range(min(len(frames), MAX_FRAMES_PER_CALL))))[:MAX_FRAMES_PER_CALL]
             content = [{"type": "text", "text": f"{ad['ad_id']} video, {len(frames)} s long"}]
             for s in seconds:

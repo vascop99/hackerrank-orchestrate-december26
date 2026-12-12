@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from functools import partial
@@ -15,7 +16,7 @@ from campaign_agent.trace import write_traces, write_usage_report
 from campaign_agent.workflow import evidence_summary, run_cases
 from campaign_agent.agent import CaseAgent
 from campaign_agent.knowledge import KnowledgeCache
-from campaign_agent.llm import DEFAULT_EFFORT, DEFAULT_MODEL, LLMClient
+from campaign_agent.llm import DEFAULT_EFFORT, PROVIDER_MODELS, LLMClient, default_model
 from campaign_agent.runner import append_phase0_usage, phase0_traces, run_all, write_rows
 from campaign_agent.trace import CaseTrace
 from evaluation.main import evaluate_case, validate_submission, write_evaluation
@@ -50,9 +51,11 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--out", type=Path, default=CODE_ROOT / "evaluation" / "evaluation.md")
 
     model = argparse.ArgumentParser(add_help=False)
-    model.add_argument("--model", default=DEFAULT_MODEL, help="Claude model ID (env CAMPAIGN_AGENT_MODEL)")
+    model.add_argument("--provider", choices=list(PROVIDER_MODELS),
+                       default=os.environ.get("CAMPAIGN_AGENT_PROVIDER", "anthropic"))
+    model.add_argument("--model", help="Model ID, defaulting to the selected provider (env CAMPAIGN_AGENT_MODEL)")
     model.add_argument("--effort", default=DEFAULT_EFFORT, choices=["low", "medium", "high", "xhigh", "max"])
-    model.add_argument("--knowledge", type=Path, default=REPO_ROOT / "knowledge_cache")
+    model.add_argument("--knowledge", type=Path, help="Override the provider's knowledge cache directory")
 
     prepare = commands.add_parser("prepare-knowledge", parents=[common, model],
                                   help="Phase 0: digest every brief and media file once (cached, idempotent)")
@@ -63,7 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--workers", type=int, default=4)
     run.add_argument("--case-id", action="append", help="Limit to this case ID, repeatable")
     run.add_argument("--offline", action="store_true", help="No model: deterministic fallback plans")
-    run.add_argument("--run-dir", type=Path, help="Per-case results for resuming (default agent_runs/<model or offline>)")
+    run.add_argument("--run-dir", type=Path, help="Override the per-provider directory for saved case results")
     run.add_argument("--fresh", action="store_true", help="Ignore saved per-case results")
     run.add_argument("--output", type=Path, default=REPO_ROOT / "output.csv")
     run.add_argument("--traces", type=Path, default=CODE_ROOT / "evaluation" / "scored_traces.jsonl")
@@ -137,15 +140,26 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(run_cases(partial(inspect_case, store), cases, args.workers), indent=2))
             return 0
 
+        if args.provider not in PROVIDER_MODELS:
+            raise ValueError(f"Unsupported model provider: {args.provider}")
+        model_id = args.model or default_model(args.provider)
+        default_knowledge = REPO_ROOT / "knowledge_cache"
+        if args.provider != "anthropic":
+            default_knowledge /= args.provider
+        knowledge_path = args.knowledge or default_knowledge
+        cache = KnowledgeCache(knowledge_path, args.dataset)
         if args.command == "prepare-knowledge":
-            cache = KnowledgeCache(args.knowledge, args.dataset)
             if args.status:
-                state = cache.status(store, args.model)
+                state = cache.status(store, model_id)
                 print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in state.items()}))
                 return 0
+            llm = LLMClient(model=model_id, effort=args.effort, provider=args.provider)
+            llm.check_configuration()
+            if not llm.supports_images:
+                raise ValueError("Knowledge preparation needs an image-capable model. Use --model deepseek-flash")
             trace = CaseTrace("phase0")
-            result = cache.prepare(store, LLMClient(model=args.model, effort=args.effort), args.workers, trace)
-            append_phase0_usage(args.knowledge, trace)
+            result = cache.prepare(store, llm, args.workers, trace)
+            append_phase0_usage(knowledge_path, trace)
             print(json.dumps(result, indent=1))
             return 1 if result["failed"] else 0
 
@@ -155,19 +169,22 @@ def main(argv: list[str] | None = None) -> int:
             if missing:
                 raise ValueError(f"Unknown case IDs: {', '.join(sorted(missing))}")
             cases = [case for case in cases if case.case_id in args.case_id]
-        mode = "offline" if args.offline else f"{args.model}:{args.effort}"
+        mode = "offline" if args.offline else f"{model_id}:{args.effort}"
+        if not args.offline and args.provider != "anthropic":
+            mode = f"{args.provider}:{mode}"
         run_dir = args.run_dir or REPO_ROOT / "agent_runs" / mode.replace(":", "_")
-        cache = KnowledgeCache(args.knowledge, args.dataset)
+        llm = None
         if not args.offline:
-            state = cache.status(store, args.model)
+            llm = LLMClient(model=model_id, effort=args.effort, provider=args.provider)
+            llm.check_configuration()
+            state = cache.status(store, model_id)
             if state["briefs_stale"] or state["media_stale"]:
                 print(f"Note: knowledge cache incomplete ({len(state['briefs_stale'])} briefs, "
                       f"{len(state['media_stale'])} media missing); run prepare-knowledge first for best results.")
-        llm = None if args.offline else LLMClient(model=args.model, effort=args.effort)
         rows, traces = run_all(CaseAgent(store, cache, llm), cases, run_dir, args.workers, mode, args.fresh)
         write_rows(args.output, cases, rows)
         write_traces(args.traces, traces)
-        write_usage_report(args.usage_report, phase0_traces(args.knowledge) + traces)
+        write_usage_report(args.usage_report, phase0_traces(knowledge_path) + traces)
         print(f"Wrote {len(rows)} plans to {args.output}")
         return 0
     except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError, RuntimeError) as error:

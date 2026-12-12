@@ -21,6 +21,7 @@ import shutil
 import sqlite3
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 from .evidence import EvidenceStore
@@ -135,7 +136,7 @@ class KnowledgeCache:
 
     def media_sources(self) -> list[str]:
         uri = (self.dataset / "ads.sqlite").as_uri() + "?mode=ro"
-        with sqlite3.connect(uri, uri=True) as con:
+        with closing(sqlite3.connect(uri, uri=True)) as con:
             paths = {row[0] for row in con.execute("SELECT media_path FROM ads WHERE media_path IS NOT NULL AND media_path <> ''")}
         return sorted(p for p in paths if (self.dataset / p).is_file())
 
@@ -144,10 +145,11 @@ class KnowledgeCache:
         brief_v, media_v = version(KNOWLEDGE_PROMPTS["brief"]), version(KNOWLEDGE_PROMPTS["media"])
         stale_briefs = [cid for cid, text in store.briefs.items()
                         if not self._fresh(self.brief_path(cid), self._key(text.encode(), brief_v, model))]
-        stale_media = [m for m in self.media_sources() if (self.dataset / m).exists()
+        media_sources = self.media_sources()
+        stale_media = [m for m in media_sources if (self.dataset / m).exists()
                        and not self._fresh(self.media_path(m), self._key((self.dataset / m).read_bytes(), media_v, model))]
         return {"briefs_total": len(store.briefs), "briefs_stale": stale_briefs,
-                "media_total": len(self.media_sources()), "media_stale": stale_media}
+                "media_total": len(media_sources), "media_stale": stale_media}
 
     @staticmethod
     def _key(source: bytes, prompt_version: str, model: str) -> str:

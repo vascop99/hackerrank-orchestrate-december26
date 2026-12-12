@@ -1,13 +1,13 @@
-# Campaign planning agent scaffold
+# Campaign planning agent
 
-This scaffold uses Python 3.10+ and the standard library. Run the following from the challenge repository root.
+Use Python 3.10+ and run the following from the challenge repository root. See the provider setup below for model-backed runs.
 
 ```bash
 python3 code/main.py inspect --requests dataset/sample_marketing_requests.csv --case-id case_01 --case-id case_637
 python3 code/main.py validate --requests dataset/sample_marketing_requests.csv dataset/sample_output.csv
 ```
 
-`inspect` reads request facts and reports the visible evidence counts per case. It opens SQLite inputs read-only. `validate` checks case coverage, the published CSV shape, and budget arithmetic. The full case evaluator still needs evidence, reasoning, and decision checks.
+`inspect` reads request facts and reports the visible evidence counts per case. It opens SQLite inputs read-only. `validate` checks case coverage, the published CSV shape, and budget arithmetic. Use `evaluate` to audit plans and traces.
 
 ## Implementation map
 
@@ -27,7 +27,7 @@ python3 code/main.py validate --requests dataset/sample_marketing_requests.csv d
 | `campaign_agent/output.py`, `campaign_agent/trace.py` | CSV, trace, and usage-report formats. |
 | `evaluation/main.py` | Output validation and the extension point for a scored-case verdict. |
 
-The unfinished stages raise `NotImplementedError` with their stage names. The allocation stage can run independently with hand-authored `CaseSpec` and metric inputs. The full pipeline still needs normalization, metric calculation, comparison and creative analysis, plan generation, and review. The evidence store currently retrieves the records attached to the case and exposes an ad lookup. Add targeted lookups for peer deliveries or related arms as needed. Record model calls and token usage on the case trace when provider integration is added.
+The allocation stage can run independently with hand-authored `CaseSpec` and metric inputs. See [the active model-backed pipeline](#the-agent-one-model-assisted-agent-per-case) below for the orchestration used by `run`.
 
 ## Allocation inputs and assumptions
 
@@ -46,7 +46,7 @@ Run the allocation tests from `code/`:
 python3 -B -m unittest discover -s tests -v
 ```
 
-## The agent (one Claude agent per case)
+## The agent (one model-assisted agent per case)
 
 The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `workflow.py`
 (`normalization`, `comparisons`, `creative`, `planning`, `review`) are not used by `run`.
@@ -56,10 +56,12 @@ The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `wo
 | `campaign_agent/case_file.py` | Builds the per-case JSON "case file" from every table: all records visible at `as_of`, the IDs of later records (`after_cutoff`, values withheld), other campaign ads, peer benchmarks, and computed pair/arm metrics with the baseline allocation. |
 | `skills/*.md`, `campaign_agent/skills.py` | The agent's playbooks: `agent_core.md` (system prompt), `question_families`, `allocation_constraints`, `comparisons`, `creative`, `write_plan`, and the team's `skills.md` as `normalize_request`. `knowledge_*.md` are the Phase-0 prompts. |
 | `campaign_agent/knowledge.py` | Phase 0. Reads every brief and media file once and caches a JSON digest under `knowledge_cache/`, keyed by source hash, prompt version and model. Video frames are sampled at 1 fps with GStreamer. |
-| `campaign_agent/llm.py` | Anthropic SDK client: prompt caching, server-side refusal fallback, and token and cost accounting. |
+| `campaign_agent/llm.py` | Anthropic SDK and DeepSeek Messages clients, with per-provider token and cost accounting. |
 | `campaign_agent/agent.py` | The per-case tool loop (`read_skill`, `get_media_notes`, `view_media`, `run_allocation`, `calculate`, `submit_plan`). Code computes allocations, decision metrics and test-budget fields and validates every ID. A deterministic fallback plan is used if the model fails. |
 | `campaign_agent/runner.py` | Runs cases in parallel and saves each finished case under `agent_runs/`, so a rerun resumes without paying again. |
 | `evaluation/main.py` | Code-only verdict per case (PASS/WARN/FAIL) from the row, the trace and the raw dataset. |
+
+### Run with Anthropic
 
 ```bash
 pip install anthropic                     # needs Python 3.10+
@@ -75,8 +77,33 @@ python3 code/main.py run --workers 4                                # 500 scored
 python3 code/main.py evaluate output.csv                            # -> evaluation/evaluation.md
 ```
 
-Use `--model` and `--effort` to choose the model (default `claude-opus-5-5`, effort `medium`; env
-`CAMPAIGN_AGENT_MODEL`/`CAMPAIGN_AGENT_EFFORT`). Use `--offline` for deterministic plans without a model.
+### Run with DeepSeek
+
+Set `DEEPSEEK_API_KEY` in your shell and select `--provider deepseek`. The DeepSeek path uses Python's
+standard library and calls DeepSeek's [Messages endpoint](https://api-docs.deepseek.com/api/create-message/).
+Start with the Copilot case, which exercises test proposal generation using copy and metrics.
+
+```bash
+live_dir=$(mktemp -d)
+python3 code/main.py run --provider deepseek --model deepseek-flash \
+    --requests dataset/sample_marketing_requests.csv --case-id case_637 --workers 1 \
+    --run-dir "$live_dir/runs" --knowledge "$live_dir/knowledge" --output "$live_dir/output.csv" \
+    --traces "$live_dir/traces.jsonl" --usage-report "$live_dir/usage.md"
+```
+
+The runner reports `agent` when a model-written plan passes review. In this case, look for a $50
+proposed test with $30 available and `fits_budget: false`. A `fallback` result signals that the live
+loop failed to produce an acceptable plan. Inspect the trace for error and review events.
+
+`deepseek-flash` supports [image input](https://api-docs.deepseek.com/guides/vision/) and can inspect
+images or video frames through the existing tools. Video frame extraction still uses GStreamer.
+To prepare the DeepSeek brief and media cache, use `python3 code/main.py prepare-knowledge --provider deepseek`.
+This is optional for the text-focused smoke test and makes model calls for each missing item. The usage
+report estimates DeepSeek cost at its published [peak rates](https://api-docs.deepseek.com/quick_start/pricing/).
+
+Use `--model` and `--effort` to choose the model for either provider. Environment defaults are
+`CAMPAIGN_AGENT_PROVIDER`, `CAMPAIGN_AGENT_MODEL`, and `CAMPAIGN_AGENT_EFFORT`. Use `--offline` to run
+deterministic fallback plans without credentials.
 Checks: `python3 code/tests/compare_samples.py` (metrics and allocation against the worked answers),
 `python3 code/tests/audit_case_files.py` (case files against independent SQL) and
 `python3 code/tests/test_agent_tools.py` (tools, review and loop with a scripted fake model).
