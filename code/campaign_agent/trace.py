@@ -15,6 +15,9 @@ class ModelUsage:
     input_tokens: int
     output_tokens: int
     estimated_cost_usd: Decimal
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
+    purpose: str = ""
 
 
 @dataclass
@@ -41,25 +44,30 @@ def write_usage_report(path: Path, traces: list[CaseTrace]) -> None:
             groups.setdefault((call.provider, call.model), []).append(call)
 
     lines.extend([
-        "| Provider | Model | Calls | Input tokens | Output tokens | Estimated USD |",
-        "| --- | --- | ---: | ---: | ---: | ---: |",
+        "| Provider | Model | Calls | Input tokens | Cache write | Cache read | Output tokens | Estimated USD |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
-    total_calls = total_input = total_output = 0
+    total_calls = total_input = total_output = total_write = total_read = 0
     total_cost = Decimal(0)
     for (provider, model), calls in sorted(groups.items()):
         input_tokens = sum(call.input_tokens for call in calls)
         output_tokens = sum(call.output_tokens for call in calls)
-        cost = sum(call.estimated_cost_usd for call in calls)
-        lines.append(f"| {provider} | {model} | {len(calls)} | {input_tokens} | {output_tokens} | {cost} |")
+        cost = sum((call.estimated_cost_usd for call in calls), Decimal(0))
+        write = sum(call.cache_creation_input_tokens for call in calls)
+        read = sum(call.cache_read_input_tokens for call in calls)
+        lines.append(f"| {provider} | {model} | {len(calls)} | {input_tokens} | {write} | {read} | {output_tokens} | {cost} |")
+        total_write += write
+        total_read += read
         total_calls += len(calls)
         total_input += input_tokens
         total_output += output_tokens
         total_cost += cost
-    total_tokens = total_input + total_output
+    total_tokens = total_input + total_output + total_write + total_read
     lines.extend([
-        f"| **Total** | | {total_calls} | {total_input} | {total_output} | {total_cost} |",
+        f"| **Total** | | {total_calls} | {total_input} | {total_write} | {total_read} | {total_output} | {total_cost} |",
         "",
-        f"Total tokens: {total_tokens}",
+        f"Total tokens: {total_tokens} "
+        f"(uncached input {total_input}, cache write {total_write}, cache read {total_read}, output {total_output})",
     ])
     if traces:
         lines.append(f"Average tokens per request: {Decimal(total_tokens) / len(traces):.2f}")

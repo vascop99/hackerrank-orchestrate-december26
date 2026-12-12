@@ -7,12 +7,18 @@ import sys
 from functools import partial
 from pathlib import Path
 
+from campaign_agent.case_file import build_case_file, write_case_file
 from campaign_agent.evidence import EvidenceStore
 from campaign_agent.models import CaseFacts, read_requests
 from campaign_agent.output import write_plans
 from campaign_agent.trace import write_traces, write_usage_report
-from campaign_agent.workflow import evidence_summary, run_case, run_cases
-from evaluation.main import validate_submission
+from campaign_agent.workflow import evidence_summary, run_cases
+from campaign_agent.agent import CaseAgent
+from campaign_agent.knowledge import KnowledgeCache
+from campaign_agent.llm import DEFAULT_EFFORT, DEFAULT_MODEL, LLMClient
+from campaign_agent.runner import append_phase0_usage, phase0_traces, run_all, write_rows
+from campaign_agent.trace import CaseTrace
+from evaluation.main import evaluate_case, validate_submission, write_evaluation
 
 
 CODE_ROOT = Path(__file__).resolve().parent
@@ -30,11 +36,35 @@ def build_parser() -> argparse.ArgumentParser:
     inspect.add_argument("--case-id", action="append", help="Limit inspection to this case ID, repeatable")
     inspect.add_argument("--workers", type=int, default=4)
 
+    build = commands.add_parser("build-cases", parents=[common], help="Write one as_of-filtered case file per request")
+    build.add_argument("--out", type=Path, default=REPO_ROOT / "case_files")
+    build.add_argument("--case-id", action="append", help="Limit to this case ID, repeatable")
+
     validate = commands.add_parser("validate", parents=[common], help="Validate an existing CSV's output contract")
     validate.add_argument("csv", type=Path)
 
-    run = commands.add_parser("run", parents=[common], help="Generate plans with the implemented agent stages")
+    evaluate = commands.add_parser("evaluate", parents=[common], help="Code-only verdict per case -> evaluation.md")
+    evaluate.add_argument("csv", type=Path)
+    evaluate.add_argument("--traces", type=Path, default=CODE_ROOT / "evaluation" / "scored_traces.jsonl")
+    evaluate.add_argument("--expected", type=Path, help="Worked answers to compare with (e.g. dataset/sample_output.csv)")
+    evaluate.add_argument("--out", type=Path, default=CODE_ROOT / "evaluation" / "evaluation.md")
+
+    model = argparse.ArgumentParser(add_help=False)
+    model.add_argument("--model", default=DEFAULT_MODEL, help="Claude model ID (env CAMPAIGN_AGENT_MODEL)")
+    model.add_argument("--effort", default=DEFAULT_EFFORT, choices=["low", "medium", "high", "xhigh", "max"])
+    model.add_argument("--knowledge", type=Path, default=REPO_ROOT / "knowledge_cache")
+
+    prepare = commands.add_parser("prepare-knowledge", parents=[common, model],
+                                  help="Phase 0: digest every brief and media file once (cached, idempotent)")
+    prepare.add_argument("--workers", type=int, default=4)
+    prepare.add_argument("--status", action="store_true", help="Only report what is missing; no model calls")
+
+    run = commands.add_parser("run", parents=[common, model], help="Run one agent per case and write output.csv")
     run.add_argument("--workers", type=int, default=4)
+    run.add_argument("--case-id", action="append", help="Limit to this case ID, repeatable")
+    run.add_argument("--offline", action="store_true", help="No model: deterministic fallback plans")
+    run.add_argument("--run-dir", type=Path, help="Per-case results for resuming (default agent_runs/<model or offline>)")
+    run.add_argument("--fresh", action="store_true", help="Ignore saved per-case results")
     run.add_argument("--output", type=Path, default=REPO_ROOT / "output.csv")
     run.add_argument("--traces", type=Path, default=CODE_ROOT / "evaluation" / "scored_traces.jsonl")
     run.add_argument("--usage-report", type=Path, default=CODE_ROOT / "evaluation" / "usage_report.md")
@@ -71,6 +101,33 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         store = EvidenceStore(args.dataset)
+        if args.command == "evaluate":
+            import csv as _csv
+            rows = {r["case_id"]: r for r in _csv.DictReader(args.csv.open(encoding="utf-8", newline=""))}
+            traces = {}
+            if args.traces.exists():
+                for line in args.traces.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        t = json.loads(line)
+                        traces[t["case_id"]] = t
+            expected = {r["case_id"]: r for r in _csv.DictReader(args.expected.open(encoding="utf-8"))} if args.expected else {}
+            missing = [c.case_id for c in cases if c.case_id not in rows]
+            if missing:
+                raise ValueError(f"{len(missing)} case(s) missing from {args.csv}")
+            results = [evaluate_case(c, rows[c.case_id], traces.get(c.case_id), args.dataset, store, expected.get(c.case_id))
+                       for c in cases]
+            write_evaluation(args.out, results, f"{args.csv.name} ({len(results)} cases)")
+            summary = {v: sum(r["verdict"] == v for r in results) for v in ("PASS", "WARN", "FAIL")}
+            print(f"Wrote {args.out}: {summary}")
+            return 0
+        if args.command == "build-cases":
+            if args.out.resolve().is_relative_to(args.dataset.resolve()):
+                raise ValueError("Case files must be written outside the input dataset")
+            selected = [c for c in cases if not args.case_id or c.case_id in args.case_id]
+            for case in selected:
+                write_case_file(build_case_file(store, case), args.out)
+            print(f"Wrote {len(selected)} case files to {args.out}")
+            return 0
         if args.command == "inspect":
             if args.case_id:
                 missing = set(args.case_id) - {case.case_id for case in cases}
@@ -80,16 +137,40 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(run_cases(partial(inspect_case, store), cases, args.workers), indent=2))
             return 0
 
+        if args.command == "prepare-knowledge":
+            cache = KnowledgeCache(args.knowledge, args.dataset)
+            if args.status:
+                state = cache.status(store, args.model)
+                print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in state.items()}))
+                return 0
+            trace = CaseTrace("phase0")
+            result = cache.prepare(store, LLMClient(model=args.model, effort=args.effort), args.workers, trace)
+            append_phase0_usage(args.knowledge, trace)
+            print(json.dumps(result, indent=1))
+            return 1 if result["failed"] else 0
+
         check_run_paths(args, requests)
-        results = run_cases(partial(run_case, store), cases, args.workers)
-        plans = [plan for plan, _ in results]
-        traces = [trace for _, trace in results]
-        write_plans(args.output, cases, plans)
+        if args.case_id:
+            missing = set(args.case_id) - {case.case_id for case in cases}
+            if missing:
+                raise ValueError(f"Unknown case IDs: {', '.join(sorted(missing))}")
+            cases = [case for case in cases if case.case_id in args.case_id]
+        mode = "offline" if args.offline else f"{args.model}:{args.effort}"
+        run_dir = args.run_dir or REPO_ROOT / "agent_runs" / mode.replace(":", "_")
+        cache = KnowledgeCache(args.knowledge, args.dataset)
+        if not args.offline:
+            state = cache.status(store, args.model)
+            if state["briefs_stale"] or state["media_stale"]:
+                print(f"Note: knowledge cache incomplete ({len(state['briefs_stale'])} briefs, "
+                      f"{len(state['media_stale'])} media missing); run prepare-knowledge first for best results.")
+        llm = None if args.offline else LLMClient(model=args.model, effort=args.effort)
+        rows, traces = run_all(CaseAgent(store, cache, llm), cases, run_dir, args.workers, mode, args.fresh)
+        write_rows(args.output, cases, rows)
         write_traces(args.traces, traces)
-        write_usage_report(args.usage_report, traces)
-        print(f"Wrote {len(plans)} plans to {args.output}")
+        write_usage_report(args.usage_report, phase0_traces(args.knowledge) + traces)
+        print(f"Wrote {len(rows)} plans to {args.output}")
         return 0
-    except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError) as error:
+    except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError, RuntimeError) as error:
         print(error, file=sys.stderr)
         return 1
 

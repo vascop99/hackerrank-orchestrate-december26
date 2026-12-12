@@ -46,11 +46,37 @@ Run the allocation tests from `code/`:
 python3 -B -m unittest discover -s tests -v
 ```
 
-## Scored run once the stages are implemented
+## The agent (one Claude agent per case)
+
+The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `workflow.py`
+(`normalization`, `comparisons`, `creative`, `planning`, `review`) are not used by `run`.
+
+| File | Responsibility |
+| --- | --- |
+| `campaign_agent/case_file.py` | Builds the per-case JSON "case file" from every table: all records visible at `as_of`, the IDs of later records (`after_cutoff`, values withheld), other campaign ads, peer benchmarks, and computed pair/arm metrics with the baseline allocation. |
+| `skills/*.md`, `campaign_agent/skills.py` | The agent's playbooks: `agent_core.md` (system prompt), `question_families`, `allocation_constraints`, `comparisons`, `creative`, `write_plan`, and the team's `skills.md` as `normalize_request`. `knowledge_*.md` are the Phase-0 prompts. |
+| `campaign_agent/knowledge.py` | Phase 0. Reads every brief and media file once and caches a JSON digest under `knowledge_cache/`, keyed by source hash, prompt version and model. Video frames are sampled at 1 fps with GStreamer. |
+| `campaign_agent/llm.py` | Anthropic SDK client: prompt caching, server-side refusal fallback, and token and cost accounting. |
+| `campaign_agent/agent.py` | The per-case tool loop (`read_skill`, `get_media_notes`, `view_media`, `run_allocation`, `calculate`, `submit_plan`). Code computes allocations, decision metrics and test-budget fields and validates every ID. A deterministic fallback plan is used if the model fails. |
+| `campaign_agent/runner.py` | Runs cases in parallel and saves each finished case under `agent_runs/`, so a rerun resumes without paying again. |
+| `evaluation/main.py` | Code-only verdict per case (PASS/WARN/FAIL) from the row, the trace and the raw dataset. |
 
 ```bash
-python3 code/main.py run --workers 4
-python3 code/main.py validate output.csv
+pip install anthropic                     # needs Python 3.10+
+export ANTHROPIC_API_KEY=...              # or: ant auth login
+python3 code/main.py build-cases                                    # optional: case files to inspect
+python3 code/main.py prepare-knowledge --status                     # what Phase 0 still needs
+python3 code/main.py prepare-knowledge --workers 4                  # Phase 0 (30 briefs + 88 media)
+python3 code/main.py run --requests dataset/sample_marketing_requests.csv --output /tmp/sample_out.csv \
+    --traces /tmp/sample_traces.jsonl --usage-report /tmp/sample_usage.md      # try on the samples
+python3 code/main.py evaluate --requests dataset/sample_marketing_requests.csv /tmp/sample_out.csv \
+    --traces /tmp/sample_traces.jsonl --expected dataset/sample_output.csv --out /tmp/sample_eval.md
+python3 code/main.py run --workers 4                                # 500 scored cases -> output.csv
+python3 code/main.py evaluate output.csv                            # -> evaluation/evaluation.md
 ```
 
-`run` collects results in request order and writes `output.csv` at the repository root, with `scored_traces.jsonl` and `usage_report.md` under `code/evaluation/`. It stops on an unfinished stage or a blocking issue so it cannot produce a submission from partial case results. Complete the independent evaluator in `evaluation/main.py` to generate one verdict per scored case in `evaluation/evaluation.md`. Follow the repository's [submission guide](../SUBMISSION.md) when packaging.
+Use `--model` and `--effort` to choose the model (default `claude-opus-5-5`, effort `medium`; env
+`CAMPAIGN_AGENT_MODEL`/`CAMPAIGN_AGENT_EFFORT`). Use `--offline` for deterministic plans without a model.
+Checks: `python3 code/tests/compare_samples.py` (metrics and allocation against the worked answers),
+`python3 code/tests/audit_case_files.py` (case files against independent SQL) and
+`python3 code/tests/test_agent_tools.py` (tools, review and loop with a scripted fake model).
