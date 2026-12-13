@@ -1,0 +1,23 @@
+{
+ "key": "9f9abfb300fd98d8f71dc2ca6735555e4f9a455ad2f3eb29e43925e6570eebe7",
+ "source": "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Apple vertical still: 'AirPods Max 2' title above five nested AirPods Max 2 headphones in different colours (starlight, orange, purple, light grey, midnight) forming a sound-wave shape.",
+  "visible_text": [
+   "AirPods Max 2 (with Apple logo)"
+  ],
+  "people": "none",
+  "products": "AirPods Max 2 over-ear headphones in five colours",
+  "brand_elements": "Apple logo; light grey background",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; title 18-21%; headphones 25-67%; lower third empty",
+  "notable_details": [
+   "Colour range shown as concentric 'waves'",
+   "No price, offer or CTA"
+  ]
+ }
+}

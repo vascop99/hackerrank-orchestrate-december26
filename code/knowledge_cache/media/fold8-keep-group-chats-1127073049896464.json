@@ -1,0 +1,74 @@
+{
+ "key": "589ed92aafa17ad32758d285e3b033965bab9349f8c40d9f3b7425ee23269101",
+ "source": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 16,
+  "aspect": "4:5",
+  "summary": "Samsung 'switchers' support-group style ad: people on sofas talk about switching phones; ends on Galaxy Z Fold8 Ultra | Fold8 'with RCS Messaging' product shot.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Woman in patterned sweater talking, seated in a living-room group setting",
+    "on_screen_text": "SAMSUNG presents",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "Man consoles another man on a blue sofa (title animating in)",
+    "on_screen_text": "(title animating: switchers)",
+    "product_or_app_shown": "phone in hand"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:04",
+    "scene": "Man on sofa, hand on his shoulder",
+    "on_screen_text": "switchers",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:07",
+    "scene": "Woman talking; man in green quarter-zip talking, holding a folded phone",
+    "on_screen_text": null,
+    "product_or_app_shown": "folded phone in hand (00:06)"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:13",
+    "scene": "Group conversation; man gives thumbs up holding a phone showing 12:45; another man is handed a white phone",
+    "on_screen_text": "small print (from 00:07): Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose 'Original quality' to send higher resolution images.",
+    "product_or_app_shown": "Galaxy phone (cover screen 12:45)"
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:15",
+    "scene": "Product shot: black Fold8 Ultra and white Fold8 standing on a table",
+    "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging",
+    "product_or_app_shown": "Galaxy Z Fold8 Ultra and Fold8"
+   },
+   {
+    "t_start": "00:15",
+    "t_end": "00:16",
+    "scene": "Black end card",
+    "on_screen_text": "SAMSUNG",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:06 (phone in hand); product shot 00:13",
+  "first_brand_appearance": "00:00 (SAMSUNG presents)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Feature message: RCS Messaging / group chats with iPhone users (small print about RCS group chats)",
+   "Product name card only at 00:13-00:15",
+   "No price, trade-in or switcher offer text",
+   "Same 'switchers' series as fold8-quick-share; both share the 'SAMSUNG presents' opening and the 00:13 product card format"
+  ]
+ }
+}

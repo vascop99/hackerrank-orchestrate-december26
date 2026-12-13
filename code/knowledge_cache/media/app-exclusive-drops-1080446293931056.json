@@ -1,0 +1,20 @@
+{
+ "key": "67b84a159342c21581eafdd15a3a9a82bb381ea5c5698fa317ac7f778c97956a",
+ "source": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "PUMA vertical still: a woman in a black-and-white PUMA track jacket leans on a white block in a purple-lit studio, holding a smartphone toward the camera; PUMA cat logo top-right.",
+  "visible_text": [],
+  "people": "young woman in PUMA T7-style track jacket",
+  "products": "PUMA track jacket; smartphone (screen not visible)",
+  "brand_elements": "PUMA cat logo top-right; PUMA logo on jacket",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; logo 14-22% right; woman 18-90%; phone at ~50% right; no text",
+  "notable_details": [
+   "Phone suggests the app, but no app screen, 'exclusive drop' text or CTA is shown"
+  ]
+ }
+}

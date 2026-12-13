@@ -1,0 +1,21 @@
+{
+ "key": "dc15604b5ee60800535f3009f65304e71eb0b2ba70b9e2e7f9ea54cdbc3c2656",
+ "source": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain product cut-out on white: a red round twist/balance disc with raised acupressure dots in two footprint shapes and metal magnet studs.",
+  "visible_text": [],
+  "people": "none",
+  "products": "Red twist board / acupressure waist-twisting disc (fitness accessory)",
+  "brand_elements": "none",
+  "cta_shown": null,
+  "layout": "Landscape ~3:2; disc fills the frame; white background; no text",
+  "notable_details": [
+   "Despite the file name 'pet-accessory-first-order', the product is a human fitness twist disc, not a pet accessory",
+   "No brand, offer or CTA visible"
+  ]
+ }
+}

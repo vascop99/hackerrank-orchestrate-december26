@@ -1,0 +1,30 @@
+{
+ "key": "2e9b9c4c5032a7f05e8b2642b0e1212f30d9610f892a97506fb0b652e07c9df2",
+ "source": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "CHAGEE still: ONE cup of tea'ramisu Da Hong Pao Milk tea with Cap (clear cup with cocoa-dusted silky cap) in a polaroid frame, plus a small polaroid of swirled Da Hong Pao tea.",
+  "visible_text": [
+   "CHAGEE (logo with opera-mask emblem, top)",
+   "layered, creamy, indulgent",
+   "Silky cap & cocoa dusting",
+   "Da Hong Pao tea",
+   "tiramisu Base",
+   "tea'ramisu Da Hong Pao Milk tea with Cap",
+   "CHAGEE (on cup)"
+  ],
+  "people": "none",
+  "products": "one cup: tea'ramisu Da Hong Pao (oolong) Milk tea with Cap",
+  "brand_elements": "CHAGEE logo top center; handwritten-style brown annotations; polaroid frames on light paper texture",
+  "cta_shown": null,
+  "layout": "Logo top (~8% height). Main polaroid left-center (25-78% height) with the single cup; small polaroid right (35-75%) with tea swirl. Product name in script at bottom (85-93%).",
+  "notable_details": [
+   "Single-cup framing: exactly one drink shown",
+   "Drink is the Da Hong Pao (oolong) milk tea with cap",
+   "No price, offer, pickup or store text"
+  ]
+ }
+}

@@ -18,6 +18,7 @@ class ModelUsage:
     cache_creation_input_tokens: int = 0
     cache_read_input_tokens: int = 0
     purpose: str = ""
+    priced: bool = True  # False when no price is configured for the model (cost shown as 0)
 
 
 @dataclass
@@ -55,7 +56,8 @@ def write_usage_report(path: Path, traces: list[CaseTrace]) -> None:
         cost = sum((call.estimated_cost_usd for call in calls), Decimal(0))
         write = sum(call.cache_creation_input_tokens for call in calls)
         read = sum(call.cache_read_input_tokens for call in calls)
-        lines.append(f"| {provider} | {model} | {len(calls)} | {input_tokens} | {write} | {read} | {output_tokens} | {cost} |")
+        shown = cost if all(call.priced for call in calls) else f"{cost} (unpriced model: set CAMPAIGN_AGENT_PRICES)"
+        lines.append(f"| {provider} | {model} | {len(calls)} | {input_tokens} | {write} | {read} | {output_tokens} | {shown} |")
         total_write += write
         total_read += read
         total_calls += len(calls)

@@ -1,0 +1,25 @@
+{
+ "key": "992f2e8f8eb748179bd0c82db6f6706c0cabaeca88c4cdee4f5c7895bf3fa317",
+ "source": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Phone close-up still: the side of a copper/bronze phone with a glowing teal light bar in its camera module, and a green chat bubble 'You're glowing 10:01 AM' with blue double ticks.",
+  "visible_text": [
+   "You're glowing",
+   "10:01 AM"
+  ],
+  "people": "none",
+  "products": "Smartphone camera bar with notification lights (glyph-style lighting)",
+  "brand_elements": "no logo; chat bubble styled like a messaging app sent message",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; phone module 15-75%; chat bubble 63-72%",
+  "notable_details": [
+   "Feature tease: light notification on the phone back for messages",
+   "No brand, product name or CTA visible",
+   "Wordplay: 'You're glowing' matched to the glowing light"
+  ]
+ }
+}

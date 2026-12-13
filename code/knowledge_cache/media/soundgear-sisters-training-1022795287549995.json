@@ -1,0 +1,89 @@
+{
+ "key": "7e1b77befd8907364f3aef247d3a6a41abeaa55febf55e39a2fc8a846a00c062",
+ "source": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 54,
+  "aspect": "vertical 9:16",
+  "summary": "Creator-style vlog: sister signs up for a 5K with her runner sister and ends up at a 'training camp'; hotel prep, running the 5K wearing JBL Soundgear Clips, post-race JBL booth and charm table.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:05",
+    "scene": "Woman in mauve running top with hydration vest walks/runs on a suburban street wearing an open-ear earbud",
+    "on_screen_text": "Signed up for a 5K with my runner sister... accidentally joined training camp",
+    "product_or_app_shown": "earbud on ear (small)"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:12",
+    "scene": "Hotel room: sister in black jacket talks to camera, other sister behind",
+    "on_screen_text": null,
+    "product_or_app_shown": "earbud case in hand at 00:05"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:16",
+    "scene": "Runner sister puts on hair scrunchie, vest and sunglasses",
+    "on_screen_text": "...her two seconds later",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:16",
+    "t_end": "00:24",
+    "scene": "Both sisters in hotel room; one holds blue earbud case, they put earbuds in (visible on ear at 00:21-00:23)",
+    "on_screen_text": null,
+    "product_or_app_shown": "Soundgear Clips earbuds and blue case; ear fit visible"
+   },
+   {
+    "t_start": "00:24",
+    "t_end": "00:26",
+    "scene": "At race start; sister touches earbud by a tent",
+    "on_screen_text": null,
+    "product_or_app_shown": "earbud on ear"
+   },
+   {
+    "t_start": "00:26",
+    "t_end": "00:44",
+    "scene": "Running the 5K with selfie camera through streets, dog, crosswalk, shadows, thumbs-up at finish area, high-five",
+    "on_screen_text": null,
+    "product_or_app_shown": "earbud visible on ear at 00:34"
+   },
+   {
+    "t_start": "00:44",
+    "t_end": "00:45",
+    "scene": "DJ table with JBL cap",
+    "on_screen_text": "JBL (cap); Pioneer DJ",
+    "product_or_app_shown": "JBL cap"
+   },
+   {
+    "t_start": "00:45",
+    "t_end": "00:46",
+    "scene": "JBL booth 'HEAR YOUR WORLD' with charging shelf",
+    "on_screen_text": "HEAR YOUR WORLD / ...YOUR SOUND / JBL",
+    "product_or_app_shown": "JBL activation booth"
+   },
+   {
+    "t_start": "00:46",
+    "t_end": "00:54",
+    "scene": "Post-race selfies; JBL charms and bracelet table; making a keychain; JBL banner",
+    "on_screen_text": "JBL (booth banner)",
+    "product_or_app_shown": "JBL charms"
+   }
+  ],
+  "first_product_appearance": "00:00 (earbud on ear, small); case 00:05",
+  "first_brand_appearance": "00:44 (JBL cap); booth 00:45",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Only overlay captions: 'Signed up for a 5K with my runner sister... accidentally joined training camp' (00:00-00:05) and '...her two seconds later' (00:13-00:15)",
+   "Training/running use case throughout",
+   "Ear fit seen while putting earbuds in at 00:21-00:23",
+   "Product name 'Soundgear Clips' not written on screen in this cut",
+   "No price, retailer, offer or CTA text"
+  ]
+ }
+}

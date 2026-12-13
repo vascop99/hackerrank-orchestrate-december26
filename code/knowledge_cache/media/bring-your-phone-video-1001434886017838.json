@@ -1,0 +1,66 @@
+{
+ "key": "0e802d30f972378c9aefd53abb548e7bc8b4a852bd4b03107a5dcf8e471ebf5d",
+ "source": "media/att/bring-your-phone-video-1001434886017838.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 12,
+  "aspect": "square 1:1",
+  "summary": "AT&T bring-your-own-phone ad: blue background, AT&T globe, 'Same phones. New plan.', a hand fanning colorful Android phones, then offer card 'Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines' with disclaimer.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Solid blue",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:02",
+    "scene": "AT&T globe logo",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:05",
+    "scene": "Headline",
+    "on_screen_text": "Same phones. New plan.",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:06",
+    "scene": "Hand fans four phones in colorful cases (white, teal, purple, orange)",
+    "on_screen_text": null,
+    "product_or_app_shown": "customer's own phones"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:08",
+    "scene": "Blue transition, AT&T logo and 'Learn how to get'",
+    "on_screen_text": "AT&T / Learn how to get",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:12",
+    "scene": "Offer card with hands holding several phones at bottom",
+    "on_screen_text": "AT&T / Learn how to get / AT&T unlimited starting at $25 mo per line / for 4 lines / AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & rest's apply.",
+    "product_or_app_shown": "phones held by several hands"
+   }
+  ],
+  "first_product_appearance": "00:04 (phones)",
+  "first_brand_appearance": "00:01 (AT&T globe)",
+  "cta_moment": "00:07-00:12 ('Learn how to get')",
+  "language_of_text": "en",
+  "notable_details": [
+   "Price claim $25/mo per line requires 4 lines; disclaimer about slowed data, taxes and fees",
+   "Bring-your-own-phone message: 'Same phones. New plan.'",
+   "'for 4 lines' first visible at 00:09"
+  ]
+ }
+}

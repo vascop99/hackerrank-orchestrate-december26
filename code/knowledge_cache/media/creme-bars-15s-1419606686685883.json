@@ -1,0 +1,88 @@
+{
+ "key": "bf002f873463ac610f81c5d46c817b2ec1c8e68d3cdd7633e038e09fde8f747c",
+ "source": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 16,
+  "aspect": "4:5",
+  "summary": "Hershey's Creme Bars 15s cut: subway-car lifestyle opening (woman in yellow takes a bar from her bag and eats it), dancers, ends on two hands holding Salted Caramel Creme and Affogato bars with 'NEW HERSHEY'S Creme Bars'.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Blonde woman in yellow top and glasses on a subway car pulls a Hershey's bar from her black bag",
+    "on_screen_text": null,
+    "product_or_app_shown": "Hershey's bar partly visible in bag"
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:02",
+    "scene": "She holds up a Hershey's Salted Caramel Creme bar",
+    "on_screen_text": "pack: HERSHEY'S (Salted Caramel Creme)",
+    "product_or_app_shown": "Salted Caramel Creme bar (held by person in a crowded scene, not isolated)"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "Extreme close-up of her biting the bar (caramel filling visible)",
+    "on_screen_text": null,
+    "product_or_app_shown": "bar with caramel filling"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:06",
+    "scene": "She dances in the subway car; another woman in leather jacket dances",
+    "on_screen_text": null,
+    "product_or_app_shown": "bar in hand at 00:03"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:07",
+    "scene": "Seated woman opens a bar",
+    "on_screen_text": null,
+    "product_or_app_shown": "bar (wrapper blurred)"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:08",
+    "scene": "Bald man with glasses holds an Affogato bar, finger raised",
+    "on_screen_text": "pack: HERSHEY'S Affogato",
+    "product_or_app_shown": "Affogato bar"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Upside-down shot of a woman swinging on a subway pole",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Woman in leather jacket and teal top on subway platform (station sign reads 'Hershey's Avenue')",
+    "on_screen_text": "station sign: Hershey's Avenue",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:16",
+    "scene": "End card: two hands hold Salted Caramel Creme (left) and Affogato (right) bars over blurred passing train",
+    "on_screen_text": "NEW HERSHEY'S Creme Bars",
+    "product_or_app_shown": "Salted Caramel Creme and Affogato bars"
+   }
+  ],
+  "first_product_appearance": "00:00-00:01 (bar pulled from bag; clearly held up at 00:01)",
+  "first_brand_appearance": "00:01 (wrapper)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Opening is lifestyle (person on subway), not an isolated product shot; first clear flavor shot is in someone's hand at 00:01-00:02",
+   "Two flavors shown together only on the end card 00:12-00:16",
+   "Station sign 'Hershey's Avenue' at 00:10-00:12",
+   "No price, offer, retailer name or CTA text"
+  ]
+ }
+}

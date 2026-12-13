@@ -1,0 +1,23 @@
+{
+ "key": "fc38b77a023c07b8ce0fb111f9b96b359728c39cf67e80c6af4cd8b4af664ce4",
+ "source": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Data-center photo (4:5): a woman with long auburn braids in a black top handles a gold-textured NVIDIA server module in a rack.",
+  "visible_text": [
+   "NVIDIA (vertical, small on server modules)"
+  ],
+  "people": "woman engineer, side profile",
+  "products": "NVIDIA GPU server modules in a rack",
+  "brand_elements": "small NVIDIA marks on hardware only",
+  "cta_shown": null,
+  "layout": "4:5 (480x600); woman left 5-100%; server modules right 0-90%; no overlay text",
+  "notable_details": [
+   "No headline, guide title, audience or CTA on the image",
+   "Hands-on build/install context"
+  ]
+ }
+}

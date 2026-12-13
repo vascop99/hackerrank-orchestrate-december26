@@ -1,0 +1,23 @@
+{
+ "key": "dec33a65d0a93b89c030c5d66f5f9c1be789b430cd75404ae66ab2791fbaaa8c",
+ "source": "media/nike/air-monarch-work-3422506447952881.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain product shot: Nike Air Monarch IV trainer in all-black leather, side view on white.",
+  "visible_text": [
+   "Air Monarch (tongue label, small)"
+  ],
+  "people": "none",
+  "products": "Nike Air Monarch IV, triple black",
+  "brand_elements": "tonal Nike swoosh",
+  "cta_shown": null,
+  "layout": "Square; shoe centered 38-75% height; white background",
+  "notable_details": [
+   "No headline, offer or CTA",
+   "All-black version suits a work/uniform angle; nothing on the image says 'work'"
+  ]
+ }
+}

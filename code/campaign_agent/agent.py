@@ -14,14 +14,15 @@ import json
 import math
 import operator
 from dataclasses import asdict
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from subprocess import SubprocessError
 
 from .allocation import choose_allocations
 from .case_file import _json_default, build_case_file
 from .evidence import EvidenceStore
-from .knowledge import KnowledgeCache, image_block, image_bytes, timestamp, video_frames
-from .llm import LLMClient, LLMUnavailable, response_text
+from .knowledge import KnowledgeCache, image_block, image_bytes, media_files, timestamp, video_frames
+from .llm import LLMUnavailable, ModelAdapter, ToolResult, text_block
 from .metrics import latest_snapshot, money, pair_metrics, snapshot_status
 from .models import Allocation, CaseEvidence, CaseFacts, CaseSpec, Plan, Record
 from .output import to_csv_row, validate_row
@@ -31,7 +32,7 @@ from .trace import CaseTrace
 
 MAX_TURNS = 14
 MAX_SUBMISSIONS = 3
-MAX_FRAMES_PER_CALL = 6
+MAX_FRAMES_PER_CALL = 60  # whole video by default (longest is 54 s)
 _RESULT_PREVIEW = 1500
 
 # ---------------------------------------------------------------- tool definitions
@@ -42,16 +43,32 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {"name": {"type": "string", "enum": list(SKILLS)}},
                       "required": ["name"]}},
     {"name": "get_media_notes",
-     "description": "Cached description of an ad's image or video (video: one-second timeline with on-screen text). "
-                    "Works for case ads, other campaign ads and peer ads.",
+     "description": "What is already written about an ad's image or video: point-specific findings verified by earlier "
+                    "runs (with the seconds checked) and a description of the whole creative. When the description is "
+                    "`frame_checked_description` it was written by viewing every frame and can be cited; when it is "
+                    "`general_description_index_only` it is an index, not evidence. Works for case ads, other campaign "
+                    "ads and peer ads.",
      "input_schema": {"type": "object", "properties": {"ad_id": {"type": "string"}}, "required": ["ad_id"]}},
     {"name": "view_media",
-     "description": "See the actual creative: the image, or video frames at the given whole seconds "
-                    f"(max {MAX_FRAMES_PER_CALL}). Use it to confirm a detail before citing it.",
+     "description": "See the actual creative: the image, or the video as one frame per second. Without `seconds` you "
+                    "get the whole video; pass `seconds` to look again at specific moments. Frames are labeled with "
+                    "their timestamp from the start of the video. There is no audio.",
      "input_schema": {"type": "object", "properties": {
          "ad_id": {"type": "string"},
          "seconds": {"type": "array", "items": {"type": "integer", "minimum": 0}}},
          "required": ["ad_id"]}},
+    {"name": "record_media_finding",
+     "description": "Save what you verified about a specific point of a creative so later runs can reuse it. Record "
+                    "visible facts only (what is shown or written, and when), not case judgments. You must have "
+                    "viewed those seconds (or the image) with view_media in this case.",
+     "input_schema": {"type": "object", "properties": {
+         "ad_id": {"type": "string"},
+         "topic": {"type": "string", "description": "What was looked for, e.g. 'first-session explainer', 'product shown in the opening seconds'"},
+         "observation": {"type": "string", "description": "What is visible, with verbatim on-screen text"},
+         "seconds": {"type": "array", "items": {"type": "integer", "minimum": 0},
+                     "description": "Seconds the observation covers (empty for an image)"},
+         "found": {"type": "boolean", "description": "Whether what was looked for is present"}},
+         "required": ["ad_id", "topic", "observation", "found"]}},
     {"name": "run_allocation",
      "description": "Run the deterministic optimizer with normalized constraints (see the allocation_constraints "
                     "skill). Returns allocations, the unallocated amount and the difference from the baseline. "
@@ -115,6 +132,7 @@ class CaseContext:
         self.hidden_ids = {a["id"] for a in f["after_cutoff"]}
         self.baseline = {(a["ad_id"], a["scope_id"]): Decimal(str(a["amount_usd"]))
                          for a in f["computed"]["baseline_allocation"]}
+        self.viewed: dict[str, set[int]] = {}  # media_path -> seconds viewed in this case (-1 = image)
 
     # -- optimizer with the model's normalized constraints
     def allocate(self, instructions: Record) -> tuple[list[Allocation], list[Record], list[str]]:
@@ -418,9 +436,20 @@ def fallback_plan(ctx: CaseContext, reason: str) -> Plan:
 # ---------------------------------------------------------------- the agent loop
 
 class CaseAgent:
-    def __init__(self, store: EvidenceStore, cache: KnowledgeCache, llm: LLMClient | None):
+    def __init__(self, store: EvidenceStore, cache: KnowledgeCache, llm: ModelAdapter | None):
         self.store, self.cache, self.llm = store, cache, llm
         self.system = system_prompt()
+        self.tools = TOOLS
+        if llm is not None and not llm.supports_images:
+            # Text-only model (e.g. DeepSeek): it cannot look at creatives, so view_media and
+            # record_media_finding are withdrawn; it relies on findings saved by vision-capable runs.
+            self.tools = [t for t in TOOLS if t["name"] not in ("view_media", "record_media_finding")]
+            self.system += ("\n\n## This run's model has no image input\nYou cannot view images or video frames. "
+                            "For creative questions use get_media_notes: verified findings and, for every ad in the dataset, a "
+                            "frame_checked_description (per-second timeline with verbatim on-screen text for videos; "
+                            "visible text and layout positions for images). Cite its timestamps and quoted text. If "
+                            "the point you need is not covered there, say in the rationale that it could not be "
+                            "inspected, and do not claim what it shows.")
 
     def first_message(self, ctx: CaseContext) -> str:
         f = ctx.file
@@ -428,9 +457,11 @@ class CaseAgent:
         media = {}
         for ad_id, ad in ctx.ads.items():
             if ad.get("media_path"):
-                notes = self.cache.media(ad["media_path"])
+                record = self.cache.media_record(ad["media_path"])
+                notes = record["data"] if record else None
                 media[ad_id] = {"media_path": ad["media_path"], "notes_cached": notes is not None,
-                                **({"kind": notes.get("kind"), "summary": notes.get("summary"),
+                                **({"frame_checked": record.get("method") == "viewed_all_frames",
+                                    "kind": notes.get("kind"), "summary": notes.get("summary"),
                                     "duration_s": notes.get("duration_s")} if notes else {})}
         payload = dict(f, brief_knowledge=brief_knowledge, media_index=media,
                        test_requirement=asdict(ctx.test_requirement))
@@ -463,36 +494,37 @@ class CaseAgent:
         return plan, trace
 
     def _loop(self, ctx: CaseContext, trace: CaseTrace) -> Plan | None:
-        messages: list = [{"role": "user", "content": self.first_message(ctx)}]
+        messages: list = [{"role": "user", "content": [text_block(self.first_message(ctx))]}]
         submissions = nudges = 0
         for turn in range(MAX_TURNS):
-            response = self.llm.create(system=self.system, messages=messages, tools=TOOLS,
-                                       usage_sink=trace.usage, purpose=f"case:{ctx.facts.case_id}:turn{turn}")
-            messages.append({"role": "assistant", "content": response.content})
-            uses = [b for b in response.content if getattr(b, "type", "") == "tool_use"]
-            trace.record("model_turn", turn=turn, stop_reason=response.stop_reason, text=response_text(response)[:3000],
-                         tool_calls=[{"name": b.name, "input": b.input} for b in uses])
-            if response.stop_reason == "refusal":
-                trace.record("refusal", details=str(getattr(response, "stop_details", None)))
+            reply = self.llm.complete(system=self.system, messages=messages, tools=self.tools,
+                                      usage_sink=trace.usage, purpose=f"case:{ctx.facts.case_id}:turn{turn}")
+            messages.append({"role": "assistant", "reply": reply})
+            trace.record("model_turn", turn=turn, stop=reply.stop, text=reply.text[:3000],
+                         tool_calls=[{"name": c.name, "input": c.input} for c in reply.tool_calls])
+            if reply.stop == "refusal":
+                trace.record("refusal")
                 return None
-            if not uses:
+            if not reply.tool_calls:
                 nudges += 1
                 if nudges > 2:
                     return None
-                messages.append({"role": "user", "content": "Please finish by calling submit_plan with your final plan."})
+                messages.append({"role": "user", "content": [text_block("Please finish by calling submit_plan with your final plan.")]})
                 continue
             results, accepted = [], None
-            for block in uses:
+            for call in reply.tool_calls:
                 try:
-                    if response.stop_reason == "max_tokens":
+                    if reply.stop == "max_tokens":
                         raise ToolError("Your reply was cut off (max_tokens). Send a shorter tool call.")
-                    if block.name == "submit_plan":
+                    if "__invalid_json__" in call.input:
+                        raise ToolError("The tool arguments were not valid JSON. Send them again as a JSON object.")
+                    if call.name == "submit_plan":
                         submissions += 1
-                        plan, errors, warnings, extras = assemble_plan(ctx, block.input)
+                        plan, errors, warnings, extras = assemble_plan(ctx, call.input)
                         trace.record("review", attempt=submissions, errors=errors, warnings=warnings, **extras,
-                                     test_spec=block.input.get("test_spec"), asks=block.input.get("asks"),
-                                     understanding=block.input.get("understanding"),
-                                     instructions=block.input.get("instructions"))
+                                     test_spec=call.input.get("test_spec"), asks=call.input.get("asks"),
+                                     understanding=call.input.get("understanding"),
+                                     instructions=call.input.get("instructions"))
                         if errors and submissions < MAX_SUBMISSIONS:
                             raise ToolError("Plan rejected. Fix and resubmit:\n- " + "\n- ".join(errors))
                         if errors:
@@ -500,16 +532,17 @@ class CaseAgent:
                             return None
                         accepted = plan
                         content = "Plan accepted." + (" Notes: " + "; ".join(warnings) if warnings else "")
+                    elif call.name not in {t["name"] for t in self.tools}:
+                        raise ToolError(f"Unknown tool {call.name!r}")
                     else:
-                        content = self.dispatch(ctx, block.name, block.input)
-                    results.append({"type": "tool_result", "tool_use_id": block.id, "content": content})
+                        content = self.dispatch(ctx, call.name, call.input)
+                    results.append(ToolResult(call.id, content))
                     preview = content if isinstance(content, str) else "[media]"
-                    trace.record("tool", name=block.name, ok=True, result=preview[:_RESULT_PREVIEW])
+                    trace.record("tool", name=call.name, ok=True, result=preview[:_RESULT_PREVIEW])
                 except ToolError as error:
-                    results.append({"type": "tool_result", "tool_use_id": block.id, "content": str(error),
-                                    "is_error": True})
-                    trace.record("tool", name=block.name, ok=False, result=str(error)[:_RESULT_PREVIEW])
-            messages.append({"role": "user", "content": results})
+                    results.append(ToolResult(call.id, str(error), is_error=True))
+                    trace.record("tool", name=call.name, ok=False, result=str(error)[:_RESULT_PREVIEW])
+            messages.append({"role": "tool_results", "results": results})
             if accepted is not None:
                 return accepted
         trace.record("turn_limit", turns=MAX_TURNS)
@@ -533,25 +566,65 @@ class CaseAgent:
         ad = ctx.ads.get(args.get("ad_id"))
         if ad is None or not ad.get("media_path"):
             raise ToolError(f"Unknown ad or no media: {args.get('ad_id')!r}")
+        media = ad["media_path"]
         if name == "get_media_notes":
-            notes = self.cache.media(ad["media_path"])
-            if notes is None:
-                return "No cached notes for this media yet. Use view_media to look at it."
-            return json.dumps({"ad_id": ad["ad_id"], "media_path": ad["media_path"], **notes}, ensure_ascii=False)
+            findings = self.cache.findings(media)
+            record = self.cache.media_record(media)
+            if not findings and record is None:
+                return "Nothing written about this media yet. Use view_media to look at it."
+            out = {"ad_id": ad["ad_id"], "media_path": media, "verified_findings": findings}
+            if record and record.get("method") == "viewed_all_frames":
+                out["frame_checked_description"] = record["data"]
+                out["description_provenance"] = (
+                    f"Written by {record.get('model', 'a reviewer')} after viewing every frame (1 fps) or the whole "
+                    "image: on-screen text is verbatim, timeline windows are [start, end) in seconds, layout "
+                    "positions are % of image height. Reliable for what is visible; it cannot tell you audio.")
+            elif record:
+                out["general_description_index_only"] = record["data"]
+            return json.dumps(out, ensure_ascii=False)
         if name == "view_media":
             if not getattr(self.llm, "supports_images", True):
-                raise ToolError("This model cannot inspect images. Use deepseek-flash or cached media notes")
-            source = self.store.root / ad["media_path"]
-            if source.suffix.lower() != ".mp4":
-                return [{"type": "text", "text": f"{ad['ad_id']} image {ad['media_path']}"}, image_block(image_bytes(source))]
+                raise ToolError("This model cannot inspect images. Use get_media_notes (frame-checked notes).")
+            files = media_files(media)
+            if not files[0].lower().endswith(".mp4"):
+                ctx.viewed.setdefault(media, set()).add(-1)
+                label = "image" if len(files) == 1 else f"carousel of {len(files)} images"
+                content = [{"type": "text", "text": f"{ad['ad_id']} {label}"}]
+                for n, f in enumerate(files, 1):
+                    if len(files) > 1:
+                        content.append({"type": "text", "text": f"image {n}/{len(files)}: {f}"})
+                    content.append(image_block(image_bytes(self.store.root / f)))
+                return content
+            source = self.store.root / files[0]
             try:
-                frames = video_frames(source, self.cache.frames_dir(ad["media_path"]))
+                frames = video_frames(source, self.cache.frames_dir(media))
             except (OSError, RuntimeError, SubprocessError) as error:
                 raise ToolError(f"Could not sample video frames: {error}") from error
-            seconds = (args.get("seconds") or list(range(min(len(frames), MAX_FRAMES_PER_CALL))))[:MAX_FRAMES_PER_CALL]
-            content = [{"type": "text", "text": f"{ad['ad_id']} video, {len(frames)} s long"}]
+            seconds = [s for s in (args.get("seconds") or range(len(frames))) if 0 <= s < len(frames)]
+            seconds = seconds[:MAX_FRAMES_PER_CALL]
+            content = [{"type": "text", "text": f"{ad['ad_id']} video {media}, {len(frames)} s long, "
+                                                f"showing {len(seconds)} frame(s), one per second, no audio"}]
             for s in seconds:
-                if 0 <= s < len(frames):
-                    content += [{"type": "text", "text": f"t={timestamp(s)}"}, image_block(frames[s].read_bytes())]
+                content += [{"type": "text", "text": f"t={timestamp(s)}"}, image_block(frames[s].read_bytes())]
+            ctx.viewed.setdefault(media, set()).update(seconds)
             return content
+        if name == "record_media_finding":
+            seen = ctx.viewed.get(media, set())
+            seconds = sorted(set(args.get("seconds") or []))
+            if not seen:
+                raise ToolError("View this creative with view_media in this case before recording a finding.")
+            if -1 not in seen and (not seconds or set(seconds) - seen):
+                raise ToolError(f"Give the seconds the finding covers; you viewed {sorted(seen)} in this case.")
+            if not (args.get("topic") or "").strip() or not (args.get("observation") or "").strip():
+                raise ToolError("topic and observation are required")
+            record = {"media_path": media, "ad_id_used": ad["ad_id"], "topic": args["topic"].strip(),
+                      "observation": args["observation"].strip(), "found": bool(args.get("found")),
+                      "seconds": seconds, "window": (f"{timestamp(seconds[0])}–{timestamp(seconds[-1] + 1)}"
+                                                     if seconds else None),
+                      "verified_by_viewing": sorted(seen) if -1 not in seen else "image",
+                      "case_id": ctx.facts.case_id, "model": getattr(self.llm, "model", None),
+                      "provider": getattr(self.llm, "provider", None),
+                      "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            self.cache.add_finding(media, record)
+            return "Finding saved."
         raise ToolError(f"Unknown tool {name!r}")

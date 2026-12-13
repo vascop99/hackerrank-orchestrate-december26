@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 import sqlite3
 import sys
 from functools import partial
@@ -16,7 +15,7 @@ from campaign_agent.trace import write_traces, write_usage_report
 from campaign_agent.workflow import evidence_summary, run_cases
 from campaign_agent.agent import CaseAgent
 from campaign_agent.knowledge import KnowledgeCache
-from campaign_agent.llm import DEFAULT_EFFORT, PROVIDER_MODELS, LLMClient, default_model
+from campaign_agent.llm import DEFAULT_PROVIDER, PROVIDERS, LLMUnavailable, make_adapter
 from campaign_agent.runner import append_phase0_usage, phase0_traces, run_all, write_rows
 from campaign_agent.trace import CaseTrace
 from evaluation.main import evaluate_case, validate_submission, write_evaluation
@@ -51,11 +50,20 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--out", type=Path, default=CODE_ROOT / "evaluation" / "evaluation.md")
 
     model = argparse.ArgumentParser(add_help=False)
-    model.add_argument("--provider", choices=list(PROVIDER_MODELS),
-                       default=os.environ.get("CAMPAIGN_AGENT_PROVIDER", "anthropic"))
-    model.add_argument("--model", help="Model ID, defaulting to the selected provider (env CAMPAIGN_AGENT_MODEL)")
-    model.add_argument("--effort", default=DEFAULT_EFFORT, choices=["low", "medium", "high", "xhigh", "max"])
-    model.add_argument("--knowledge", type=Path, help="Override the provider's knowledge cache directory")
+    model.add_argument("--provider", default=DEFAULT_PROVIDER, choices=list(PROVIDERS),
+                       help="Model provider (env CAMPAIGN_AGENT_PROVIDER): anthropic = Claude, openai = ChatGPT, deepseek")
+    model.add_argument("--model", help="Model ID (env CAMPAIGN_AGENT_MODEL); default per provider: "
+                       + ", ".join(f"{p}={d or 'required'}" for p, (d, _) in PROVIDERS.items()))
+    model.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
+                       help="Reasoning effort where the provider supports it (Claude default medium)")
+    # The knowledge cache ships inside code/ (and so in code.zip): DeepSeek runs rely on the media notes stored there
+    # (deepseek-v4-pro cannot view creatives at all; deepseek-flash can cite them instead of paying for every frame).
+    # One cache serves every provider because cache keys do not include the model. Frames are regenerable and stay
+    # outside code/.
+    model.add_argument("--knowledge", type=Path, default=CODE_ROOT / "knowledge_cache",
+                       help="Knowledge cache (briefs, media notes, findings); default code/knowledge_cache")
+    model.add_argument("--frames", type=Path, default=REPO_ROOT / "knowledge_cache" / "frames",
+                       help="Where 1 fps video frames are extracted (not shipped); default knowledge_cache/frames")
 
     prepare = commands.add_parser("prepare-knowledge", parents=[common, model],
                                   help="Phase 0: digest every brief and media file once (cached, idempotent)")
@@ -140,26 +148,17 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(run_cases(partial(inspect_case, store), cases, args.workers), indent=2))
             return 0
 
-        if args.provider not in PROVIDER_MODELS:
-            raise ValueError(f"Unsupported model provider: {args.provider}")
-        model_id = args.model or default_model(args.provider)
-        default_knowledge = REPO_ROOT / "knowledge_cache"
-        if args.provider != "anthropic":
-            default_knowledge /= args.provider
-        knowledge_path = args.knowledge or default_knowledge
-        cache = KnowledgeCache(knowledge_path, args.dataset)
         if args.command == "prepare-knowledge":
+            cache = KnowledgeCache(args.knowledge, args.dataset, args.frames)
+            llm = make_adapter(args.provider, args.model, args.effort)
             if args.status:
-                state = cache.status(store, model_id)
+                state = cache.status(store, llm.model)
                 print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in state.items()}))
                 return 0
-            llm = LLMClient(model=model_id, effort=args.effort, provider=args.provider)
-            llm.check_configuration()
-            if not llm.supports_images:
-                raise ValueError("Knowledge preparation needs an image-capable model. Use --model deepseek-flash")
+            llm._sdk()
             trace = CaseTrace("phase0")
             result = cache.prepare(store, llm, args.workers, trace)
-            append_phase0_usage(knowledge_path, trace)
+            append_phase0_usage(args.knowledge, trace)
             print(json.dumps(result, indent=1))
             return 1 if result["failed"] else 0
 
@@ -169,25 +168,23 @@ def main(argv: list[str] | None = None) -> int:
             if missing:
                 raise ValueError(f"Unknown case IDs: {', '.join(sorted(missing))}")
             cases = [case for case in cases if case.case_id in args.case_id]
-        mode = "offline" if args.offline else f"{model_id}:{args.effort}"
-        if not args.offline and args.provider != "anthropic":
-            mode = f"{args.provider}:{mode}"
-        run_dir = args.run_dir or REPO_ROOT / "agent_runs" / mode.replace(":", "_")
-        llm = None
-        if not args.offline:
-            llm = LLMClient(model=model_id, effort=args.effort, provider=args.provider)
-            llm.check_configuration()
-            state = cache.status(store, model_id)
+        llm = None if args.offline else make_adapter(args.provider, args.model, args.effort)
+        mode = "offline" if llm is None else f"{llm.provider}:{llm.model}:{llm.effort or 'default'}"
+        run_dir = args.run_dir or REPO_ROOT / "agent_runs" / mode.replace(":", "_").replace("/", "_")
+        cache = KnowledgeCache(args.knowledge, args.dataset, args.frames)
+        if llm is not None:
+            llm._sdk()  # preflight: SDK installed and credentials present, else stop instead of 500 fallbacks
+            state = cache.status(store, llm.model)
             if state["briefs_stale"] or state["media_stale"]:
                 print(f"Note: knowledge cache incomplete ({len(state['briefs_stale'])} briefs, "
                       f"{len(state['media_stale'])} media missing); run prepare-knowledge first for best results.")
         rows, traces = run_all(CaseAgent(store, cache, llm), cases, run_dir, args.workers, mode, args.fresh)
         write_rows(args.output, cases, rows)
         write_traces(args.traces, traces)
-        write_usage_report(args.usage_report, phase0_traces(knowledge_path) + traces)
+        write_usage_report(args.usage_report, phase0_traces(args.knowledge) + traces)
         print(f"Wrote {len(rows)} plans to {args.output}")
         return 0
-    except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError, RuntimeError) as error:
+    except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError, RuntimeError, LLMUnavailable) as error:
         print(error, file=sys.stderr)
         return 1
 

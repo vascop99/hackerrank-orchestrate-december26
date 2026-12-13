@@ -1,0 +1,53 @@
+{
+ "key": "8b44df375624346e8e564181f217915e186863f099ecba3d7d2552288e307f8b",
+ "source": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 7,
+  "aspect": "4:5",
+  "summary": "Hershey's Creme Bars 6s cut: opens on a hand holding a Salted Caramel Creme bar, then an Affogato bar, then dancers on a subway car with 'NEW HERSHEY'S Creme Bars' title.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Hand with decorated nails holds up a Hershey's Salted Caramel Creme bar against a blurred passing subway train",
+    "on_screen_text": "pack text: HERSHEY'S Salted Caramel Creme / milk chocolate with salted caramel creme filling",
+    "product_or_app_shown": "Hershey's Salted Caramel Creme bar (single bar, isolated, fills frame)"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "Hand holds a Hershey's Affogato King Size bar (purple ends)",
+    "on_screen_text": "pack text: HERSHEY'S Affogato / KING SIZE / milk chocolate with espresso flavored caramel and vanilla creme filling",
+    "product_or_app_shown": "Hershey's Affogato Creme bar"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:05",
+    "scene": "Women dancing in a subway car",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:07",
+    "scene": "Dancers in subway car with title overlay",
+    "on_screen_text": "NEW HERSHEY'S Creme Bars",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:00 (Salted Caramel Creme bar)",
+  "first_brand_appearance": "00:00 (bar wrapper)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Opening shot (00:00-00:02) is an isolated single flavor: the Salted Caramel Creme bar held up alone",
+   "Second flavor (Affogato) appears at 00:02-00:03",
+   "Title 'NEW HERSHEY'S Creme Bars' at 00:05-00:07",
+   "No price, offer, retailer name or CTA text"
+  ]
+ }
+}

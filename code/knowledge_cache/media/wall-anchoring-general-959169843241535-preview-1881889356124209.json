@@ -1,0 +1,21 @@
+{
+ "key": "641539370d29a6e7237685c78deeb96d67a0379b9b8f9023ee44fd609023320a",
+ "source": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Same tipping-dresser photo as wall-anchoring-dresser but WITHOUT any headline text: woman in red cardigan gestures toward a white dresser tipping forward.",
+  "visible_text": [],
+  "people": "adult woman in red cardigan",
+  "products": "white 4-drawer dresser (tipping)",
+  "brand_elements": "none",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; empty grey upper 35%; dresser 40-80% left; woman 25-90% right",
+  "notable_details": [
+   "No text at all (the 'Anchoring furniture keeps homes safer' headline is absent)",
+   "Otherwise matches wall-anchoring-dresser"
+  ]
+ }
+}

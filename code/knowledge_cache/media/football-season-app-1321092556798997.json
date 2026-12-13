@@ -1,0 +1,33 @@
+{
+ "key": "c584706e5a21a4979ddf17b4e5b8d5d7dfdd6f59d8eac9d14e1b402f3c62b4c0",
+ "source": "media/draftkings/football-season-app-1321092556798997.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "DraftKings vertical still: 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP' with a winning NFL lineup screenshot (243.64 fantasy points) over a dark football field, plus gambling disclaimers.",
+  "visible_text": [
+   "DRAFT KINGS / Official Daily Fantasy Partner of the NFL",
+   "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+   "Could your lineup be next? Play for BIG weekly prizes.",
+   "Winning lineup for NFL Play-Action contest",
+   "WINNING LINEUP!",
+   "NFL $700K Play-Action Contest / RANK 1 / WINNING $50,000",
+   "J. Winston 29.74; A. Jones Sr. 22.70; D. Swift 17.30; C. Watson 35.30; M. Nabers 32.10; M. Golden 23.30 (visible rows)",
+   "FANTASY POINTS 243.64",
+   "GAMBLING PROBLEM? CALL 1-800-GAMBLER ...",
+   "*Prize won in an NFL Classic contest on 10/11/26. As of 11/10/26, the average net winnings for NFL Classic contests with a $3 entry fee over the last 30 days is $0.47. Past performance is not an indicator of future results."
+  ],
+  "people": "player headshots in lineup",
+  "products": "DraftKings daily fantasy NFL contests",
+  "brand_elements": "DraftKings + NFL logos; dark field background",
+  "cta_shown": "Play for BIG weekly prizes.",
+  "layout": "Vertical 9:16; logos 15-21%; headline 26-40% left; lineup card 15-55% right; subtext 42-48%; disclaimers 70-86%",
+  "notable_details": [
+   "Big-win social proof ($50,000 from a $3 entry) with disclosure that average net winnings are $0.47",
+   "Football-season timing (NFL)",
+   "Dense legal text in the lower third"
+  ]
+ }
+}

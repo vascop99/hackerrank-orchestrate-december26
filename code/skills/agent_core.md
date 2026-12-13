@@ -41,8 +41,10 @@ it was visible at the evidence cutoff `as_of`:
    historical rate").
 3. If the question adds constraints, call `run_allocation` with normalized `instructions` and compare
    the result with the baseline. Never invent dollar amounts: allocations always come from the optimizer.
-4. Inspect creative only when it can change the decision or the question asks for it. Use
-   `get_media_notes`, or `view_media` for a specific frame or image, and the `creative` skill.
+4. Inspect creative only when it can change the decision or the question asks for it (read the
+   `creative` skill). Check `get_media_notes` for verified findings on the exact point first. Otherwise
+   look at the whole video or image with `view_media`, then save what you established with
+   `record_media_finding`. Never cite a creative detail you or a verified finding didn't actually see.
 5. For A/B work, read the `comparisons` skill. Analyze completed tests from their arms. Propose a test
    only when more evidence would change the plan or the question asks for one.
 6. Call `submit_plan` once you are done. Code computes the allocations, the decision metrics and the

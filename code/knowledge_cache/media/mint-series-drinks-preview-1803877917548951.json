@@ -1,0 +1,24 @@
+{
+ "key": "016a1a5a9b234a9ca76dd3b402af37aaa4dee70ab2f1271412f09d7b625c1769",
+ "source": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Holiday drinks still: script 'Mint' with a red star above three mint drinks (cream-topped tea with cookie crumbs, iced mint milk tea with pearls, mint blended drink with cookie crumbs) on pale teal with cookies, ornaments and a red paper tree.",
+  "visible_text": [
+   "Mint (script)"
+  ],
+  "people": "none",
+  "products": "Three mint beverages: cookie-crumb topped mint milk tea, iced mint milk tea with boba, mint cookie frappé",
+  "brand_elements": "no brand logo visible; red star in the 'Mint' wordmark",
+  "cta_shown": null,
+  "layout": "Vertical 9:16 (675x1200); 'Mint' wordmark 9-35%; drinks 31-85%; props around the edges",
+  "notable_details": [
+   "Multiple products in one frame (three drinks)",
+   "No brand name, price or CTA visible",
+   "Christmas props (ornaments, red paper tree, ribbon)"
+  ]
+ }
+}

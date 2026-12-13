@@ -1,0 +1,110 @@
+{
+ "key": "a6f77e339f4ca7a86543a75dd1652d379db5fa820ff2a5e091df07cc4f810d3c",
+ "source": "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 30,
+  "aspect": "vertical 9:16 (content in a center band between red holiday borders)",
+  "summary": "Holiday-framed Calico Critters Red Roof Country Home Gift Set: girl opens the two-story house, critters celebrate Christmas inside, ends on the gift-set box.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Blurred Red Roof Country Home on a table coming into focus; red snowflake borders with logo top",
+    "on_screen_text": "Calico Critters®",
+    "product_or_app_shown": "Red Roof Country Home"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:04",
+    "scene": "House in focus; girl appears beside it",
+    "on_screen_text": "Calico Critters®",
+    "product_or_app_shown": "Red Roof Country Home"
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:06",
+    "scene": "House opened showing rooms with critters (bathroom, bunk room, living room)",
+    "on_screen_text": null,
+    "product_or_app_shown": "house interior"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:08",
+    "scene": "Girl plays with the fully opened house and furniture",
+    "on_screen_text": "Each set sold separately.",
+    "product_or_app_shown": "house with furniture sets"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Close-up: koala and fox figures with a yellow toy car, hand moving it",
+    "on_screen_text": null,
+    "product_or_app_shown": "figures and toy car"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Rabbit figures by a window and door inside the house",
+    "on_screen_text": "Batteries not included. (00:10-00:11)",
+    "product_or_app_shown": "figures"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:13",
+    "scene": "White flash transition",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:22",
+    "scene": "Critters with wrapped gifts in snow and inside by a decorated Christmas tree and grand piano; rabbit at the piano",
+    "on_screen_text": null,
+    "product_or_app_shown": "figures, gifts, piano accessory"
+   },
+   {
+    "t_start": "00:22",
+    "t_end": "00:24",
+    "scene": "Whole house at night in snow, critters celebrating inside",
+    "on_screen_text": null,
+    "product_or_app_shown": "Red Roof Country Home"
+   },
+   {
+    "t_start": "00:24",
+    "t_end": "00:26",
+    "scene": "Two rabbits by a window with crescent moon",
+    "on_screen_text": "Dramatization used for advertising purpose.",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:26",
+    "t_end": "00:28",
+    "scene": "Girl with headband smiles, holds rabbit figure to her cheek",
+    "on_screen_text": null,
+    "product_or_app_shown": "rabbit figure"
+   },
+   {
+    "t_start": "00:28",
+    "t_end": "00:30",
+    "scene": "End card: gift-set box",
+    "on_screen_text": "Red Roof Country Home Gift Set ~Secret Attic Playroom~ / Ensemble cadeau Maison de campagne au toit rouge ~Salle de jeux secrète du grenier~ / EPOCH",
+    "product_or_app_shown": "boxed Red Roof Country Home Gift Set (box reads Sylvanian Families)"
+   }
+  ],
+  "first_product_appearance": "00:00",
+  "first_brand_appearance": "00:00 (logo in top border throughout)",
+  "cta_moment": null,
+  "language_of_text": "en (product name also in French)",
+  "notable_details": [
+   "Play-focused with Christmas/holiday framing (snowflake borders, tree, gifts)",
+   "Disclaimers: 'Each set sold separately.' 00:06-00:08; 'Batteries not included.' 00:10-00:11; 'Dramatization used for advertising purpose.' 00:24-00:26",
+   "Box on end card reads 'Sylvanian Families' while the logo says Calico Critters",
+   "No delivery promise, price or retailer text",
+   "Product box appears only at 00:28-00:30"
+  ]
+ }
+}

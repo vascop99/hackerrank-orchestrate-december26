@@ -1,0 +1,29 @@
+{
+ "key": "03af60b7101eb59a62ffa0c357d1078983d804d99bea65eb73a8cc2111052661",
+ "source": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Ford vertical ad: orange Ford Ranger PHEV pickup in a misty mountain landscape with award badges; headline 'DO MORE. BOOK A 72HR TEST DRIVE.', 'FORD RANGER PLUG-IN HYBRID', 'READY SET Ford'.",
+  "visible_text": [
+   "2026 Ford Ranger PHEV (badge)",
+   "WHAT CAR? VAN OF THE YEAR AWARDS 2026 (badge)",
+   "DO MORE. BOOK A 72HR TEST DRIVE.",
+   "FORD RANGER® PLUG-IN HYBRID",
+   "READY SET Ford",
+   "Colour coded door handles not UK specification"
+  ],
+  "people": "none",
+  "products": "Ford Ranger Plug-in Hybrid pickup (orange)",
+  "brand_elements": "Ford lockup; blue headline on black",
+  "cta_shown": "BOOK A 72HR TEST DRIVE",
+  "layout": "Vertical 9:16; photo 0-40% with badges at left 22-38%; headline 42-55%; model name 58-62%; Ford lockup ~60%; lower 35% black/empty",
+  "notable_details": [
+   "Explicit 72-hour test-drive CTA",
+   "Award badge 'What Car? Van of the Year 2026'",
+   "Bottom third of the canvas is empty black"
+  ]
+ }
+}

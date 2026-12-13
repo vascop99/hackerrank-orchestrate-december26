@@ -1,0 +1,59 @@
+{
+ "key": "d47ed9da70d5ab01c89f42db7e13245add9d501c5b1cd07da65e44825ed2c29e",
+ "source": "media/cursor/demo-first-review-1533986461599660.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 27,
+  "aspect": "square 1:1",
+  "summary": "Cursor interview-style video: a developer in a navy sweater talks at a desk with a closed-lid laptop (wide shots) intercut with close-ups; no screen recording; ends on the Cursor logo.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:04",
+    "scene": "Wide: developer seated behind a laptop (lid facing camera), chalkboard with diagrams and framed art behind",
+    "on_screen_text": null,
+    "product_or_app_shown": "laptop back only"
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:11",
+    "scene": "Close-up of the developer talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:11",
+    "t_end": "00:16",
+    "scene": "Wide shot at the laptop, gesturing",
+    "on_screen_text": null,
+    "product_or_app_shown": "laptop back only"
+   },
+   {
+    "t_start": "00:16",
+    "t_end": "00:24",
+    "scene": "Close-up talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:24",
+    "t_end": "00:27",
+    "scene": "Logo animation on light grey",
+    "on_screen_text": "CURSOR (logo)",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "never (no product UI shown)",
+  "first_brand_appearance": "00:25 (Cursor logo)",
+  "cta_moment": null,
+  "language_of_text": "en (no captions)",
+  "notable_details": [
+   "No captions or on-screen text before the logo; message depends on audio only",
+   "No screen recording: no demo preview, no test run, no passing test result shown",
+   "Same developer and set as review-agent-work-faster"
+  ]
+ }
+}

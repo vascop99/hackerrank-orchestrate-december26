@@ -1,0 +1,24 @@
+{
+ "key": "ea0ff81e72f1d4bd39eda2771fbc3e0f34bc2bc3aa812b8dadf399829c725ff4",
+ "source": "media/renault/discover-kangoo-28046608111677272.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Renault vertical still: white Renault Kangoo Van in a grey studio, 'RENAULT KANGOO VAN' text and the Renault diamond logo.",
+  "visible_text": [
+   "RENAULT KANGOO VAN",
+   "KANGOO VAN (number plate)"
+  ],
+  "people": "none",
+  "products": "Renault Kangoo Van (white, diesel/ICE version, not labelled electric)",
+  "brand_elements": "Renault diamond logo lower right",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; title 16-21% left; van 28-55%; logo 56-70% right; lower 30% grey gradient empty",
+  "notable_details": [
+   "No electric, test-drive or offer wording",
+   "Discovery/awareness creative only"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "key": "c18bb4ccb92aa0acb361719968c8732c59661152138c972251aeaa2afcb043c7",
+ "source": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 6,
+  "aspect": "4:5",
+  "summary": "Same Red Bull animated holiday party as festive-plans-1 in a 4:5 frame, ending on Zero and Pink Edition cans in a sleigh with 'Red Bull gives you wiiings.'",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Illustrated people with wings dance with reindeer under fairy lights, holding Red Bull cans",
+    "on_screen_text": null,
+    "product_or_app_shown": "Red Bull cans (small)"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "High-five; can poured toward reindeer",
+    "on_screen_text": null,
+    "product_or_app_shown": "Red Bull can"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:05",
+    "scene": "Close-up of reindeer back and tail",
+    "on_screen_text": "Red Bull g... (appearing at 00:04)",
+    "product_or_app_shown": "Red Bull can"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:06",
+    "scene": "End card: Red Bull Zero and The Pink Edition Sugarfree Forest Fruits cans in a pink sleigh",
+    "on_screen_text": "Red Bull gives you wiiings.",
+    "product_or_app_shown": "Red Bull Zero and Pink Edition cans"
+   }
+  ],
+  "first_product_appearance": "00:00 (small cans); hero cans 00:05",
+  "first_brand_appearance": "00:02",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Identical content to festive-plans-1; differs only in aspect ratio (4:5 vs 9:16)",
+   "No retailer availability, weekend, store or multipack message",
+   "Festive get-together montage"
+  ]
+ }
+}

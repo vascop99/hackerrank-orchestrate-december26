@@ -1,0 +1,23 @@
+{
+ "key": "640b0caaa1306da7e852b979025ceea893b057f6999c85624d05e4d8f6e7298f",
+ "source": "media/target/apple-holiday-assortment-1332346628909092.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Holiday gift still on cream background: 'Give the gift of whoa!' above three iPhones in cases (orange, black, yellow) and two tiles showing an iPad with Magic Keyboard and an AirTag.",
+  "visible_text": [
+   "Give the gift of whoa!"
+  ],
+  "people": "none",
+  "products": "Three iPhones (orange clear case, black, yellow), iPad with Magic Keyboard Folio, AirTag",
+  "brand_elements": "Apple logos on products; green tiles",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; headline 18-21%; iPhones 27-53%; iPad and AirTag tiles 56-85%",
+  "notable_details": [
+   "Multi-product holiday assortment (5 items), no prices",
+   "Headline style resembles a retailer gift ad; no retailer logo visible"
+  ]
+ }
+}

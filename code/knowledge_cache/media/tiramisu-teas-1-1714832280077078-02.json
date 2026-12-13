@@ -1,0 +1,32 @@
+{
+ "key": "e54c658263f4b835c8fde789141b1348cc288814e0d1a0aef5a843112c300f83",
+ "source": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "CHAGEE still: TWO matcha cups (tea'ramisu Matcha Latte and Matcha Latte with Cap) side by side in one polaroid, numbered 1 and 2.",
+  "visible_text": [
+   "CHAGEE",
+   "① tea'ramisu Matcha Latte",
+   "(earthy, creamy, smooth)",
+   "tiramisu base",
+   "Matcha tea base",
+   "Silky cap",
+   "② tea'ramisu Matcha Latte with Cap",
+   "(layered, creamy, indulgent)",
+   "CHAGEE (on cups)"
+  ],
+  "people": "none",
+  "products": "two cups: tea'ramisu Matcha Latte (green foam top) and tea'ramisu Matcha Latte with Cap",
+  "brand_elements": "CHAGEE logo top; handwritten annotations; polaroid on paper texture",
+  "cta_shown": null,
+  "layout": "Logo top (~8%). Name ① at ~17%. Polaroid with two cups 25-78% height. Name ② at 85-92%.",
+  "notable_details": [
+   "Two-cup framing (two different matcha drinks)",
+   "Matcha, not oolong/Da Hong Pao",
+   "No price, offer, pickup or store text"
+  ]
+ }
+}

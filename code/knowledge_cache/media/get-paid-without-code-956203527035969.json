@@ -1,0 +1,95 @@
+{
+ "key": "7cc35407398e0acb1ff9fa1a4b2cdc6277d9f31bc45c4a6a153fb57ff827ba15",
+ "source": "media/stripe/get-paid-without-code-956203527035969.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 26,
+  "aspect": "vertical 9:16",
+  "summary": "Stripe motion-graphics ad: 'Now that you can build faster / Launch sooner with Stripe', animated UI creating a Payment link for Lora.app ($15.00), sharing it in chat, payment notifications, 'Start selling in minutes with payment links', Stripe 'Get started today'.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Solid purple frame",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:04",
+    "scene": "Purple background, animated circles",
+    "on_screen_text": "Now that you can build faster",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:07",
+    "scene": "Purple background, dot on a line",
+    "on_screen_text": "Launch sooner with Stripe",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:10",
+    "scene": "Light UI: toolbar, '+' menu opens with Invoice / Subscription / Payment link; Payment link selected",
+    "on_screen_text": "Invoice / Subscription / Payment link",
+    "product_or_app_shown": "Stripe Dashboard create menu"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:14",
+    "scene": "Payment page form: Product - Choose existing or add new; selects Lora.app $15.00 USD",
+    "on_screen_text": "Payment page / After payment / Product / Choose existing or add new / + Add new product / Lora.app $15.00 USD",
+    "product_or_app_shown": "Payment Links form"
+   },
+   {
+    "t_start": "00:14",
+    "t_end": "00:16",
+    "scene": "Lora.app $15.00 payment card with Buy button and card logos; 'Create link' clicked",
+    "on_screen_text": "Lora.app / $15.00 / Buy / Create link",
+    "product_or_app_shown": "payment page preview"
+   },
+   {
+    "t_start": "00:16",
+    "t_end": "00:18",
+    "scene": "Chat bubbles: link shared",
+    "on_screen_text": "do we have a link to share? / here it is! / Lora.app https://buy.stripe.com/aF9Uk",
+    "product_or_app_shown": "shared payment link"
+   },
+   {
+    "t_start": "00:18",
+    "t_end": "00:20",
+    "scene": "Transition; stacked 'Payment Received!' notifications",
+    "on_screen_text": "Payment Received! now / Payment Received! 2 minutes ago",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:20",
+    "t_end": "00:25",
+    "scene": "Purple end text",
+    "on_screen_text": "Start selling in minutes with payment links",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:25",
+    "t_end": "00:26",
+    "scene": "End card",
+    "on_screen_text": "stripe / Get started today",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:07 (Dashboard create menu)",
+  "first_brand_appearance": "00:04 ('Launch sooner with Stripe')",
+  "cta_moment": "00:25 ('Get started today')",
+  "language_of_text": "en",
+  "notable_details": [
+   "No test mode shown anywhere: the shared link is a live-style URL https://buy.stripe.com/aF9Uk (no 'test_'), and no test-mode banner",
+   "No checkout / payment-method screen; payment shown only as 'Payment Received!' notifications (00:19)",
+   "Animated UI, no people",
+   "Currency USD ($15.00)"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+# Python 3.12+ (developed on 3.14). The core pipeline (build-cases, validate, evaluate, run --offline) uses only the
+# standard library. Install the SDK for the provider you run; versions are not pinned because the adapters were tested
+# only against scripted responses, not a live API.
+
+# --provider anthropic (Claude)
+anthropic
+
+# --provider openai (ChatGPT)
+openai
+
+# --provider deepseek needs no package: it calls DeepSeek's Anthropic-compatible endpoint with urllib.
+# Set DEEPSEEK_API_KEY. It relies on the media notes shipped in code/knowledge_cache/media/.
+
+# Optional: downscales large images before sending them to a vision model; also used by code/tools/contact_sheets.py
+Pillow
+
+# System dependency, not pip: gst-launch-1.0 (GStreamer) extracts 1 fps video frames for view_media and Phase 0 on
+# vision models (Claude, deepseek-flash) when they open a video; the shipped media notes often make that unnecessary.

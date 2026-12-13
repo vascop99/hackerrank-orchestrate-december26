@@ -1,0 +1,24 @@
+{
+ "key": "ef9344b293362732ae493f79444bcf7a3a949f6eb47ea43f92e64f7eb7ead3d2",
+ "source": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "LinkedIn vertical still: a woman in a red top in an office kitchen with a coffee mug and an elaborate coffee-brewing setup; headline 'Cut the bull$pend.' and LinkedIn logo.",
+  "visible_text": [
+   "Cut the bull$pend.",
+   "LinkedIn"
+  ],
+  "people": "woman in red top, looking sideways",
+  "products": "coffee mug, siphon-style coffee brewer",
+  "brand_elements": "LinkedIn wordmark",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; headline 37-52% left; LinkedIn logo 60-65% left",
+  "notable_details": [
+   "Same headline and layout as designed-to-work, different photo",
+   "No mention of views or conversions on the image; no CTA"
+  ]
+ }
+}

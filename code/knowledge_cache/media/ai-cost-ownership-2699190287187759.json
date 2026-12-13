@@ -1,0 +1,30 @@
+{
+ "key": "ebd0f9ee63dd6526f1956c4913b345e47acd9bea59b9af13d0793dbc7f3f2bf3",
+ "source": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Ramp 4:5 ad on blurred green background: 'AI costs. Clearer ownership.' with subtext 'See spend by team, project or key where available.' and UI cards: '$884K spent this week', 'Claude Opus 4.6 $598,400', 'Opus 4.6 Highest spend', '984M Total tokens consumed'.",
+  "visible_text": [
+   "ramp",
+   "AI costs. Clearer ownership.",
+   "See spend by team, project or key where available.",
+   "$884K spent this week",
+   "Claude Opus 4.6 $598,400",
+   "Opus 4.6 / Highest spend",
+   "984M / Total tokens consumed"
+  ],
+  "people": "none",
+  "products": "Ramp AI spend dashboard cards",
+  "brand_elements": "Ramp wordmark; Anthropic 'A\\' icon on the Opus card",
+  "cta_shown": null,
+  "layout": "4:5 (480x600); logo 6-9%; headline 15-28%; subtext 32-35%; UI cards 46-86%",
+  "notable_details": [
+   "Ownership/attribution message: spend by team, project or key ('where available' qualifier)",
+   "Shows a single model's spend ($598,400 of $884K) and token count",
+   "No CTA button"
+  ]
+ }
+}

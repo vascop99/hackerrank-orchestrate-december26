@@ -1,0 +1,23 @@
+{
+ "key": "8c18681caa43492e2726f6a163ad67a58782e3860894ab86cd6f114753edef47",
+ "source": "media/meesho/first-order-offer-953573607005202.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain marketplace product photo: a girls' Kerala-style pattu pavadai set (red embroidered blouse, cream skirt with gold and red border, matching gold-bordered shawl) on white.",
+  "visible_text": [
+   "s-10022669 (catalogue ID, bottom-left watermark)"
+  ],
+  "people": "none",
+  "products": "Children's traditional skirt-and-blouse set (cream/gold kasavu skirt, red blouse with gold floral embroidery, dupatta)",
+  "brand_elements": "none",
+  "cta_shown": null,
+  "layout": "Landscape ~4:3; garment fills frame; catalogue ID bottom-left ~96%",
+  "notable_details": [
+   "No first-order offer, price or CTA text in the image",
+   "Marketplace catalogue style (supplier ID watermark)"
+  ]
+ }
+}

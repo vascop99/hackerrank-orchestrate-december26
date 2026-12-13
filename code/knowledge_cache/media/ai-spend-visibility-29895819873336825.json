@@ -1,0 +1,31 @@
+{
+ "key": "0718721bccef81f94210801348cd4c4db399a639094e50f515d65a4fe7b95cbd",
+ "source": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Ramp 4:5 ad: 'AI spend changed. Know why.' with subtext 'Trace changes by provider and model.' and an 'Insights - AI token spend' dashboard card (Total spend $106K +32%, Price per million tokens $9.51 +17%), a Cursor $1,090 bar and '2.46B Output tokens'.",
+  "visible_text": [
+   "ramp",
+   "AI spend changed. Know why.",
+   "Trace changes by provider and model.",
+   "Insights / AI token spend / Overview / Briefing / API keys / People",
+   "Total spend $106K (↑32%)",
+   "Price per million tokens $9.51 (↑17%)",
+   "Cursor $1,090",
+   "2.46B Output tokens"
+  ],
+  "people": "none",
+  "products": "Ramp AI spend insights dashboard",
+  "brand_elements": "Ramp wordmark",
+  "cta_shown": null,
+  "layout": "4:5 (480x600); logo 6-9%; headline 15-28%; subtext 31-34%; UI cards 45-80%",
+  "notable_details": [
+   "Change-explanation message (why spend moved) by provider and model",
+   "Companion to ai-cost-ownership (ownership by team/project/key)",
+   "No CTA button"
+  ]
+ }
+}

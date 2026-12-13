@@ -1,0 +1,95 @@
+{
+ "key": "c0d54ca7b2e408fdaf3ba5988b6dee7f1cddb48433b810deeea91260c8abfc18",
+ "source": "media/lovable/tools-that-fit-35s-1553684446562893.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 35,
+  "aspect": "vertical 9:16",
+  "summary": "Lovable creator testimonial: a young man explains he built an AI booking assistant for a hair salon on Lovable; shows the prompt, the generated Atelier Hair Studio site, a WhatsApp-style test conversation, a deposit link, and the calendar booking; ends 'build one on Lovable. The links down below.'",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:07",
+    "scene": "Man in black t-shirt talks to camera in a home office",
+    "on_screen_text": "captions: if you run a salon / are trying to / book appointments / after you've closed. / And by morning / they've already booked",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:09",
+    "scene": "Flash transition; laptop shows the salon booking assistant widget",
+    "on_screen_text": "caption: So I built this on Lovable.; UI: AI Booking Assistant / Welcome to Atelier Hair Studio",
+    "product_or_app_shown": "booking assistant on salon site"
+   },
+   {
+    "t_start": "00:09",
+    "t_end": "00:12",
+    "scene": "Laptop: Lovable 'Ready to build, Harrison?' prompt with price list",
+    "on_screen_text": "captions: I asked it to build / a booking assistant / that answers; UI: Ready to build, Harrison? / Build a booking assistant for my hair salon that answers our WhatsApp...",
+    "product_or_app_shown": "Lovable prompt"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:14",
+    "scene": "Talking head",
+    "on_screen_text": "captions: checks availability, / and takes deposits.",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:14",
+    "t_end": "00:18",
+    "scene": "Laptop: generated 'ATELIER' site 'Beautiful Hair. Effortless Booking.' with build chat on the left",
+    "on_screen_text": "captions: And I didn't set / anything up / for the AI part, / I just asked for it.",
+    "product_or_app_shown": "generated salon website (Lovable editor preview)"
+   },
+   {
+    "t_start": "00:18",
+    "t_end": "00:23",
+    "scene": "He holds a red phone and plays the customer",
+    "on_screen_text": "captions: Now I'll be the customer. / \"Hi, how much is / a balayage and do / you have anything / for Thursday?\"",
+    "product_or_app_shown": "phone"
+   },
+   {
+    "t_start": "00:23",
+    "t_end": "00:27",
+    "scene": "Laptop: assistant replies with prices and booking slot",
+    "on_screen_text": "captions: It clearly understood / answered with prices,",
+    "product_or_app_shown": "assistant conversation"
+   },
+   {
+    "t_start": "00:27",
+    "t_end": "00:29",
+    "scene": "Deposit payment page (£49.00, Link / Amazon Pay buttons)",
+    "on_screen_text": "caption: and sent a deposit link.",
+    "product_or_app_shown": "deposit checkout"
+   },
+   {
+    "t_start": "00:29",
+    "t_end": "00:31",
+    "scene": "Calendar view with the booking",
+    "on_screen_text": "captions: And I just wake up / to the booking.",
+    "product_or_app_shown": "calendar booking"
+   },
+   {
+    "t_start": "00:31",
+    "t_end": "00:35",
+    "scene": "Talking head with red phone",
+    "on_screen_text": "captions: not be your receptionist / build one on Lovable. / The links down below.",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:07-00:08 (built assistant); Lovable prompt 00:09",
+  "first_brand_appearance": "00:07 (caption 'So I built this on Lovable.')",
+  "cta_moment": "00:33-00:35 ('build one on Lovable. The links down below.')",
+  "language_of_text": "en",
+  "notable_details": [
+   "Opens with the problem statement by a creator (00:00-00:07); the working result is shown from 00:07",
+   "Verification/test moment: he tests the built assistant as a customer at 00:18-00:29 (prices, deposit link, calendar booking)",
+   "No published URL text visible",
+   "Currency £ (deposit £49.00)"
+  ]
+ }
+}

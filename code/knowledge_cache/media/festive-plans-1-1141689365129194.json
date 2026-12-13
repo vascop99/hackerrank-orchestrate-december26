@@ -1,0 +1,53 @@
+{
+ "key": "b9a981369e036c46860099d51b1d99f9680e03b5d64ac1bed8b6d999a3f2f662",
+ "source": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 6,
+  "aspect": "vertical 9:16",
+  "summary": "Red Bull animated holiday ad: illustrated people with wings dance with reindeer under fairy lights, a reindeer drinks Red Bull, end on Red Bull Zero and Pink Edition cans in a sleigh with 'Red Bull gives you wiiings.'",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Hand-drawn party: woman with antlers and man in yellow (both with small wings, holding Red Bull cans) dance with two reindeer; fairy lights, music notes",
+    "on_screen_text": null,
+    "product_or_app_shown": "Red Bull cans in hands (small)"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "High-five; a can is poured toward a reindeer",
+    "on_screen_text": null,
+    "product_or_app_shown": "Red Bull can"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:05",
+    "scene": "Close-up of reindeer's back and fluffy tail, holding a can",
+    "on_screen_text": "Red Bull (text starts appearing at 00:04)",
+    "product_or_app_shown": "Red Bull can"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:06",
+    "scene": "End card: two cans in a pink sleigh: Red Bull Zero (silver-blue, 'ZERO CALORIES') and Red Bull The Pink Edition Sugarfree Forest Fruits",
+    "on_screen_text": "Red Bull gives you wiiings.",
+    "product_or_app_shown": "Red Bull Zero can, Red Bull Pink Edition Sugarfree (Forest Fruits) can"
+   }
+  ],
+  "first_product_appearance": "00:00 (cans in characters' hands); hero cans 00:05",
+  "first_brand_appearance": "00:02 (can logo); text 00:04",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Festive get-together/party montage throughout; no retailer name, availability, store or weekend message",
+   "No multipack shown: two single cans in a sleigh",
+   "Tagline 'Red Bull gives you wiiings.' at the end only",
+   "Same animation as festive-plans-2 (which is a 4:5 crop)"
+  ]
+ }
+}

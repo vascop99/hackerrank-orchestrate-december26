@@ -1,0 +1,25 @@
+{
+ "key": "bc7a43b7bb86fc003dd8b9e746da2fca2ce506dee7e5b9b42390edc796de3a30",
+ "source": "media/linkedin/designed-to-work-1117316390974202.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "LinkedIn vertical still: a man in a red sweater lounges upside-down on a curvy sculptural sofa holding a laptop; headline 'Cut the bull$pend.' and LinkedIn logo.",
+  "visible_text": [
+   "Cut the bull$pend.",
+   "LinkedIn"
+  ],
+  "people": "man in red sweater and blue shirt with laptop",
+  "products": "laptop; office lounge furniture",
+  "brand_elements": "LinkedIn wordmark",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; headline 37-52% left; LinkedIn logo 60-65% left",
+  "notable_details": [
+   "Wasted-spend message ('bull$pend') aimed at B2B advertisers",
+   "No product UI, metric or CTA",
+   "Same headline as views-without-conversions"
+  ]
+ }
+}

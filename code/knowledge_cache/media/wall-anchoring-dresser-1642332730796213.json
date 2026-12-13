@@ -1,0 +1,24 @@
+{
+ "key": "b779424da085ef2704af7cd57d710dc83f1910bad004ca28eb95f21fb3b2e788",
+ "source": "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Furniture-anchoring safety still: a white chest of drawers tipping forward with drawers open and toys/lamp on top, while a woman in a red cardigan gestures 'stop' toward it; headline 'Anchoring furniture keeps homes safer'.",
+  "visible_text": [
+   "Anchoring furniture keeps homes safer"
+  ],
+  "people": "adult woman in red cardigan and floral blouse, raising a hand",
+  "products": "white 4-drawer dresser (tipping over)",
+  "brand_elements": "no logo visible",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; headline 14-23% left; tipping dresser 37-83% left; woman 28-90% right",
+  "notable_details": [
+   "Shows the hazard (tip-over) directly, not a child",
+   "No offer, free-kit text, brand or CTA",
+   "wall-anchoring-dresser and wall-anchoring-family-safety-...-preview-1642332730796213 are byte-identical files"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "key": "5fbb15d13dd6f5157d83985bb7dbf7f5ade9bfb85825af20b9dd5e7e1837004a",
+ "source": "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Anker (soundcore) peer still: extreme close-up of a hand placing a plum-colored open-ear clip earbud decorated with a crystal cluster onto an ear.",
+  "visible_text": [
+   "ANKER"
+  ],
+  "people": "woman's ear and fingers (manicured nails)",
+  "products": "Anker soundcore AeroClip open-ear clip earbud (plum) with jeweled crystal accent",
+  "brand_elements": "ANKER wordmark top-left",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; ANKER wordmark top-left (~5% height); ear fills frame; earbud and fingers center-bottom (40-90%)",
+  "notable_details": [
+   "Ear-fit / jewelry-like styling close-up: shows how the clip sits on the ear",
+   "No product name, price or claim text besides ANKER",
+   "Frame from a video preview"
+  ]
+ }
+}

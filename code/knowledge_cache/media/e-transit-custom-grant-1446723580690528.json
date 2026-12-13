@@ -1,0 +1,26 @@
+{
+ "key": "c3e960e017570be406adf9003c6ea6e6e04cef0da6e5ab84d4cfa28277543ccb",
+ "source": "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Ford square ad: two women loading a lit white Ford E-Transit Custom van at dusk on a city street; headline 'CLOCK IN, FULLY CHARGED', 'Discover more today', 'ALL-ELECTRIC FORD E-TRANSIT CUSTOM', 'READY SET Ford'.",
+  "visible_text": [
+   "CLOCK IN, FULLY CHARGED",
+   "Discover more today",
+   "ALL-ELECTRIC FORD E-TRANSIT® CUSTOM™",
+   "READY SET Ford"
+  ],
+  "people": "two women (one in apron) at the open rear doors of the van",
+  "products": "Ford E-Transit Custom electric van with shelving",
+  "brand_elements": "Ford script in 'READY SET Ford' lockup; bright blue headline on black",
+  "cta_shown": "Discover more today",
+  "layout": "Square 600x600; photo 0-50%; headline 55-78% (blue); CTA 84-88%; model name 90-96% left; Ford lockup 90-96% right",
+  "notable_details": [
+   "No grant, price or incentive amount shown despite the file name 'grant'",
+   "Electric/charging message for business users"
+  ]
+ }
+}

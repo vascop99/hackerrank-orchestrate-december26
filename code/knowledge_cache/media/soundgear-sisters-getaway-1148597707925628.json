@@ -1,0 +1,131 @@
+{
+ "key": "d205f7804fe218af37b2bec6dced3026926c7068cff9ad298a6d81d952e0126b",
+ "source": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 44,
+  "aspect": "vertical 9:16",
+  "summary": "Creator-style vlog: two sisters reunite at an airport, weekend trip to Salt Lake City (5K run and music festival with a JBL activation), wearing JBL Soundgear Clips open-ear earbuds; small word-by-word subtitles throughout.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:03",
+    "scene": "Woman runs through an airport arrivals hall and hugs her sister",
+    "on_screen_text": "subtitles: '...distance sisters' / 'not for the weak'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:06",
+    "scene": "Car at night, parking lot selfie with suitcase, hotel window",
+    "on_screen_text": "subtitles: 'actually be illegal' / 'ask her to do' / 'the most random'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:07",
+    "scene": "Sister in a restaurant",
+    "on_screen_text": "subtitle: 'And you already'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:08",
+    "scene": "Hand holds an open purple charging case with purple JBL Soundgear Clips earbuds",
+    "on_screen_text": "subtitle: 'my JBL'",
+    "product_or_app_shown": "JBL Soundgear Clips (purple) in open case"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Sister in striped top adjusts hair in a colorful restaurant",
+    "on_screen_text": "subtitle: 'with the sis time'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Sister outdoors touching earbud by a race tent; selfie running on a street",
+    "on_screen_text": "subtitles: 'let's go to Salt Lake City' / 'and do a 5K'",
+    "product_or_app_shown": "earbud on ear (small)"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:14",
+    "scene": "Festival wristbands; green-lit festival dancing",
+    "on_screen_text": "subtitles: 'and then let's' / 'music festival after'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:14",
+    "t_end": "00:18",
+    "scene": "Hotel room: getting ready in a Brazil crochet top; both hold open earbud cases to camera at 00:17",
+    "on_screen_text": "subtitles: 'okay' / 'She also cooked' / 'with this hairstyle' / 'stuff like this more?'",
+    "product_or_app_shown": "Soundgear Clips cases (purple, blue) at 00:17"
+   },
+   {
+    "t_start": "00:18",
+    "t_end": "00:19",
+    "scene": "Close selfie, sister puts earbud into ear",
+    "on_screen_text": "subtitle: 'I'm so basic'",
+    "product_or_app_shown": "earbud being worn (ear fit)"
+   },
+   {
+    "t_start": "00:19",
+    "t_end": "00:23",
+    "scene": "JBL festival booth 'HEAR YOUR WORLD': phone on charging shelf, screen 'JBL TAP TO START', photo booth result with fireworks",
+    "on_screen_text": "JBL / TAP TO START / booth text 'HEAR YOUR WO(RLD)'; subtitles: 'with my hair' / 'had an activation' / 'at the festival' / 'much fun'",
+    "product_or_app_shown": "JBL activation booth"
+   },
+   {
+    "t_start": "00:23",
+    "t_end": "00:26",
+    "scene": "Night selfies at festival, stage lights, sister dancing in red top",
+    "on_screen_text": "subtitles: 'We literally just' / 'danced the night away' / 'which I feel' / 'And then the next day'",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:26",
+    "t_end": "00:30",
+    "scene": "Sisters in running gear holding blue case; DJ decks; sister at race tent touching ear",
+    "on_screen_text": "subtitles: 'it was the 5K' / 'I was terrified' / 'because my sister is'",
+    "product_or_app_shown": "blue earbud case at 00:27"
+   },
+   {
+    "t_start": "00:30",
+    "t_end": "00:34",
+    "scene": "Running the 5K with selfie camera, talking while running, high-five",
+    "on_screen_text": "subtitles: 'at running' / 'but we were able' / 'to talk and' / 'because of the' / 'open sound technology'",
+    "product_or_app_shown": "earbud visible on ear at 00:33"
+   },
+   {
+    "t_start": "00:34",
+    "t_end": "00:38",
+    "scene": "JBL table with charm bins and bracelet kits; making a keychain charm",
+    "on_screen_text": "subtitles: 'on these Soundgear Clips' / 'which is why' / 'I'm obsessed with them' / 'And then sadly'",
+    "product_or_app_shown": "JBL charms/accessories table"
+   },
+   {
+    "t_start": "00:38",
+    "t_end": "00:44",
+    "scene": "Post-race selfie; airport goodbye hug",
+    "on_screen_text": "subtitles: 'to say goodbye' / 'My fiance picked' / 'the airport' / 'I have a yes sister'",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:07 (purple Soundgear Clips in case)",
+  "first_brand_appearance": "00:07 (subtitle 'my JBL'); JBL logo 00:19",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Product named in subtitle 'on these Soundgear Clips' at ~00:34 and 'open sound technology' at ~00:34",
+   "Use case framed as trip + talking while running (open-ear awareness)",
+   "Ear-fit close-up at 00:18 (putting earbud in)",
+   "No price, retailer, offer or CTA text; subtitles are small word-by-word captions",
+   "Opens on airport reunion (not product)"
+  ]
+ }
+}

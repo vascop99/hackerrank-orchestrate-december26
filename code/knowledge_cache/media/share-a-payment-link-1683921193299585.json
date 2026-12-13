@@ -1,0 +1,110 @@
+{
+ "key": "e23b161d17e6ad5cc367cce1eb81bdece3489c2078e76ce0dba8779c9f24c3cd",
+ "source": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 47,
+  "aspect": "vertical 9:16",
+  "summary": "Stripe creator testimonial: a consultant explains he found Payment Links; screen recordings show creating a payment link (Consulting Session - 60 Minutes, A$299.00), a test link URL, Buy button embed, sharing via email and link-in-bio, checkout with card/AU BECS/WeChat/Alipay, and the dashboard; Stripe logo end card.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:07",
+    "scene": "Man in cap and clear glasses talking to camera (home office)",
+    "on_screen_text": "word captions: I WAS / COUNTLESS / CONSULTING / BUSINESS, / FOUND / ACTUALLY / WORK.",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:12",
+    "scene": "Split screen: Stripe 'Create a payment link' / 'Add a product' form above, presenter below",
+    "on_screen_text": "captions: PAYMENT / LITERALLY / 30 / SIMPLY / SEND IT; UI: Select type: Products or subscriptions / Product / Consulting Session - 60 Minutes / Amount A$299.00 / Preview",
+    "product_or_app_shown": "Stripe Payment Links creation UI"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:13",
+    "scene": "Checkout preview with '60' calendar icon and A$299.00",
+    "on_screen_text": "caption: AND",
+    "product_or_app_shown": "payment page preview"
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:14",
+    "scene": "Link created screen",
+    "on_screen_text": "caption: INSTANTLY.; UI: You've created your first test link / Consulting Session - 60 Minutes for $299.00 AUD / https://buy.stripe.com/test_... / Sandboxes are the new way to test",
+    "product_or_app_shown": "Stripe test-mode payment link"
+   },
+   {
+    "t_start": "00:14",
+    "t_end": "00:18",
+    "scene": "Buy button code embed panel and styling options",
+    "on_screen_text": "captions: FEATURE / DISCOVERED. / PAYMENT / ANYWHERE; UI: Buy button / Copy code",
+    "product_or_app_shown": "Buy button embed"
+   },
+   {
+    "t_start": "00:18",
+    "t_end": "00:19",
+    "scene": "Email signature 'Adam Stewart, Digital Marketing Consultant' with 'Pay via Stripe' button",
+    "on_screen_text": "caption: EMAIL",
+    "product_or_app_shown": "payment link in email"
+   },
+   {
+    "t_start": "00:19",
+    "t_end": "00:20",
+    "scene": "Checkout page thumbnail",
+    "on_screen_text": "caption: EVEN",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:20",
+    "t_end": "00:21",
+    "scene": "Phone: Instagram Links screen with 'Book Consultation buy.stripe.com/test_...'",
+    "on_screen_text": "caption: BIOS.",
+    "product_or_app_shown": "link in bio"
+   },
+   {
+    "t_start": "00:21",
+    "t_end": "00:26",
+    "scene": "Checkout: Pay with Link, Card, AU BECS Direct Debit, WeChat, Alipay; Generate QR code; Continue with Alipay; Powered by stripe",
+    "on_screen_text": "captions: CAN PAY / METHOD / PREFER / OR / PAYMENT",
+    "product_or_app_shown": "Stripe Checkout payment methods"
+   },
+   {
+    "t_start": "00:26",
+    "t_end": "00:33",
+    "scene": "Dashboard overview charts above presenter",
+    "on_screen_text": "captions: DASHBOARD / EVERYTHING / TIME. / WHEN / WHERE? / SECURITY / ALREADY",
+    "product_or_app_shown": "Stripe Dashboard"
+   },
+   {
+    "t_start": "00:33",
+    "t_end": "00:46",
+    "scene": "Presenter talking",
+    "on_screen_text": "captions: I WENT / PAYMENTS / RECEIVING / QUARTER / PAYMENTS / DIFFERENT / SAME / WORKFLOW / ONE. / MULTIPLE / TOOLS, / THAN / TO BE.",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:46",
+    "t_end": "00:47",
+    "scene": "End card",
+    "on_screen_text": "stripe",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:07 (payment link creation UI)",
+  "first_brand_appearance": "00:13 (buy.stripe.com URL); logo 00:46",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Test mode visible at 00:13-00:14: 'You've created your first test link' and URL https://buy.stripe.com/test_...; Instagram bio link also buy.stripe.com/test_ at 00:20",
+   "First payment interaction (checkout page) appears at 00:21; test-mode text appears earlier (00:13)",
+   "Currency AUD (A$299.00); Australian payment methods (AU BECS)",
+   "Opens on talking head with word captions; no product UI in the first 7 seconds",
+   "Language: English only"
+  ]
+ }
+}

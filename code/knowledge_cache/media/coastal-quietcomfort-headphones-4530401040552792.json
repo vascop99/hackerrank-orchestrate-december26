@@ -1,0 +1,80 @@
+{
+ "key": "ccc7c33288bc5294390d59139c3b6bd60c05549fe820ec6f2bca8ddf73bc0fe8",
+ "source": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 14,
+  "aspect": "4:5",
+  "summary": "Bose Coastal limited-edition collection: opens on the collection (earbuds, open earbuds, headphones), then a woman in denim with light-blue QuietComfort Headphones (2nd Gen), headphones on a denim jacket, Bose logo end.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Product line-up on blue gradient: light-blue QuietComfort headphones, earbuds in cases, open earbuds",
+    "on_screen_text": "BOSE / COASTAL / LIMITED-EDITION COLLECTION",
+    "product_or_app_shown": "Coastal Collection (headphones, earbuds, open earbuds)"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "Woman in oversized denim jacket puts on light-blue headphones",
+    "on_screen_text": "BOSE",
+    "product_or_app_shown": "QuietComfort Headphones (light blue)"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:04",
+    "scene": "Same, adjusting collar",
+    "on_screen_text": "Soak up",
+    "product_or_app_shown": "headphones"
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:06",
+    "scene": "Woman dancing with headphones on",
+    "on_screen_text": "Soak up epic sound",
+    "product_or_app_shown": "headphones"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:07",
+    "scene": "Close portrait wearing headphones",
+    "on_screen_text": "QuietComfort",
+    "product_or_app_shown": "headphones"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:08",
+    "scene": "Same portrait",
+    "on_screen_text": "QuietComfort Headphones (2nd Gen)",
+    "product_or_app_shown": "QuietComfort Headphones (2nd Gen)"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Headphones hanging on a folded denim jacket, grey background",
+    "on_screen_text": "BOSE",
+    "product_or_app_shown": "QuietComfort Headphones (2nd Gen)"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:14",
+    "scene": "Profile of woman with wind-blown hair wearing headphones; large BOSE logo bar across the frame",
+    "on_screen_text": "BOSE",
+    "product_or_app_shown": "headphones"
+   }
+  ],
+  "first_product_appearance": "00:00 (whole Coastal collection)",
+  "first_brand_appearance": "00:00",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Collection message first (00:00-00:02 'COASTAL LIMITED-EDITION COLLECTION'), then the specific SKU name 'QuietComfort Headphones (2nd Gen)' at 00:07-00:08",
+   "No availability, stock, price or retailer text",
+   "Headphones color: light blue/white with orange inner accents (Coastal edition)"
+  ]
+ }
+}

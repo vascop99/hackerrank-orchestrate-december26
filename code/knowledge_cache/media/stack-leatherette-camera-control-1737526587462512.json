@@ -1,0 +1,145 @@
+{
+ "key": "d8c7c7148ecbe8a8f77726eab4ba81787dee459d793e3f6c3ed60a191f25a6a7",
+ "source": "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 50,
+  "aspect": "vertical 9:16",
+  "summary": "DailyObjects Stack Leatherette 3D product film: a red case forms from particles, close-ups of camera bezel, buttons and logo dots, cases in four colors stacked, accessories (kickstand, wallet, grip) attach, end title 'Stack Leatherette Phone Cases'.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Black frame",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:06",
+    "scene": "Red/maroon case forms from red particles; back view with camera opening and four dots incl. DO logo",
+    "on_screen_text": "'Daily O...' embossed on case edge",
+    "product_or_app_shown": "red Stack Leatherette case (no phone)"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:08",
+    "scene": "Close-up: camera bezel and side button of red case on an iPhone (three cameras)",
+    "on_screen_text": null,
+    "product_or_app_shown": "camera bezel, button"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Navy then black case corner with textured dots and DO logo",
+    "on_screen_text": null,
+    "product_or_app_shown": "navy/black case detail"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Side profiles of red case: camera bump, Camera Control cut-out",
+    "on_screen_text": null,
+    "product_or_app_shown": "case side"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:13",
+    "scene": "Beige and navy cases side profiles with buttons",
+    "on_screen_text": null,
+    "product_or_app_shown": "beige, navy cases"
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:15",
+    "scene": "Cases stacked showing four colors: navy, beige, red, black",
+    "on_screen_text": null,
+    "product_or_app_shown": "four colors stacked"
+   },
+   {
+    "t_start": "00:15",
+    "t_end": "00:18",
+    "scene": "Black and red cases corners with logo dots",
+    "on_screen_text": null,
+    "product_or_app_shown": "black, red cases"
+   },
+   {
+    "t_start": "00:18",
+    "t_end": "00:21",
+    "scene": "Case edges in red, black, beige, navy with 'Daily Objects' embossed on the sides",
+    "on_screen_text": "Daily Objects (embossed)",
+    "product_or_app_shown": "four colors"
+   },
+   {
+    "t_start": "00:21",
+    "t_end": "00:27",
+    "scene": "Stacked phones in cases (red, beige, navy, grey); spiraling stack and swirl of cases around a black case",
+    "on_screen_text": null,
+    "product_or_app_shown": "cases on iPhones"
+   },
+   {
+    "t_start": "00:27",
+    "t_end": "00:31",
+    "scene": "Beige case with a silver wallet/magnetic plate attaching",
+    "on_screen_text": "Daily Objects (embossed)",
+    "product_or_app_shown": "wallet accessory"
+   },
+   {
+    "t_start": "00:31",
+    "t_end": "00:34",
+    "scene": "Red case with a fold-out metal kickstand",
+    "on_screen_text": null,
+    "product_or_app_shown": "kickstand accessory"
+   },
+   {
+    "t_start": "00:34",
+    "t_end": "00:38",
+    "scene": "Grey case with a blue circular grip labeled Daily Objects",
+    "on_screen_text": "Daily Objects (on grip)",
+    "product_or_app_shown": "grip accessory"
+   },
+   {
+    "t_start": "00:38",
+    "t_end": "00:47",
+    "scene": "Abstract arrangements: case edges in a pinwheel, fan circle, floating cases in four colors",
+    "on_screen_text": "Daily Objects (embossed)",
+    "product_or_app_shown": "cases in four colors"
+   },
+   {
+    "t_start": "00:47",
+    "t_end": "00:48",
+    "scene": "Light grey frame with a dot",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:48",
+    "t_end": "00:49",
+    "scene": "End title",
+    "on_screen_text": "Stack Leatherette Phone Cases",
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:49",
+    "t_end": "00:50",
+    "scene": "DO logo",
+    "on_screen_text": "DO (logo)",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:01",
+  "first_brand_appearance": "00:02 (embossed 'Daily O...'); logo dots 00:03",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "No people and no in-hand shot; pure 3D product renders",
+   "Only on-screen text: embossed 'Daily Objects' and end title 'Stack Leatherette Phone Cases' (00:48)",
+   "Colors: red/maroon, navy, beige, black (and grey)",
+   "Fit details: camera bezel and Camera Control cut-out at 00:06-00:12",
+   "No phone-model compatibility text, no price/offer"
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "key": "c9ed337e84e90c2fb33f6e189685b8c4b503c08c2ec090dbfbba54e663f3182c",
+ "source": "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "New Balance square offer ad: NB logo, 'Up to 40% off select styles', three New Balance shopping bags with tissue, and offer terms (newbalance.com and participating stores, Nov 19 - Dec 28, 2026).",
+  "visible_text": [
+   "NB (logo)",
+   "Up to 40% off select styles",
+   "new balance (bags)",
+   "Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer."
+  ],
+  "people": "none",
+  "products": "New Balance shopping bags (no shoes shown)",
+  "brand_elements": "NB logo; 'new balance' on bags; beige background",
+  "cta_shown": null,
+  "layout": "Square 600x600; logo 6-11%; headline 19-35%; bags 45-74%; terms 87-96%",
+  "notable_details": [
+   "Valid online AND in participating stores, Nov 19 - Dec 28, 2026",
+   "No footwear shown despite the file name",
+   "Discount 'up to 40%' on select styles only"
+  ]
+ }
+}

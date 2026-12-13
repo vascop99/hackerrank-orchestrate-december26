@@ -1,0 +1,22 @@
+{
+ "key": "ddd8fd0fe90601980c67b86daf937ae4f8631400b441aee266052ca73174a179",
+ "source": "media/apple/android-trade-in-1059952120380116.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain product render on white: a black iPhone Pro (triple camera, back view) next to its front screen with an abstract black-and-white wallpaper.",
+  "visible_text": [],
+  "people": "none",
+  "products": "iPhone Pro in black titanium (back and front)",
+  "brand_elements": "Apple logo on the phone back only",
+  "cta_shown": null,
+  "layout": "Square; phone pair centered (8-92% height); white background; no text",
+  "notable_details": [
+   "Despite the file name 'android-trade-in', no Android device and no trade-in text or offer appear",
+   "Pure product shot: no headline, price, or CTA",
+   "Twin of iphone-trade-in (same render in white titanium)"
+  ]
+ }
+}

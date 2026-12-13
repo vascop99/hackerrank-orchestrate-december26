@@ -1,0 +1,24 @@
+{
+ "key": "e218f1aed8e94b32370bd583e8c3106124b4e9d90d3a67eab487eab96f085573",
+ "source": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Anker peer still from a reviewer video: smiling man in navy t-shirt holds a dark open-ear clip earbud toward the camera (earbud in focus, face blurred), caption 'The Anker'.",
+  "visible_text": [
+   "The Anker (cyan subtitle, center)"
+  ],
+  "people": "man with beard, navy t-shirt",
+  "products": "Anker open-ear clip earbud (dark navy/black)",
+  "brand_elements": "none besides caption",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; earbud held up at ~35% height left of center; subtitle 'The Anker' at ~62% height center",
+  "notable_details": [
+   "Reviewer/creator testimonial format (product held to camera)",
+   "Topic per file name: call clarity; not visible in this single frame",
+   "No price or offer text"
+  ]
+ }
+}

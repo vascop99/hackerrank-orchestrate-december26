@@ -1,0 +1,24 @@
+{
+ "key": "b3775d6ecda7a18ca520f522403963a33f61ada36ee79b8c5c536f65f13be313",
+ "source": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Furniture-anchoring safety still: a woman in a red cardigan holding a power drill, arms crossed, beside a white dresser with a toddler playing with blocks; headline 'Anchoring furniture keeps homes safer'.",
+  "visible_text": [
+   "Anchoring furniture keeps homes safer"
+  ],
+  "people": "adult woman (front, confident pose); toddler on the floor",
+  "products": "white chest of drawers (dresser); cordless drill",
+  "brand_elements": "no logo visible",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; headline 14-23% left; dresser 55-80% left; woman 30-100% right; toddler 75-98% left",
+  "notable_details": [
+   "No 'free kit' offer text despite the file name",
+   "Family/child context shown (toddler near dresser)",
+   "No brand name or CTA"
+  ]
+ }
+}

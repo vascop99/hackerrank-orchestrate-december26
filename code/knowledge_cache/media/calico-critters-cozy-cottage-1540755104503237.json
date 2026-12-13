@@ -1,0 +1,74 @@
+{
+ "key": "b8c669c320e2fbd17914e0093b179ab5180e58e39679e563c8b1ca169cee01bb",
+ "source": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 16,
+  "aspect": "16:9 landscape",
+  "summary": "Calico Critters Red Roof Cozy Cottage Starter Home: two children play with the cottage, rabbit figure inside the rooms, ends on box and assembled house.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Cottage on a grassy set with many critter figures in front; logo top-left",
+    "on_screen_text": "Calico Critters®",
+    "product_or_app_shown": "Red Roof Cozy Cottage with figures"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:04",
+    "scene": "Girl and boy at a table, excited, playing with the cottage",
+    "on_screen_text": "small print: *Actual product may differ in design and specifications.",
+    "product_or_app_shown": "Cozy Cottage"
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:06",
+    "scene": "Girl smiles beside the cottage; rabbit appears in the balcony window",
+    "on_screen_text": "small print: *Actual product may differ in design and specifications.",
+    "product_or_app_shown": "Cozy Cottage, rabbit figure"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:07",
+    "scene": "Cottage outdoors on grass set, rabbit at the door",
+    "on_screen_text": null,
+    "product_or_app_shown": "Cozy Cottage"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:11",
+    "scene": "Split screens of interior play details: door and mailbox, sofa and table, bed, bathtub",
+    "on_screen_text": null,
+    "product_or_app_shown": "cottage furniture accessories"
+   },
+   {
+    "t_start": "00:11",
+    "t_end": "00:12",
+    "scene": "Girl holds rabbit figure to her cheek",
+    "on_screen_text": "small print: *Actual product may differ in design and specifications.",
+    "product_or_app_shown": "rabbit figure"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:16",
+    "scene": "End card: product box and open house with furniture",
+    "on_screen_text": "Calico Critters / Red Roof Cozy Cottage Starter Home / Premier chalet douillet au toit rouge",
+    "product_or_app_shown": "boxed Red Roof Cozy Cottage Starter Home"
+   }
+  ],
+  "first_product_appearance": "00:00",
+  "first_brand_appearance": "00:00",
+  "cta_moment": null,
+  "language_of_text": "en (product name also in French on box card)",
+  "notable_details": [
+   "Play-focused: children playing and interior play details; no unboxing sequence and no gift wording",
+   "Box shown only on the end card 00:12-00:16",
+   "No delivery promise, price or retailer text",
+   "Landscape 16:9"
+  ]
+ }
+}

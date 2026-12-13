@@ -1,0 +1,23 @@
+{
+ "key": "0720a910486a98dbbb45473693d7a583104407fe3f7983126907507b48b3f2db",
+ "source": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain e-commerce product shot: young man wearing a black Nike polo shirt with a small white logo on a white background.",
+  "visible_text": [
+   "NIKE (small chest logo)"
+  ],
+  "people": "young man with short twists, black polo, black checked trousers",
+  "products": "Nike black piqué polo shirt",
+  "brand_elements": "Nike swoosh/wordmark on the chest",
+  "cta_shown": null,
+  "layout": "Square; model centered, framed from head to upper thighs; white background; no overlay text",
+  "notable_details": [
+   "No offer, first-order discount or CTA text in the image",
+   "Catalogue-style image, not an ad layout"
+  ]
+ }
+}

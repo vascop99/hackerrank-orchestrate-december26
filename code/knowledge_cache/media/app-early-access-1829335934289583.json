@@ -1,0 +1,21 @@
+{
+ "key": "13c9e01daad3bb55f60429ebd107b436bd5e899339cea1c131c951d7a0d1901e",
+ "source": "media/puma/app-early-access-1829335934289583.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "PUMA wide banner (~1.9:1): two young models in retro PUMA outfits (red plaid skirt; patterned tracksuit with orange stripes and red suede sneakers) in a rustic room with a boombox, posters and a fan; white PUMA cat logo top-left.",
+  "visible_text": [],
+  "people": "young woman and young man, styled, posing",
+  "products": "PUMA apparel and red suede sneakers",
+  "brand_elements": "PUMA cat logo top-left; green paint strokes on the left edge",
+  "cta_shown": null,
+  "layout": "Landscape ~1.91:1; logo 5-30% height top-left; models centre-right; no text",
+  "notable_details": [
+   "No app, early-access or offer text on the image",
+   "Lifestyle/collection imagery only"
+  ]
+ }
+}

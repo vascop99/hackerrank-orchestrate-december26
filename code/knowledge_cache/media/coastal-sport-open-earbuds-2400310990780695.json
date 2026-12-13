@@ -1,0 +1,27 @@
+{
+ "key": "d7e85076b5d42055d2ff5a2f30eda54cf1f253feb54dab5bbfa27f5a407c1c0e",
+ "source": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Bose still: young man in navy jacket wearing navy Sport Open Earbuds, two stacked crops (portrait above, ear close-up below).",
+  "visible_text": [
+   "Flex a cool hue",
+   "BOSE",
+   "Sport Open Earbuds",
+   "BOSE (on earbud)"
+  ],
+  "people": "young man with brown hair, navy zip jacket over green t-shirt",
+  "products": "Bose Sport Open Earbuds in navy (Coastal color), worn on the ear",
+  "brand_elements": "BOSE wordmark (white, italic) at the divider; logo on the earbud",
+  "cta_shown": null,
+  "layout": "Top half (0-53% height): man pulling up his hood, earbud on left ear; headline 'Flex a cool hue' at ~45% height, left. White divider line with BOSE wordmark at ~53%. Bottom half (53-100%): close-up of ear wearing the earbud, 'Sport Open Earbuds' at ~58% height, right.",
+  "notable_details": [
+   "Product name 'Sport Open Earbuds' (open-ear earbuds), no 'Coastal Collection' wording on the image",
+   "No price, availability or stock text",
+   "Shows ear fit clearly in bottom close-up"
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "key": "01ea22b80f16f0f4d024527cd4cc78ab9c35bc5048a528b702aa599fd29bf19f",
+ "source": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 16,
+  "aspect": "vertical 9:16",
+  "summary": "Amazon Grocery ad: same opening as the household version (woman, doorstep bags, 'Low prices, every day.' phone), then she drinks from a mug at a kitchen table while a man drinks a green smoothie; end card 'Spend less. Smile more.'",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Woman walks out to Amazon Grocery bags on doorstep",
+    "on_screen_text": "amazon grocery (bag print)",
+    "product_or_app_shown": "Amazon Grocery bags"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:03",
+    "scene": "Woman talking to camera",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:05",
+    "scene": "Phone with Amazon grocery screen",
+    "on_screen_text": "amazon / Low prices, every day. / amazon grocery",
+    "product_or_app_shown": "Amazon app"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:08",
+    "scene": "Woman at kitchen table with a white mug, talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Man in grey sweatshirt drinks a green smoothie in the kitchen",
+    "on_screen_text": null,
+    "product_or_app_shown": "green smoothie"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Woman sips from mug",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:16",
+    "scene": "End card: Amazon Grocery bag with vegetables",
+    "on_screen_text": "Spend less. Smile more. / amazon grocery",
+    "product_or_app_shown": "Amazon Grocery bag"
+   }
+  ],
+  "first_product_appearance": "00:00",
+  "first_brand_appearance": "00:00 (bag print)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Health/fiber angle implied by the green smoothie (00:08-00:10); no fiber text on screen",
+   "No specific fiber products or prices shown",
+   "Same first 5 seconds as grocery-feeding-a-household"
+  ]
+ }
+}

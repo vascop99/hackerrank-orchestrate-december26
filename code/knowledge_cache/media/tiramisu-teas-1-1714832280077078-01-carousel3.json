@@ -1,0 +1,87 @@
+{
+ "key": "5214f2c5fe4752615c753bff6a41cb57a3a735d14ae592ffc92aead813d3a81b",
+ "source": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-02.jpg\nmedia/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "carousel",
+  "card_count": 3,
+  "summary": "CHAGEE 3-card carousel: card 1 single Da Hong Pao milk tea with cap; card 2 two matcha lattes; card 3 hot Da Hong Pao milk tea in a paper cup.",
+  "cards": [
+   {
+    "card": 1,
+    "summary": "CHAGEE still: ONE cup of tea'ramisu Da Hong Pao Milk tea with Cap (clear cup with cocoa-dusted silky cap) in a polaroid frame, plus a small polaroid of swirled Da Hong Pao tea.",
+    "visible_text": [
+     "CHAGEE (logo with opera-mask emblem, top)",
+     "layered, creamy, indulgent",
+     "Silky cap & cocoa dusting",
+     "Da Hong Pao tea",
+     "tiramisu Base",
+     "tea'ramisu Da Hong Pao Milk tea with Cap",
+     "CHAGEE (on cup)"
+    ],
+    "people": "none",
+    "products": "one cup: tea'ramisu Da Hong Pao (oolong) Milk tea with Cap",
+    "brand_elements": "CHAGEE logo top center; handwritten-style brown annotations; polaroid frames on light paper texture",
+    "cta_shown": null,
+    "layout": "Logo top (~8% height). Main polaroid left-center (25-78% height) with the single cup; small polaroid right (35-75%) with tea swirl. Product name in script at bottom (85-93%).",
+    "notable_details": [
+     "Single-cup framing: exactly one drink shown",
+     "Drink is the Da Hong Pao (oolong) milk tea with cap",
+     "No price, offer, pickup or store text"
+    ]
+   },
+   {
+    "card": 2,
+    "summary": "CHAGEE still: TWO matcha cups (tea'ramisu Matcha Latte and Matcha Latte with Cap) side by side in one polaroid, numbered 1 and 2.",
+    "visible_text": [
+     "CHAGEE",
+     "① tea'ramisu Matcha Latte",
+     "(earthy, creamy, smooth)",
+     "tiramisu base",
+     "Matcha tea base",
+     "Silky cap",
+     "② tea'ramisu Matcha Latte with Cap",
+     "(layered, creamy, indulgent)",
+     "CHAGEE (on cups)"
+    ],
+    "people": "none",
+    "products": "two cups: tea'ramisu Matcha Latte (green foam top) and tea'ramisu Matcha Latte with Cap",
+    "brand_elements": "CHAGEE logo top; handwritten annotations; polaroid on paper texture",
+    "cta_shown": null,
+    "layout": "Logo top (~8%). Name ① at ~17%. Polaroid with two cups 25-78% height. Name ② at 85-92%.",
+    "notable_details": [
+     "Two-cup framing (two different matcha drinks)",
+     "Matcha, not oolong/Da Hong Pao",
+     "No price, offer, pickup or store text"
+    ]
+   },
+   {
+    "card": 3,
+    "summary": "CHAGEE still: one hot paper cup (patterned orange/brown CHAGEE cup with black lid) of tea'ramisu Da Hong Pao Milk tea in stacked polaroids.",
+    "visible_text": [
+     "CHAGEE",
+     "velvety, full-bodied, smooth",
+     "tiramisu Base",
+     "Da Hong Pao tea",
+     "tea'ramisu Da Hong Pao Milk tea",
+     "CHAGEE (on cup)"
+    ],
+    "people": "none",
+    "products": "one paper cup of tea'ramisu Da Hong Pao Milk tea (no cap)",
+    "brand_elements": "CHAGEE logo; ornate patterned paper cup; lace texture background",
+    "cta_shown": null,
+    "layout": "Logo top (~8%). Stacked polaroids 18-80% with the cup centered. Product name at bottom (86-93%).",
+    "notable_details": [
+     "Single cup, hot/paper-cup version of the Da Hong Pao milk tea (no silky cap)",
+     "No price, offer, pickup or store text"
+    ]
+   }
+  ],
+  "notable_details": [
+   "The tiramisu-teas-1 and tiramisu-teas-2 carousels contain byte-identical images (same three cards in the same order)",
+   "Card 1 is the same image as the standalone still tiramisu-teas-1-...-01 (single oolong cup); card 2 the same as ...-02 (two matcha cups)"
+  ]
+ }
+}

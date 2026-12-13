@@ -1,0 +1,25 @@
+{
+ "key": "74c63db2ca404d2cb035577ca33077017c75afca2dfc4920850e5ab0a920932e",
+ "source": "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Square peer still: 'Switch to Square and get paid faster.' above a photo of a bartender taking payment on a Square register at a bar.",
+  "visible_text": [
+   "Square (logo)",
+   "Switch to Square and get paid faster."
+  ],
+  "people": "red-haired staff member with glasses behind a bar, customers paying",
+  "products": "Square Register (stand screen) and card reader",
+  "brand_elements": "Square logo top center; serif headline",
+  "cta_shown": null,
+  "layout": "Logo at ~12% height; headline 22-35%; photo 40-90%",
+  "notable_details": [
+   "Switching message ('Switch to Square') with speed of payment ('get paid faster')",
+   "In-person bar/restaurant payments",
+   "No price or offer"
+  ]
+ }
+}

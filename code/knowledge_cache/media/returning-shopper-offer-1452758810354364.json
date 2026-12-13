@@ -1,0 +1,23 @@
+{
+ "key": "05576bd6f36dd3a704d5526a166534ae15021ce00932841182941e21d33d0963",
+ "source": "media/meesho/returning-shopper-offer-1452758810354364.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain marketplace product photo: a bunch of metallic chrome balloons in purple and gold.",
+  "visible_text": [
+   "s-100891401 (catalogue ID, bottom-left)"
+  ],
+  "people": "none",
+  "products": "Chrome party balloons (purple and gold)",
+  "brand_elements": "none (faint watermark)",
+  "cta_shown": null,
+  "layout": "Landscape ~6:5; balloons fill frame; catalogue ID bottom-left ~95%",
+  "notable_details": [
+   "No returning-shopper offer, price or CTA text in the image",
+   "Marketplace catalogue style"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "key": "29c71f3fc492e254da1ef912b7b7b8569a8747a298a60a5333b6c345576cc694",
+ "source": "media/lindt/christmas-gifts-delivered-1155160400293009.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Lindt Christmas still: Christmas tree wrapped in a red Lindt ribbon with wrapped gifts below, gold 'Lindt' logo and text 'Chocolate Gifts Delivered to your Door'.",
+  "visible_text": [
+   "Lindt (logo)",
+   "Chocolate Gifts Delivered to your Door",
+   "Lindt (on ribbon, repeated)"
+  ],
+  "people": "none",
+  "products": "Lindt chocolate gifts (wrapped boxes, gold balls)",
+  "brand_elements": "Lindt gold script logo and crest; red/gold palette",
+  "cta_shown": null,
+  "layout": "4:5 (480x600); logo 17-32%; headline 41-63%; gifts 70-95%",
+  "notable_details": [
+   "Delivery-to-door message for holiday gifting",
+   "No price, offer or deadline shown"
+  ]
+ }
+}

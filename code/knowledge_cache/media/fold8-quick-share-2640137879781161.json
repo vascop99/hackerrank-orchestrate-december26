@@ -1,0 +1,74 @@
+{
+ "key": "95eb60480bb206e2e63159faaff186e8cce4e2efc233de52a1d86f7cb15e9e3f",
+ "source": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 16,
+  "aspect": "4:5",
+  "summary": "Samsung 'switchers' ad with a different cast: people on sofas, a woman unfolds a lavender Fold8, Quick Share demo on the open screen, ends on Galaxy Z Fold8 Ultra | Fold8 'with Quick Share'.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:02",
+    "scene": "Woman in yellow cardigan on blue sofa holding a phone; man beside her",
+    "on_screen_text": "SAMSUNG presents",
+    "product_or_app_shown": "phone in hand"
+   },
+   {
+    "t_start": "00:02",
+    "t_end": "00:08",
+    "scene": "Group conversation: man in green shirt, woman in yellow, older woman in patterned sweater, man in white tank top",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Close-up: woman holds an unfolding lavender Fold8 (screen shows 12:45)",
+    "on_screen_text": "small print: Quick Share available between select Galaxy devices and compatible Apple devices; subj. to change without notice and provided by Google. Requires Bluetooth connection. AirDrop® is a registered trademark of Apple Inc.",
+    "product_or_app_shown": "lavender Galaxy Z Fold8 unfolding"
+   },
+   {
+    "t_start": "00:10",
+    "t_end": "00:12",
+    "scene": "Hands on the open Fold8 screen: Quick Share sheet, then a shared photo of two people",
+    "on_screen_text": "Quick Share",
+    "product_or_app_shown": "Fold8 Quick Share UI"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:13",
+    "scene": "Shirtless man smiling on sofa",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:15",
+    "scene": "Product shot: burgundy Fold8 Ultra and lavender Fold8 on a table",
+    "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share",
+    "product_or_app_shown": "Galaxy Z Fold8 Ultra and Fold8"
+   },
+   {
+    "t_start": "00:15",
+    "t_end": "00:16",
+    "scene": "Black end card",
+    "on_screen_text": "SAMSUNG",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:08 (Fold8 unfolding)",
+  "first_brand_appearance": "00:00",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Feature message: Quick Share (sharing with Apple devices); on-screen 'Quick Share' at 00:10-00:12",
+   "Product shown unfolding at 00:08 (earlier than keep-group-chats, where the product card is the main product moment)",
+   "No price, trade-in or switcher offer text",
+   "Opening 00:00-00:02 'SAMSUNG presents' over a sofa scene, same format as keep-group-chats"
+  ]
+ }
+}

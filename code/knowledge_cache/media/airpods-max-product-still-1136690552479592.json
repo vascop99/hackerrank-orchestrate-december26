@@ -1,0 +1,23 @@
+{
+ "key": "7876f36e10f7e18e547c44b1d01f72fdb9fdca7fc04c8ab08ed2302cc068581f",
+ "source": "media/target/airpods-max-product-still-1136690552479592.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Plain product render on white: a pair of white Apple AirPods (in-ear earbuds with stems, 'R' marked), NOT AirPods Max headphones.",
+  "visible_text": [
+   "R (on the right earbud stem)"
+  ],
+  "people": "none",
+  "products": "Apple AirPods (4th-gen style earbuds)",
+  "brand_elements": "none (no logo or text)",
+  "cta_shown": null,
+  "layout": "Square; earbuds centred 17-80% height; white background",
+  "notable_details": [
+   "Despite the file name 'airpods-max-product-still', the image shows AirPods earbuds, not over-ear AirPods Max",
+   "No product name, headline, price or CTA"
+  ]
+ }
+}

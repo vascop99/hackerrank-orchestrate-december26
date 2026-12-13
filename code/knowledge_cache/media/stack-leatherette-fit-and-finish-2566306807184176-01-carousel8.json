@@ -1,0 +1,127 @@
+{
+ "key": "23c3b331ea9ce4ce52b33d40325dd77d7d557697665304e6aff4c8b5ee117052",
+ "source": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "carousel",
+  "card_count": 8,
+  "summary": "DailyObjects Stack Leatherette 8-card gallery: color line-up first (card 1), then fit and finish details, in-hand shots, camera control, accessories.",
+  "cards": [
+   {
+    "card": 1,
+    "summary": "Color line-up: Stack Leatherette cases fanned out in black, navy, red (maroon), beige/tan and dark grey",
+    "visible_text": [
+     "Stack Leatherette",
+     "A Finer Way To Stack",
+     "DO (DailyObjects logo)"
+    ],
+    "products": "five Stack Leatherette iPhone cases in different colors",
+    "layout": "headline top-left (~14%), logo top-right; cases fill lower 70%",
+    "notable_details": [
+     "Shows the color choices (gallery of colors)"
+    ]
+   },
+   {
+    "card": 2,
+    "summary": "Close-up of a navy Stack Leatherette case on an iPhone, showing the edge and button cut-outs",
+    "visible_text": [
+     "Simply Timeless",
+     "A Refined Silhouette of Rich Leatherette.",
+     "DO"
+    ],
+    "products": "navy case",
+    "layout": "headline top-left, case diagonal lower 75%",
+    "notable_details": [
+     "Fit/finish detail of edges"
+    ]
+   },
+   {
+    "card": 3,
+    "summary": "In-hand lifestyle shot: woman in black blazer holds a phone in a red/maroon Stack Leatherette case",
+    "visible_text": [],
+    "products": "red/maroon case in hand",
+    "layout": "full-bleed photo, phone center-right (~40-60% height); no text",
+    "notable_details": [
+     "No text or logo on this card",
+     "Same image as the standalone still ...-03 (in-hand shot)",
+     "Single color shown (red/maroon)"
+    ]
+   },
+   {
+    "card": 4,
+    "summary": "Macro of the raised camera bezel on a beige case",
+    "visible_text": [
+     "Elevated Protection",
+     "Raised Camera Bezel For Everyday Protection.",
+     "DO"
+    ],
+    "products": "beige case camera area",
+    "layout": "headline top-left; macro fills lower 70%",
+    "notable_details": [
+     "Fit detail: raised camera bezel"
+    ]
+   },
+   {
+    "card": 5,
+    "summary": "Exploded diagram of the camera-control button layers on a red case",
+    "visible_text": [
+     "Always In Control",
+     "Intuitive Camera Control For Effortless Interaction.",
+     "Matte Glass",
+     "Metal Frame",
+     "Silicone",
+     "Printed Circuit Board",
+     "Silicone Coating",
+     "DO"
+    ],
+    "products": "camera control button layers",
+    "layout": "headline top-left; diagram center-left; case corner bottom-right",
+    "notable_details": [
+     "Camera Control feature"
+    ]
+   },
+   {
+    "card": 6,
+    "summary": "Person in beige blazer and black boots holds a phone in a black case while sitting",
+    "visible_text": [],
+    "products": "black case in hand",
+    "layout": "full-bleed photo, no text",
+    "notable_details": [
+     "No text"
+    ]
+   },
+   {
+    "card": 7,
+    "summary": "Accessory ecosystem: navy, red and beige cases with stand, lanyard, grip and wallet attachments",
+    "visible_text": [
+     "Do More With Stack",
+     "Mix. Match. Make It Yours!",
+     "DO"
+    ],
+    "products": "cases with Stack accessories (lanyard, stand, grip, wallet)",
+    "layout": "headline top-left; products lower 70%",
+    "notable_details": [
+     "Modular accessories"
+    ]
+   },
+   {
+    "card": 8,
+    "summary": "Three cases (navy, red, black) lying on a red round table",
+    "visible_text": [],
+    "products": "three Stack Leatherette cases",
+    "layout": "full-bleed photo, no text",
+    "notable_details": [
+     "Multiple colors, no text"
+    ]
+   }
+  ],
+  "notable_details": [
+   "Color choices appear on card 1 (before the fit detail cards 2 and 4)",
+   "Phone-model compatibility is not stated in text on any card (iPhones with 3 cameras shown)",
+   "No price, offer or delivery text on any card",
+   "Used by ad_33, ad_36 and ad_153 (same 8 cards)"
+  ]
+ }
+}

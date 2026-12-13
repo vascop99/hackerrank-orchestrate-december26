@@ -1,0 +1,28 @@
+{
+ "key": "1c856d58c2f8bef247cd46b422497ae94e8c8669d5c0cfc31c20567578931c72",
+ "source": "media/postman/api-platform-guide-908447204974668.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Postman square guide ad, general edition: same headline 'A faster way to tame API sprawl.', body and 'Read the guide' button; the guide cover is titled 'API Platform Engineering: From API Sprawl to Governed by Default'.",
+  "visible_text": [
+   "POSTMAN",
+   "A faster way to tame API sprawl.",
+   "Platform engineering tips for a growing API footprint.",
+   "Read the guide",
+   "Cover: POSTMAN / API Platform Engineering: / From API Sprawl to Governed by Default"
+  ],
+  "people": "none",
+  "products": "Postman e-book / guide (general edition)",
+  "brand_elements": "Postman orange logo; peach gradient; orange button",
+  "cta_shown": "Read the guide",
+  "layout": "Square 600x600; logo 7-10%; headline 20-37%; body 46-61% left; button 70-78% left; guide cover 43-93% right",
+  "notable_details": [
+   "Only difference from the finserv ad: cover title ('API Platform Engineering' vs 'Platform Engineering for Financial Services') and body line breaks",
+   "The general cover still shows a bank-building icon and a $ coin (same illustration as the finserv edition), so the two guides are hard to tell apart except by the cover title",
+   "No audience named in headline/body"
+  ]
+ }
+}

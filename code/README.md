@@ -46,7 +46,7 @@ Run the allocation tests from `code/`:
 python3 -B -m unittest discover -s tests -v
 ```
 
-## The agent (one model-assisted agent per case)
+## The agent (one model-agnostic agent per case)
 
 The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `workflow.py`
 (`normalization`, `comparisons`, `creative`, `planning`, `review`) are not used by `run`.
@@ -55,20 +55,23 @@ The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `wo
 | --- | --- |
 | `campaign_agent/case_file.py` | Builds the per-case JSON "case file" from every table: all records visible at `as_of`, the IDs of later records (`after_cutoff`, values withheld), other campaign ads, peer benchmarks, and computed pair/arm metrics with the baseline allocation. |
 | `skills/*.md`, `campaign_agent/skills.py` | The agent's playbooks: `agent_core.md` (system prompt), `question_families`, `allocation_constraints`, `comparisons`, `creative`, `write_plan`, and the team's `skills.md` as `normalize_request`. `knowledge_*.md` are the Phase-0 prompts. |
-| `campaign_agent/knowledge.py` | Phase 0. Reads every brief and media file once and caches a JSON digest under `knowledge_cache/`, keyed by source hash, prompt version and model. Video frames are sampled at 1 fps with GStreamer. |
-| `campaign_agent/llm.py` | Anthropic SDK and DeepSeek Messages clients, with per-provider token and cost accounting. |
+| `campaign_agent/knowledge.py` | Phase 0. Reads every brief and media file once and caches a JSON digest under `code/knowledge_cache/` (shipped; DeepSeek runs rely on the media notes), keyed by source hash and prompt version (the model is recorded, not keyed, so every provider shares one cache). Video frames are sampled at 1 fps with GStreamer. |
+| `campaign_agent/llm.py` | Provider-agnostic model layer. The loop uses neutral types (`Reply`, `ToolCall`, `ToolResult`, text and image blocks); one adapter per provider translates them: `AnthropicAdapter` (Claude: prompt caching, server-side refusal fallback), `DeepSeekAdapter` (DeepSeek's Anthropic-compatible Messages endpoint over the standard library, no SDK) and `OpenAICompatibleAdapter` (ChatGPT). Also per-provider token and cost accounting. |
 | `campaign_agent/agent.py` | The per-case tool loop (`read_skill`, `get_media_notes`, `view_media`, `run_allocation`, `calculate`, `submit_plan`). Code computes allocations, decision metrics and test-budget fields and validates every ID. A deterministic fallback plan is used if the model fails. |
 | `campaign_agent/runner.py` | Runs cases in parallel and saves each finished case under `agent_runs/`, so a rerun resumes without paying again. |
 | `evaluation/main.py` | Code-only verdict per case (PASS/WARN/FAIL) from the row, the trace and the raw dataset. |
 
-### Run with Anthropic
+### Run (any provider)
 
 ```bash
-pip install anthropic                     # needs Python 3.10+
-export ANTHROPIC_API_KEY=...              # or: ant auth login
+# Pick one provider (Python 3.10+):
+pip install -r code/requirements.txt                 # or only what you need:
+pip install anthropic; export ANTHROPIC_API_KEY=...   # Claude (or: ant auth login)       --provider anthropic
+export DEEPSEEK_API_KEY=...                          # DeepSeek: no SDK needed           --provider deepseek
+pip install openai;    export OPENAI_API_KEY=...      # ChatGPT, needs --model <id>      --provider openai
 python3 code/main.py build-cases                                    # optional: case files to inspect
 python3 code/main.py prepare-knowledge --status                     # what Phase 0 still needs
-python3 code/main.py prepare-knowledge --workers 4                  # Phase 0 (30 briefs + 88 media)
+python3 code/main.py prepare-knowledge --workers 4                  # Phase 0 (30 briefs + 80 media)
 python3 code/main.py run --requests dataset/sample_marketing_requests.csv --output /tmp/sample_out.csv \
     --traces /tmp/sample_traces.jsonl --usage-report /tmp/sample_usage.md      # try on the samples
 python3 code/main.py evaluate --requests dataset/sample_marketing_requests.csv /tmp/sample_out.csv \
@@ -80,14 +83,14 @@ python3 code/main.py evaluate output.csv                            # -> evaluat
 ### Run with DeepSeek
 
 Set `DEEPSEEK_API_KEY` in your shell and select `--provider deepseek`. The DeepSeek path uses Python's
-standard library and calls DeepSeek's [Messages endpoint](https://api-docs.deepseek.com/api/create-message/).
+standard library (no pip install) and calls DeepSeek's [Messages endpoint](https://api-docs.deepseek.com/api/create-message/).
 Start with the Copilot case, which exercises test proposal generation using copy and metrics.
 
 ```bash
 live_dir=$(mktemp -d)
 python3 code/main.py run --provider deepseek --model deepseek-flash \
     --requests dataset/sample_marketing_requests.csv --case-id case_637 --workers 1 \
-    --run-dir "$live_dir/runs" --knowledge "$live_dir/knowledge" --output "$live_dir/output.csv" \
+    --run-dir "$live_dir/runs" --output "$live_dir/output.csv" \
     --traces "$live_dir/traces.jsonl" --usage-report "$live_dir/usage.md"
 ```
 
@@ -95,15 +98,37 @@ The runner reports `agent` when a model-written plan passes review. In this case
 proposed test with $30 available and `fits_budget: false`. A `fallback` result signals that the live
 loop failed to produce an acceptable plan. Inspect the trace for error and review events.
 
-`deepseek-flash` supports [image input](https://api-docs.deepseek.com/guides/vision/) and can inspect
-images or video frames through the existing tools. Video frame extraction still uses GStreamer.
-To prepare the DeepSeek brief and media cache, use `python3 code/main.py prepare-knowledge --provider deepseek`.
-This is optional for the text-focused smoke test and makes model calls for each missing item. The usage
+`deepseek-flash` (the default) supports [image input](https://api-docs.deepseek.com/guides/vision/) and can inspect
+images or video frames through the existing tools; `deepseek-v4-pro` is text-only. Video frame extraction still uses
+GStreamer. `python3 code/main.py prepare-knowledge --provider deepseek` fills what is missing in the shared cache (today
+only the 30 brief digests: all media notes are already there) and makes one model call per missing item. The usage
 report estimates DeepSeek cost at its published [peak rates](https://api-docs.deepseek.com/quick_start/pricing/).
 
-Use `--model` and `--effort` to choose the model for either provider. Environment defaults are
-`CAMPAIGN_AGENT_PROVIDER`, `CAMPAIGN_AGENT_MODEL`, and `CAMPAIGN_AGENT_EFFORT`. Use `--offline` to run
-deterministic fallback plans without credentials.
+Choose the model with `--provider` (`anthropic`, `deepseek`, `openai`; env `CAMPAIGN_AGENT_PROVIDER`, default
+`anthropic`), `--model` (env `CAMPAIGN_AGENT_MODEL`; defaults `claude-opus-5-5` and `deepseek-flash`; ChatGPT needs
+an explicit ID) and `--effort` (env `CAMPAIGN_AGENT_EFFORT`). `run` stops before starting if the SDK or the key is
+missing. Use `--offline` to run deterministic fallback plans without credentials.
+
+Provider differences the code handles:
+- **Media notes (why the knowledge cache is inside `code/`).** DeepSeek runs depend on these notes: `deepseek-v4-pro`
+  cannot read images at all, so without them it has no evidence about any creative, and `deepseek-flash` can cite
+  them instead of paying for every frame. So the cache lives in `code/knowledge_cache/` (the `--knowledge` default) and
+  ships in `code.zip` (media notes are about 350 KB). Video frames are large and can be regenerated, so they go to the
+  repository-root `knowledge_cache/frames/` (`--frames`) and are not shipped. All 80 media items used by the 537
+  cases have a note in `code/knowledge_cache/media/` written by Claude Code (claude-opus-5-5) after viewing every
+  frame at 1 fps, or the whole image: per-second timeline with verbatim on-screen text for videos, visible text with
+  measured positions (% of height) for images, and per-card text for carousels. These records carry
+  `"method": "viewed_all_frames"`, and `get_media_notes` returns them as `frame_checked_description`, which the agent
+  may cite. Notes written by a model's own Phase 0 run are returned as `general_description_index_only`. Tools used:
+  `code/tools/contact_sheets.py` (per-second contact sheets) and `code/tools/save_media_note.py` (stores a note under
+  the cache key). Phase 0 does not overwrite them because their keys are already current.
+- **Text-only models.** With a model that has no image input (e.g. `deepseek-v4-pro`), `view_media` and
+  `record_media_finding` are withdrawn, the agent relies on the media notes, and Phase 0 skips media digests.
+- **Images in tool results.** OpenAI tool results cannot carry images, so frames returned by `view_media` go in a
+  user message right after the tool message.
+- **Costs.** Claude and DeepSeek prices are built in. For other models, set `CAMPAIGN_AGENT_PRICES` to a JSON file
+  `{"model-id": {"input": ..., "output": ..., "cache_read": ...}}` (USD per million tokens); otherwise the usage
+  report shows tokens with the cost marked "unpriced".
 Checks: `python3 code/tests/compare_samples.py` (metrics and allocation against the worked answers),
 `python3 code/tests/audit_case_files.py` (case files against independent SQL) and
-`python3 code/tests/test_agent_tools.py` (tools, review and loop with a scripted fake model).
+`python3 code/tests/test_agent_tools.py` (tools, review, and the full loop through each provider's adapter with scripted native responses; no network).

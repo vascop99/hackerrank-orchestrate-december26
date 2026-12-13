@@ -1,0 +1,60 @@
+{
+ "key": "0c74f58aa406bc86e0fd2aa1406a3b6f1a8ae0eca07905a97b81f0c011a24ac5",
+ "source": "media/github/automate-release-notes-1123269653856922.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 12,
+  "aspect": "square-ish 1:1 / 4:5",
+  "summary": "GitHub Copilot app motion ad 'Put repetitive work on auto-repeat.': creates a weekly 'Changelog draft' automation (Friday 10:00 AM) with a prompt to summarize merged PRs, then shows the run producing 'Release notes draft — August 17–21, 2026' with highlights.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Automations page 'Set up automations' with templates (Issue triage, Changelog draft, Repo audit, Telemetry review)",
+    "on_screen_text": "GITHUB COPILOT APP",
+    "product_or_app_shown": "Automations page"
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:03",
+    "scene": "Headline appears; zoom on 'New automation' button clicked",
+    "on_screen_text": "Put repetitive work on auto-repeat. / New automation",
+    "product_or_app_shown": "Automations"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:07",
+    "scene": "New automation dialog: Name Changelog Draft, Trigger Weekly, 10:00 AM, Friday, Run in the cloud, prompt typed, Create clicked",
+    "on_screen_text": "New automation / Trigger / Time of day / Day of week / Prompt: Summarize key merged PRs this week into a release-note draft / Create",
+    "product_or_app_shown": "automation config"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:11",
+    "scene": "Automation run: agent fetches merged PRs and drafts notes",
+    "on_screen_text": "Changelog draft (Weekly) / Release notes draft — August 17–21, 2026",
+    "product_or_app_shown": "agent run"
+   },
+   {
+    "t_start": "00:11",
+    "t_end": "00:12",
+    "scene": "Rendered release notes with Highlights and PR links",
+    "on_screen_text": "Release notes draft — August 17–21, 2026 / Highlights",
+    "product_or_app_shown": "generated release notes"
+   }
+  ],
+  "first_product_appearance": "00:00",
+  "first_brand_appearance": "00:00 ('GITHUB COPILOT APP' label)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Headline persists 00:01-00:12",
+   "Scheduled/recurring automation (weekly Friday) is the core message",
+   "Output shown is a release-notes draft, not code changes",
+   "No people, no end card"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "key": "4e2151b91f8877ff419ea66071b5ae046d0c43a6392eea9dc861ec0c665a0d2c",
+ "source": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "In-hand shot: woman in black blazer holds a phone in a red/maroon DailyObjects Stack Leatherette case.",
+  "visible_text": [],
+  "people": "woman in black blazer and dark top, seated, watch on wrist",
+  "products": "Stack Leatherette case, red/maroon, on an iPhone with three cameras",
+  "brand_elements": "small DailyObjects logo on case only; no wordmark text",
+  "cta_shown": null,
+  "layout": "Full-bleed photo; phone held center-right at ~40-60% height; no overlaid text",
+  "notable_details": [
+   "No headline, caption, price or logo text on the image",
+   "One color only (red/maroon)",
+   "This is card 3 of the 8-card fit-and-finish gallery"
+  ]
+ }
+}

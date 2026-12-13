@@ -1,0 +1,68 @@
+{
+ "key": "91ef41e0c4fe9fde6076adac1c4d163f6529cf032d8ecc92fcc9badada0991f5",
+ "source": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 10,
+  "aspect": "vertical 9:16",
+  "summary": "Starbucks Rewards app ad: woman with green iced drink, then a phone in hand ('Order ahead in the app'), then the app's pickup-time selector, ending on 'Download the app and join'.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Smiling woman in green knit sweater holds out an iced green drink in a Starbucks cup (siren logo); dark café background",
+    "on_screen_text": "STARBUCKS® REWARDS  [FUNKY MUSIC]",
+    "product_or_app_shown": "Starbucks iced green drink"
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:03",
+    "scene": "Same shot of the woman with the drink",
+    "on_screen_text": "Coffee break? We've got you.  (header: STARBUCKS® REWARDS [FUNKY MUSIC])",
+    "product_or_app_shown": "Starbucks iced green drink"
+   },
+   {
+    "t_start": "00:03",
+    "t_end": "00:05",
+    "scene": "Close-up of a hand in a denim jacket holding a phone (screen not visible) with keys, outdoors, trees and sky",
+    "on_screen_text": "Order ahead in the app",
+    "product_or_app_shown": "phone (app screen not shown)"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:06",
+    "scene": "App UI over coffee-surface background: pickup-time selector",
+    "on_screen_text": "Pick the time that works for you / Pickup time / 3-6 mins or schedule / ASAP in 3-6 mins",
+    "product_or_app_shown": "Starbucks app pickup-time selector"
+   },
+   {
+    "t_start": "00:06",
+    "t_end": "00:08",
+    "scene": "Selector dropdown opens; 11:10-11:15 gets selected at 00:07",
+    "on_screen_text": "Pick the time that works for you / Pickup time / 3-6 mins or schedule / ASAP in 3-6 mins / 11:10-11:15 / 11:15-11:20",
+    "product_or_app_shown": "Starbucks app pickup-time selector"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "End card over coffee-surface background",
+    "on_screen_text": "Download the app and join / small print: At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "00:00 (drink); app UI 00:05",
+  "first_brand_appearance": "00:00 (STARBUCKS REWARDS header, cup logo)",
+  "cta_moment": "00:08 (Download the app and join)",
+  "language_of_text": "en",
+  "notable_details": [
+   "'[FUNKY MUSIC]' caption box top-right throughout (captioned audio cue; no other captions)",
+   "Phone shot at 00:03-00:05 shows the phone from the side; the app screen itself is not visible",
+   "Pickup-time selector visible 00:05-00:08 with 'ASAP in 3-6 mins' and time slots 11:10-11:15, 11:15-11:20",
+   "No price or offer shown; disclaimer only on end card",
+   "No first-order or new-customer offer text"
+  ]
+ }
+}

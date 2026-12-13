@@ -1,0 +1,27 @@
+{
+ "key": "900f0445f27d912cc44e61abd4fad7a8064b55fe37c36cdef8b28e24d7b818c7",
+ "source": "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Holiday deal still: Garmin fēnix smartwatch on a yellow price tag over blue holiday-pattern background with 'Save $250'.",
+  "visible_text": [
+   "Save $250",
+   "FĒNIX (watch face)",
+   "GARMIN (bezel)",
+   "watch face numbers: 10 10, 3428, 2.5k, 1019, 6081, 52, 82, AUG, SEC 38, 100%"
+  ],
+  "people": "none",
+  "products": "Garmin fēnix smartwatch (dark grey, black band)",
+  "brand_elements": "Best Buy-style yellow price tag shape, blue background with faint holiday icons, two yellow ornaments",
+  "cta_shown": null,
+  "layout": "'Save $250' top-left (~10% height); ornaments top-right; watch centered on a yellow tag (30-85% height)",
+  "notable_details": [
+   "Price-led creative: dollar saving 'Save $250' is the headline",
+   "Holiday framing (ornaments, holiday pattern)",
+   "No product name text besides the watch face; no retailer wordmark text"
+  ]
+ }
+}

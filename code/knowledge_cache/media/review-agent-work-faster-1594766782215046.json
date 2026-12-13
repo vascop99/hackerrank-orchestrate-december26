@@ -1,0 +1,80 @@
+{
+ "key": "a23b3df3813cd90df34d3953f846e265fbb15ec43dac8643cce88c58a9a098e3",
+ "source": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 28,
+  "aspect": "vertical 9:16",
+  "summary": "Cursor interview-style video: opens on a second person in a green sweater, then the same developer as demo-first-review talking (close-ups and at a laptop); no screen recording; ends on the Cursor logo.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:04",
+    "scene": "Man in olive-green sweater seated at a table smiling, map art and chalkboard behind",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:08",
+    "scene": "Close-up: developer in navy sweater talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:11",
+    "scene": "Developer at laptop (lid facing camera)",
+    "on_screen_text": null,
+    "product_or_app_shown": "laptop back only"
+   },
+   {
+    "t_start": "00:11",
+    "t_end": "00:13",
+    "scene": "Close-up talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:13",
+    "t_end": "00:17",
+    "scene": "Developer at laptop",
+    "on_screen_text": null,
+    "product_or_app_shown": "laptop back only"
+   },
+   {
+    "t_start": "00:17",
+    "t_end": "00:22",
+    "scene": "Close-up talking",
+    "on_screen_text": null,
+    "product_or_app_shown": null
+   },
+   {
+    "t_start": "00:22",
+    "t_end": "00:25",
+    "scene": "Developer at laptop turning to the side",
+    "on_screen_text": null,
+    "product_or_app_shown": "laptop back only"
+   },
+   {
+    "t_start": "00:25",
+    "t_end": "00:28",
+    "scene": "Cursor logo animation",
+    "on_screen_text": "CURSOR (logo)",
+    "product_or_app_shown": null
+   }
+  ],
+  "first_product_appearance": "never (no product UI shown)",
+  "first_brand_appearance": "00:25 (Cursor logo)",
+  "cta_moment": null,
+  "language_of_text": "en (no captions)",
+  "notable_details": [
+   "No captions or on-screen text before the logo; message depends on audio only",
+   "No screen recording: no demo preview, no test result, no review UI shown",
+   "Same footage source as demo-first-review (shared developer interview) with a different opening (green-sweater man 00:00-00:04)"
+  ]
+ }
+}

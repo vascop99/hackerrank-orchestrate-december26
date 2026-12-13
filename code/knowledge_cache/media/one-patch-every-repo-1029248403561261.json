@@ -1,0 +1,60 @@
+{
+ "key": "6b016ce48c8c4d0998d242cc7b538824895c0a4b033357d6ae5477ef9b09b74e",
+ "source": "media/github/one-patch-every-repo-1029248403561261.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 15,
+  "aspect": "vertical 9:16",
+  "summary": "GitHub Copilot app motion ad 'A single change, scaled across the stack.': selects two repositories (release-dashboard, release-api), types a prompt to add saved views, the agent orchestrates sessions per repo and produces changes/diffs with a Create PR button.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Light background, app window small",
+    "on_screen_text": "GITHUB COPILOT APP",
+    "product_or_app_shown": "GitHub Copilot app home"
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:05",
+    "scene": "Headline above app; repository picker: github/release-dashboard and github/release-api both checked",
+    "on_screen_text": "A single change, scaled across the stack. / Select repositories / Interactive / GPT-5.6 Sol / Medium · 400k / New worktree / main / 2 repositories",
+    "product_or_app_shown": "multi-repo selector"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:08",
+    "scene": "Prompt typed",
+    "on_screen_text": "Add saved views to the release dashboard. Let users save, rename, and delete views. Make frontend and backend changes, add tests, and land the updates in both repos. / Up next: Replace static GitHub logo with waving octocat... / Harden invertocat home UI coupling contract",
+    "product_or_app_shown": "prompt box"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:12",
+    "scene": "Agent session: coordinates sessions for Release Dashboard and Release API, table of repositories/branches/results",
+    "on_screen_text": "Saved dashboard views (small UI text)",
+    "product_or_app_shown": "agent orchestration session"
+   },
+   {
+    "t_start": "00:12",
+    "t_end": "00:15",
+    "scene": "Per-repo sessions 'Saved views UI' and 'Saved views API' with file changes, diff panel and green 'Create PR' button",
+    "on_screen_text": "Saved views UI / Saved views API / Create PR",
+    "product_or_app_shown": "diffs and Create PR"
+   }
+  ],
+  "first_product_appearance": "00:00",
+  "first_brand_appearance": "00:00 ('GITHUB COPILOT APP' label)",
+  "cta_moment": null,
+  "language_of_text": "en",
+  "notable_details": [
+   "Headline persists for the whole video from 00:01",
+   "Multi-repository change shown (2 repos), with tests mentioned in the prompt; no passing-test result shown",
+   "Model label in UI: GPT-5.6 Sol",
+   "No people, no end card"
+  ]
+ }
+}

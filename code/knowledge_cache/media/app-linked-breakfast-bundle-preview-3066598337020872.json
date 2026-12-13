@@ -1,0 +1,26 @@
+{
+ "key": "3a250cab5c7238e605c64c3c88d18180aa500e58a202f71a7f7223454e755dd6",
+ "source": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Creator-style still: a young man holding a Dunkin' croissant breakfast sandwich in a Dunkin' bag and a large iced coffee in a Dunkin' cup; caption 'trying Dunkin's $6 Meal Deal'.",
+  "visible_text": [
+   "trying Dunkin's $6 Meal Deal",
+   "DUNKIN' (cup)",
+   "DUNKIN' (sandwich bag)"
+  ],
+  "people": "young man with beard, light-blue t-shirt, outdoors by a door",
+  "products": "Croissant breakfast sandwich; large iced coffee",
+  "brand_elements": "Dunkin' wordmark on cup and bag; orange straw",
+  "cta_shown": null,
+  "layout": "4:5 (900x1200); caption centered at 43-49%; sandwich lower-left 60-85%; cup lower-right 60-100%",
+  "notable_details": [
+   "Peer/competitor reference: Dunkin' $6 Meal Deal (price-led bundle)",
+   "UGC 'trying X' format",
+   "No app screen or app-linked offer visible despite the file name"
+  ]
+ }
+}

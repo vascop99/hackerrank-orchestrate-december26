@@ -1,0 +1,67 @@
+{
+ "key": "a8acd16b55a094469da143b32fe24bd586870a4a96209d5e23c910e7d83f864f",
+ "source": "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "video",
+  "duration_s": 10,
+  "aspect": "vertical 9:16",
+  "summary": "Starbucks Rewards holiday ad: app 'Review order' screen, then holiday drinks, message that you can pay with cash, card or the app and earn Rewards.",
+  "timeline": [
+   {
+    "t_start": "00:00",
+    "t_end": "00:01",
+    "scene": "Phone showing Starbucks app 'Review order (2)' screen on beige background with gold stars",
+    "on_screen_text": "STARBUCKS® REWARDS [HAPPY MUSIC]; app screen: 485★ / Review order (2) / Circle C Ecarpment 1.5 mi / In store / 5-8 mins or reschedule / Iced Gingerbread Chai Latte Grande 16 fl oz 310 calories 200★ item $5.45 / Iced Caffè Latte Grande 16 fl oz 350 calories 200★ item $5.25",
+    "product_or_app_shown": "Starbucks app order review screen"
+   },
+   {
+    "t_start": "00:01",
+    "t_end": "00:04",
+    "scene": "Same phone screen (phone slides down at 00:03)",
+    "on_screen_text": "Order in the app & pay your way",
+    "product_or_app_shown": "Starbucks app"
+   },
+   {
+    "t_start": "00:04",
+    "t_end": "00:05",
+    "scene": "Three holiday drinks in red/white Starbucks holiday cups",
+    "on_screen_text": "Pay with cash,",
+    "product_or_app_shown": "holiday drinks"
+   },
+   {
+    "t_start": "00:05",
+    "t_end": "00:07",
+    "scene": "Same three holiday drinks",
+    "on_screen_text": "Pay with cash, card or the app",
+    "product_or_app_shown": "holiday drinks"
+   },
+   {
+    "t_start": "00:07",
+    "t_end": "00:08",
+    "scene": "Two iced lattes and a snowman cookie on a silver tray",
+    "on_screen_text": "Whatever you use,",
+    "product_or_app_shown": "iced lattes, snowman cookie"
+   },
+   {
+    "t_start": "00:08",
+    "t_end": "00:10",
+    "scene": "Same tray shot, end card",
+    "on_screen_text": "Whatever you use, earn Rewards / small print: Must be a Starbucks Rewards member to earn benefits. At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for program details.",
+    "product_or_app_shown": "iced lattes, snowman cookie"
+   }
+  ],
+  "first_product_appearance": "00:00 (app screen); drinks 00:04",
+  "first_brand_appearance": "00:00",
+  "cta_moment": "00:08 (earn Rewards end card; no explicit download line)",
+  "language_of_text": "en",
+  "notable_details": [
+   "'[HAPPY MUSIC]' caption box top-right throughout",
+   "App order screen with prices $5.45 and $5.25 visible at 00:00-00:04",
+   "Message is payment flexibility (cash, card or app) and earning Rewards, not first-order or pickup-time selection",
+   "No pickup-time selector shown (unlike the scheduled-pickup video)"
+  ]
+ }
+}

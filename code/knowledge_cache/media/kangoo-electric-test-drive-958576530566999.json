@@ -1,0 +1,23 @@
+{
+ "key": "bd1131c8f0d400c56b00a7c8baf4f9d3b66f3a5a3b0a05c1b96bf5c4fe7ab345",
+ "source": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+ "model": "claude-opus-5-5 (Claude Code)",
+ "prompt_version": "3fd53957a8956edb",
+ "method": "viewed_all_frames",
+ "data": {
+  "kind": "image",
+  "summary": "Renault vertical still: white Renault Kangoo E-Tech Electric van parked by a blue brick building in sunlight; 'RENAULT KANGOO E-TECH ELECTRIC' text and Renault diamond logo.",
+  "visible_text": [
+   "RENAULT KANGOO E-TECH ELECTRIC"
+  ],
+  "people": "none",
+  "products": "Renault Kangoo E-Tech Electric van (white)",
+  "brand_elements": "Renault diamond logo lower right",
+  "cta_shown": null,
+  "layout": "Vertical 9:16; title 16-21%; van 28-55%; logo 56-70%; lower half dark shadowed road",
+  "notable_details": [
+   "No 'test drive' text despite the file name; no CTA",
+   "Electric model named explicitly"
+  ]
+ }
+}
