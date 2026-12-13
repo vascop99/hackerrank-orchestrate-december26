@@ -25,7 +25,7 @@ python3 code/main.py validate --requests dataset/sample_marketing_requests.csv d
 | `campaign_agent/review.py` | Plan review and structured feedback. |
 | `campaign_agent/workflow.py` | Independent case workers and one bounded revision. |
 | `campaign_agent/output.py`, `campaign_agent/trace.py` | CSV, trace, and usage-report formats. |
-| `evaluation/main.py` | Output validation and the extension point for a scored-case verdict. |
+| `evaluation/main.py` | Output validation and one verdict per scored case. |
 
 The allocation stage can run independently with hand-authored `CaseSpec` and metric inputs. See [the active model-backed pipeline](#the-agent-one-model-assisted-agent-per-case) below for the orchestration used by `run`.
 
@@ -59,7 +59,8 @@ The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `wo
 | `campaign_agent/llm.py` | Provider-agnostic model layer. The loop uses neutral types (`Reply`, `ToolCall`, `ToolResult`, text and image blocks); one adapter per provider translates them: `AnthropicAdapter` (Claude: prompt caching, server-side refusal fallback), `DeepSeekAdapter` (DeepSeek's Anthropic-compatible Messages endpoint over the standard library, no SDK) and `OpenAICompatibleAdapter` (ChatGPT). Also per-provider token and cost accounting. |
 | `campaign_agent/agent.py` | The per-case tool loop (`read_skill`, `get_media_notes`, `view_media`, `run_allocation`, `calculate`, `submit_plan`). Code computes allocations, decision metrics and test-budget fields and validates every ID. A deterministic fallback plan is used if the model fails. |
 | `campaign_agent/runner.py` | Runs cases in parallel and saves each finished case under `agent_runs/`, so a rerun resumes without paying again. |
-| `evaluation/main.py` | Code-only verdict per case (PASS/WARN/FAIL) from the row, the trace and the raw dataset. |
+| `evaluation/main.py`, `evaluation/decision.py`, `evaluation/reasoning.py` | Code-only verdict per case from the output, trace, source records and checked media notes. |
+| `campaign_agent/test_terms.py` | Test pricing and result dates from explicit request terms and signed quotes visible and effective at the cutoff. |
 
 ### Run (any provider)
 
@@ -79,6 +80,19 @@ python3 code/main.py evaluate --requests dataset/sample_marketing_requests.csv /
 python3 code/main.py run --workers 4                                # 500 scored cases -> output.csv
 python3 code/main.py evaluate output.csv                            # -> evaluation/evaluation.md
 ```
+
+The agent's submission tool checks creative references, completed comparisons, and proposed test
+design and feasibility. It sends factual contradictions and missing decision criteria back to the
+agent for revision before accepting the plan. The evaluator reruns those checks on the final CSV and
+verifies reported decision metrics against visible records. It also checks allocation feasibility and
+compares the allocation's objective score with the optimum under the normalized constraints recorded
+in the trace. Equal-scoring allocations pass. If a standalone CSV has a different allocation from
+the default case model, discrepancies that may depend on unrecorded free-text constraints are flagged
+for review. If the run used a custom checked-media cache, pass the same `--knowledge` directory to
+`evaluate`.
+
+The usage report computes scored totals and averages from the case traces. When the knowledge cache
+has a preparation usage log, the report lists those costs separately.
 
 ### Run with DeepSeek
 

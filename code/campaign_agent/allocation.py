@@ -27,6 +27,16 @@ class Candidate:
     capacity: int | None
 
 
+@dataclass(frozen=True)
+class AllocationProblem:
+    objective: str
+    spend_first: bool
+    candidates: list[Candidate]
+    limits: list[SpendLimit]
+    booking: Record | None
+    ad_limits: dict
+
+
 def _number(value) -> Fraction:
     try:
         return Fraction(Decimal(str(value)))
@@ -221,14 +231,12 @@ def _choose_blocks(
     return best
 
 
-def choose_allocations(
+def _allocation_problem(
     spec: CaseSpec,
     evidence: CaseEvidence,
     metrics: list[Record],
-    completed: list[Record],
-    creative: list[Record],
-) -> list[Allocation]:
-    """Fund supported pairs within the case's normalized rollout constraints."""
+    blocked: set[Pair],
+) -> AllocationProblem:
     facts = spec.facts
     if facts.objective not in _OBJECTIVES:
         raise ValueError(f"Unsupported allocation objective: {facts.objective}")
@@ -254,9 +262,6 @@ def choose_allocations(
         and (region is None or (row.get("region") or "").casefold() == region.casefold())
         and (allowed_scopes is None or row["scope_id"] in allowed_scopes)
     }
-    blocked = {
-        _pair(row) for row in (*creative, *completed) if row.get("eligible_for_rollout") is False
-    }
     ad_limits = _dated_limits(evidence.limits, lambda row: (row["ad_id"], row["scope_id"]), facts.as_of, rollout_on)
     shared_caps = _dated_limits(
         rollout.get("shared_caps", []),
@@ -264,22 +269,79 @@ def choose_allocations(
         facts.as_of, rollout_on,
     )
     candidates = _candidates(spec, evidence, metrics, blocked, scopes, ad_limits, budget)
-    if not candidates:
-        return []
     limits = _spend_limits(candidates, scopes, shared_caps, budget)
     booking = rollout.get("booking")
-    if booking is not None:
-        if booking["allow_partial_blocks"] is not False:
-            raise ValueError("Booking rules require explicit whole blocks")
-        amounts = _choose_blocks(facts.objective, candidates, limits, booking, ad_limits, spend_first)
-    else:
-        caps = [
-            min(item.cap, int(item.capacity / item.rate)) if item.capacity is not None else item.cap
-            for item in candidates
-        ]
-        weights = [_weight(facts.objective, item, spend_first) for item in candidates]
-        amounts = solve_amounts(weights, limits, caps)
+    if candidates and booking is not None and booking["allow_partial_blocks"] is not False:
+        raise ValueError("Booking rules require explicit whole blocks")
+    return AllocationProblem(facts.objective, spend_first, candidates, limits, booking, ad_limits)
+
+
+def _continuous_cap(candidate: Candidate) -> int:
+    if candidate.capacity is None:
+        return candidate.cap
+    return min(candidate.cap, int(candidate.capacity / candidate.rate))
+
+
+def _solve(problem: AllocationProblem) -> list[int]:
+    if not problem.candidates:
+        return []
+    if problem.booking is not None:
+        return _choose_blocks(problem.objective, problem.candidates, problem.limits, problem.booking,
+                              problem.ad_limits, problem.spend_first)
+    weights = [_weight(problem.objective, item, problem.spend_first) for item in problem.candidates]
+    return solve_amounts(weights, problem.limits, [_continuous_cap(item) for item in problem.candidates])
+
+
+def _blocked_pairs(findings: list[Record]) -> set[Pair]:
+    return {_pair(row) for row in findings if row.get("eligible_for_rollout") is False}
+
+
+def choose_allocations(
+    spec: CaseSpec, evidence: CaseEvidence, metrics: list[Record], completed: list[Record], creative: list[Record],
+) -> list[Allocation]:
+    """Fund supported pairs within the case's normalized rollout constraints."""
+    problem = _allocation_problem(spec, evidence, metrics, _blocked_pairs([*creative, *completed]))
     return [
         Allocation(*item.pair, Decimal(cents) / 100)
-        for item, cents in zip(candidates, amounts) if cents > 0
+        for item, cents in zip(problem.candidates, _solve(problem)) if cents > 0
     ]
+
+
+def check_allocation_objective(
+    spec: CaseSpec, evidence: CaseEvidence, metrics: list[Record], blocked: list[Record], funded: dict[Pair, Decimal],
+) -> str | None:
+    """Check feasibility and compare a submitted allocation's score with the optimum, allowing ties."""
+    problem = _allocation_problem(spec, evidence, metrics, _blocked_pairs(blocked))
+    unsupported = funded.keys() - {candidate.pair for candidate in problem.candidates}
+    if unsupported:
+        return f"allocation funds a pair outside the eligible candidates under the recorded constraints: {sorted(unsupported)}"
+    amounts = [_cents(funded.get(candidate.pair, 0)) for candidate in problem.candidates]
+    if any(sum(amounts[index] for index in columns) > cap for columns, cap in problem.limits):
+        return "allocation exceeds a case, scope, reservation, or shared spending limit under the recorded constraints"
+    if problem.booking is not None:
+        prices = _quote_prices(problem.booking, problem.ad_limits)
+        if sum(amount > 0 for amount in amounts) > problem.booking["max_blocks"]:
+            return "allocation books more blocks than the recorded constraints allow"
+        for candidate, amount in zip(problem.candidates, amounts):
+            if not amount:
+                continue
+            outcomes = int(candidate.rate * amount)
+            if (prices.get(candidate.pair) != amount or amount > candidate.cap or outcomes <= 0
+                    or (candidate.capacity is not None and outcomes > candidate.capacity)):
+                return f"allocation for {candidate.pair} violates the whole-block quote or remaining capacity"
+    elif any(amount > _continuous_cap(candidate) for candidate, amount in zip(problem.candidates, amounts)):
+        return "allocation exceeds an ad limit or remaining outcome capacity under the recorded constraints"
+
+    def score(budget: list[int]) -> Score:
+        total, result = sum(budget), Fraction(0)
+        for candidate, amount in zip(problem.candidates, budget):
+            outcomes = candidate.rate * amount
+            if problem.booking is not None:
+                outcomes = int(outcomes)
+            result += outcomes * candidate.value_per_outcome - amount if problem.objective == "net_value" else outcomes
+        return (Fraction(total), result) if problem.spend_first else (result, Fraction(-total))
+
+    optimum = _solve(problem)
+    if score(amounts) < score(optimum):
+        return f"allocation is suboptimal for {spec.facts.objective} under the recorded constraints"
+    return None

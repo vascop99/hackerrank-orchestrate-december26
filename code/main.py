@@ -47,6 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("csv", type=Path)
     evaluate.add_argument("--traces", type=Path, default=CODE_ROOT / "evaluation" / "scored_traces.jsonl")
     evaluate.add_argument("--expected", type=Path, help="Worked answers to compare with (e.g. dataset/sample_output.csv)")
+    evaluate.add_argument("--knowledge", type=Path, default=CODE_ROOT / "knowledge_cache", help="Checked creative evidence cache")
     evaluate.add_argument("--out", type=Path, default=CODE_ROOT / "evaluation" / "evaluation.md")
 
     model = argparse.ArgumentParser(add_help=False)
@@ -125,7 +126,9 @@ def main(argv: list[str] | None = None) -> int:
             missing = [c.case_id for c in cases if c.case_id not in rows]
             if missing:
                 raise ValueError(f"{len(missing)} case(s) missing from {args.csv}")
-            results = [evaluate_case(c, rows[c.case_id], traces.get(c.case_id), args.dataset, store, expected.get(c.case_id))
+            cache = KnowledgeCache(args.knowledge, args.dataset)
+            results = [evaluate_case(c, rows[c.case_id], traces.get(c.case_id), args.dataset, store,
+                                     expected.get(c.case_id), cache)
                        for c in cases]
             write_evaluation(args.out, results, f"{args.csv.name} ({len(results)} cases)")
             summary = {v: sum(r["verdict"] == v for r in results) for v in ("PASS", "WARN", "FAIL")}
@@ -181,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         rows, traces = run_all(CaseAgent(store, cache, llm), cases, run_dir, args.workers, mode, args.fresh)
         write_rows(args.output, cases, rows)
         write_traces(args.traces, traces)
-        write_usage_report(args.usage_report, phase0_traces(args.knowledge) + traces)
+        write_usage_report(args.usage_report, traces, preparation=phase0_traces(args.knowledge))
         print(f"Wrote {len(rows)} plans to {args.output}")
         return 0
     except (ValueError, KeyError, OSError, sqlite3.Error, NotImplementedError, RuntimeError, LLMUnavailable) as error:

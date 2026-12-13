@@ -115,7 +115,7 @@ def pool_deliveries(facts: CaseFacts, evidence: CaseEvidence, deliveries: list[R
         s_status = "unavailable"  # zero or missing denominator
     meets = None
     if s_value is not None and s_status == "confirmed":
-        meets = _OPS[limit.operator](s_value, limit.value_pct)
+        meets = _OPS[limit.operator](100 * Decimal(num), Decimal(den) * limit.value_pct)
 
     return {
         "delivery_ids": [d["delivery_id"] for d in deliveries],

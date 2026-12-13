@@ -46,14 +46,15 @@ specific:
 Price and timing, only when the request gives them:
 
 - `estimated_cost_usd` = number of arms × media per arm + any one-time fees named in the request. Use
-  `calculate`.
+  `computed_test_terms` when the case file includes a signed quote. Use `calculate` for arithmetic.
 - `available_for_test_usd` and `fits_budget` are filled in by code: the budget minus the final rollout,
   and whether the estimate fits. Don't reserve test money in the allocation unless the request explicitly
   says to.
 - `fits_deadline`: include it only if the request gives a date for using the test result. Count delivery
-  days plus the reporting and settlement lag. Take the lag from the brief's attribution or return windows
-  and from typical `reported_on`/`settles_on` gaps in the records. If the result can't settle by that
-  date, set it to false and say so.
+  days plus the reporting and settlement lag. Use the signed slot's `result_date` when available.
+  Otherwise take the lag from the brief's attribution or return windows and from typical
+  `reported_on`/`settles_on` gaps in the records. If the result can't settle by that date, set it to
+  false and say so.
 - Add sample size or timing notes in `decision_rule` when they decide feasibility.
 
 A proposed test never changes the allocation or `unallocated_budget_usd`. If it does not fit the budget

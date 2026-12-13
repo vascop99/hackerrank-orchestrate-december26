@@ -37,17 +37,16 @@ def write_traces(path: Path, traces: list[CaseTrace]) -> None:
             handle.write(json.dumps(asdict(trace), default=str, ensure_ascii=False) + "\n")
 
 
-def write_usage_report(path: Path, traces: list[CaseTrace]) -> None:
-    lines = ["# Model usage", "", f"Requests: {len(traces)}", ""]
+def _usage_table(traces: list[CaseTrace]) -> tuple[list[str], int, Decimal]:
     groups: dict[tuple[str, str], list[ModelUsage]] = {}
     for trace in traces:
         for call in trace.usage:
             groups.setdefault((call.provider, call.model), []).append(call)
 
-    lines.extend([
+    lines = [
         "| Provider | Model | Calls | Input tokens | Cache write | Cache read | Output tokens | Estimated USD |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ])
+    ]
     total_calls = total_input = total_output = total_write = total_read = 0
     total_cost = Decimal(0)
     for (provider, model), calls in sorted(groups.items()):
@@ -71,7 +70,17 @@ def write_usage_report(path: Path, traces: list[CaseTrace]) -> None:
         f"Total tokens: {total_tokens} "
         f"(uncached input {total_input}, cache write {total_write}, cache read {total_read}, output {total_output})",
     ])
+    return lines, total_tokens, total_cost
+
+
+def write_usage_report(path: Path, traces: list[CaseTrace], *, preparation: list[CaseTrace] | None = None) -> None:
+    lines = ["# Model usage", "", f"Requests: {len(traces)}", ""]
+    scored, total_tokens, total_cost = _usage_table(traces)
+    lines.extend(scored)
     if traces:
-        lines.append(f"Average tokens per request: {Decimal(total_tokens) / len(traces):.2f}")
-        lines.append(f"Estimated USD per request: {total_cost / len(traces):.6f}")
+        lines += [f"Average tokens per request: {Decimal(total_tokens) / len(traces):.2f}",
+                  f"Estimated USD per request: {total_cost / len(traces):.6f}"]
+    if preparation:
+        prep, _, _ = _usage_table(preparation)
+        lines += ["", "## Knowledge preparation recorded in the cache", "", *prep]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

@@ -13,10 +13,14 @@ import copy
 import json
 import math
 import operator
+import re
 from dataclasses import asdict
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 from subprocess import SubprocessError
+
+from evaluation.reasoning import audit_reasoning
 
 from .allocation import choose_allocations
 from .case_file import _json_default, build_case_file
@@ -28,6 +32,7 @@ from .models import Allocation, CaseEvidence, CaseFacts, CaseSpec, Plan, Record
 from .output import to_csv_row, validate_row
 from .skills import SKILLS, read_skill, system_prompt
 from .test_requirements import check_test_proposals, derive_test_requirement
+from .test_terms import derive_test_terms
 from .trace import CaseTrace
 
 MAX_TURNS = 14
@@ -80,7 +85,8 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {"expression": {"type": "string"}}, "required": ["expression"]}},
     {"name": "submit_plan",
      "description": "Submit the final plan (see the write_plan skill). Code computes allocations from `instructions`, "
-                    "decision metrics and test-budget fields, then validates every ID. Errors come back for you to fix.",
+                    "decision metrics and test-budget fields, then checks the evidence, comparisons and proposed test. "
+                    "Errors come back for you to fix.",
      "input_schema": {"type": "object", "properties": {
          "instructions": {"type": "object"},
          "decision_metric_pairs": {"type": "array", "items": {"type": "object", "properties": {
@@ -109,8 +115,10 @@ class ToolError(Exception):
 class CaseContext:
     def __init__(self, store: EvidenceStore, facts: CaseFacts):
         self.facts = facts
+        self.dataset = store.root
         self.evidence: CaseEvidence = store.for_case(facts)
         self.test_requirement = derive_test_requirement(facts, self.evidence)
+        self.test_terms = derive_test_terms(facts, self.evidence.limits)
         self.file = json.loads(json.dumps(build_case_file(store, facts), default=_json_default))
         self.metrics: list[Record] = pair_metrics(facts, self.evidence)  # Decimal-valued, for the optimizer
         self.as_of = facts.as_of.isoformat()
@@ -136,6 +144,14 @@ class CaseContext:
 
     # -- optimizer with the model's normalized constraints
     def allocate(self, instructions: Record) -> tuple[list[Allocation], list[Record], list[str]]:
+        spec, metrics, blocked, notes = self.allocation_inputs(instructions)
+        try:
+            allocations = choose_allocations(spec, self.evidence, metrics, [], blocked)
+        except (ValueError, KeyError, TypeError, InvalidOperation) as error:
+            raise ToolError(f"Optimizer rejected the instructions: {type(error).__name__}: {error}") from error
+        return allocations, metrics, notes
+
+    def allocation_inputs(self, instructions: Record) -> tuple[CaseSpec, list[Record], list[Record], list[str]]:
         if not isinstance(instructions, dict):
             raise ToolError("instructions must be an object")
         unknown = set(instructions) - _ALLOWED_INSTRUCTION_KEYS
@@ -144,8 +160,10 @@ class CaseContext:
         notes: list[str] = []
         metrics = copy.deepcopy(self.metrics)
         by_pair = {(m["ad_variant_id"], m["scope"]["scope_id"]): m for m in metrics}
+        limits = {row["limit_id"]: row for row in self.evidence.limits}
         rollout_on = (instructions.get("rollout") or {}).get("effective_on") or self.as_of
         chosen: dict[tuple, Record] = {}
+        versions: dict[tuple, tuple[str, str]] = {}
         for term in instructions.get("pair_terms") or []:
             pair = (term.get("ad_variant_id"), term.get("scope_id"))
             if pair not in by_pair:
@@ -155,11 +173,20 @@ class CaseContext:
             if reported > self.as_of or effective > rollout_on:
                 notes.append(f"pair_terms for {pair} ignored: published {reported}, effective {effective}, after the cutoff")
                 continue
-            if pair not in chosen or (effective, reported) >= (chosen[pair].get("effective_on") or "",
-                                                               chosen[pair].get("reported_on") or ""):
+            if pair not in chosen or (effective, reported) >= versions[pair]:
                 chosen[pair] = term
+                versions[pair] = effective, reported
         for pair, term in chosen.items():
             m = by_pair[pair]
+            source_id = term.get("source_id")
+            source = limits.get(source_id)
+            if source_id is not None and source_id not in self.valid_ids:
+                raise ToolError(f"pair_terms for {pair} cites unavailable source {source_id}")
+            if source is not None:
+                if (source["ad_id"], source["scope_id"]) != pair:
+                    raise ToolError(f"pair_terms for {pair} cites {source_id} for a different ad and scope")
+                if (source.get("effective_on") or source["reported_on"]) > rollout_on:
+                    raise ToolError(f"pair_terms for {pair} cites {source_id} before its effective date")
             try:
                 if term.get("outcome_value_usd") is not None:
                     m["outcome_value_usd"] = Decimal(str(term["outcome_value_usd"]))
@@ -167,6 +194,10 @@ class CaseContext:
                     m["incentive_cost_usd"] = Decimal(str(term["incentive_cost_usd"]))
             except InvalidOperation as error:
                 raise ToolError(f"pair_terms for {pair}: amounts must be numbers") from error
+            if source and term.get("outcome_value_usd") is not None:
+                signed = re.search(r"\bsigned\b[^.]*\.\s*contribution is \$(\d+(?:\.\d+)?)", source["reason"], re.I)
+                if signed and m["outcome_value_usd"] != Decimal(signed[1]):
+                    raise ToolError(f"pair_terms for {pair} disagrees with the ${signed[1]} contribution in {source_id}")
             if self.facts.objective == "net_value" and m.get("outcome_value_usd") is not None \
                     and m["qualifying_outcomes"] is not None and m["outcomes_status"] == "confirmed":
                 m["primary"]["status"] = "confirmed"
@@ -181,11 +212,7 @@ class CaseContext:
                 raise ToolError(f"blocked pair {pair} needs a reason")
             blocked.append({"ad_variant_id": pair[0], "scope": {"scope_id": pair[1]}, "eligible_for_rollout": False})
         spec = CaseSpec(self.facts, {k: v for k, v in instructions.items() if k in ("rollout", "test")})
-        try:
-            allocations = choose_allocations(spec, self.evidence, metrics, [], blocked)
-        except (ValueError, KeyError, TypeError, InvalidOperation) as error:
-            raise ToolError(f"Optimizer rejected the instructions: {type(error).__name__}: {error}") from error
-        return allocations, metrics, notes
+        return spec, metrics, blocked, notes
 
     def latest(self, ad_id: str, scope_id: str) -> list[Record]:
         out = []
@@ -247,7 +274,8 @@ def _num(value) -> Decimal | None:
         return None
 
 
-def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], list[str], Record]:
+def assemble_plan(ctx: CaseContext, payload: Record, cache: KnowledgeCache | None = None
+                  ) -> tuple[Plan, list[str], list[str], Record]:
     """Build the plan from a submission. Returns (plan, errors, warnings, extras for the trace)."""
     errors: list[str] = []
     warnings: list[str] = []
@@ -342,14 +370,12 @@ def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], l
                 comp["estimated_cost_usd"] = estimate
             if estimate is not None:
                 available = unallocated
-                if (spec.get("budget_policy") == "reserve" and _num(spec.get("reserve_usd")) is not None):
-                    available = _num(spec["reserve_usd"])
                 if _num(comp.get("available_for_test_usd")) not in (None, available):
                     warnings.append(f"available_for_test_usd corrected to {available}")
                 comp["estimated_cost_usd"] = estimate
                 comp["available_for_test_usd"] = available
                 comp["fits_budget"] = estimate <= available
-            if "fits_deadline" in comp and not spec.get("result_needed_by"):
+            if "fits_deadline" in comp and ctx.test_terms.deadline is None and not spec.get("result_needed_by"):
                 warnings.append("fits_deadline removed: the request states no date for the test result")
                 comp.pop("fits_deadline")
         else:
@@ -373,6 +399,11 @@ def assemble_plan(ctx: CaseContext, payload: Record) -> tuple[Plan, list[str], l
             errors.append(f"asks: '{ask.get('ask')}' is answered in {field}, but {field} is empty")
 
     plan = Plan(ctx.facts.case_id, allocations, unallocated, decision_metrics, creative, comparisons, refs, rationale)
+    if not errors:
+        cache = cache or KnowledgeCache(Path(__file__).resolve().parents[1] / "knowledge_cache", ctx.dataset)
+        for audit in audit_reasoning(ctx, creative, refs, comparisons, unallocated, cache).values():
+            errors.extend(audit.failures)
+            warnings.extend(audit.review)
     try:
         validate_row(to_csv_row(plan), ctx.facts)
     except ValueError as error:
@@ -465,6 +496,11 @@ class CaseAgent:
                                     "duration_s": notes.get("duration_s")} if notes else {})}
         payload = dict(f, brief_knowledge=brief_knowledge, media_index=media,
                        test_requirement=asdict(ctx.test_requirement))
+        terms = ctx.test_terms
+        if terms.deadline or terms.requested_cost is not None or terms.quotes:
+            payload["computed_test_terms"] = {**asdict(terms),
+                                              "quotes": [{**asdict(quote), "result_date": quote.result_date}
+                                                         for quote in terms.quotes]}
         return ("Here is the case file for one client request. Answer the request in `request.question` and finish by "
                 "calling submit_plan.\n\n<case_file>\n" + json.dumps(payload, ensure_ascii=False, separators=(",", ":"),
                                                                    default=_json_default) + "\n</case_file>")
@@ -520,7 +556,7 @@ class CaseAgent:
                         raise ToolError("The tool arguments were not valid JSON. Send them again as a JSON object.")
                     if call.name == "submit_plan":
                         submissions += 1
-                        plan, errors, warnings, extras = assemble_plan(ctx, call.input)
+                        plan, errors, warnings, extras = assemble_plan(ctx, call.input, self.cache)
                         trace.record("review", attempt=submissions, errors=errors, warnings=warnings, **extras,
                                      test_spec=call.input.get("test_spec"), asks=call.input.get("asks"),
                                      understanding=call.input.get("understanding"),

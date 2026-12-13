@@ -1,8 +1,4 @@
-"""Independent checks of the published CSV contract.
-
-Evidence, reasoning, and decision verdicts require the completed evaluator.
-This module validates coverage, structure, and arithmetic without a model.
-"""
+"""Independently audit the published CSV contract, evidence, and decisions."""
 
 import csv
 import json
@@ -12,9 +8,12 @@ from pathlib import Path
 from campaign_agent.agent import CaseContext
 from campaign_agent.case_file import limit_in_force
 from campaign_agent.evidence import EvidenceStore
+from campaign_agent.knowledge import KnowledgeCache
 from campaign_agent.models import CaseFacts, Record
 from campaign_agent.output import JSON_COLUMNS, OUTPUT_COLUMNS, validate_row
 from campaign_agent.test_requirements import check_test_proposals
+from .decision import audit_allocation_decision
+from .reasoning import audit_reasoning
 
 
 def validate_submission(path: Path, cases: list[CaseFacts]) -> list[str]:
@@ -44,14 +43,14 @@ def validate_submission(path: Path, cases: list[CaseFacts]) -> list[str]:
     return issues
 
 
-def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: Path,
-                  store: EvidenceStore | None = None, expected: dict[str, str] | None = None) -> Record:
+def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record | None, dataset: Path,
+                  store: EvidenceStore | None = None, expected: dict[str, str] | None = None,
+                  cache: KnowledgeCache | None = None) -> Record:
     """Audit one case's row and trace against the raw evidence. Returns a verdict with reasons.
 
     FAIL: a hard rule is broken (contract, budget, ineligible or over-cap funding, hidden or unknown
-    evidence, wrong test arithmetic, invented test arms). WARN: weaker signals (fallback plan, no
-    support cited for a funded pair, rationale missing a stated deviation, disagreement with a worked
-    answer). PASS otherwise.
+    evidence, contradicted comparison claims, wrong test arithmetic). WARN: claims needing review
+    and weaker signals such as a fallback plan or disagreement with a worked answer. PASS otherwise.
     """
     store = store or EvidenceStore(dataset)
     fails: list[str] = []
@@ -68,6 +67,10 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
     metrics = {(m["ad_variant_id"], m["scope"]["scope_id"]): m for m in ctx.metrics}
     scopes = {s["scope_id"]: s for s in ctx.file["scopes"]}
     as_of = case.as_of.isoformat()
+    events = trace.get("events", []) if trace else []
+    final = next((e for e in reversed(events) if e.get("stage") == "final"), {})
+    reviews = [e for e in events if e.get("stage") == "review"]
+    instructions = reviews[-1].get("instructions") if reviews and final.get("source") == "agent" else None
     funded = {(a["ad_variant_id"], a["scope"]["scope_id"]): Decimal(str(a["allocation_usd"])) for a in cells["allocations_json"]}
     total = sum(funded.values(), Decimal(0))
 
@@ -88,7 +91,7 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
             fails.append(f"funds {ad}/{scope} although the secondary metric is {m['secondary']['status']} "
                          f"(meets_limit={m['secondary']['meets_limit']})")
         lim = limit_in_force(ctx.evidence.limits, scope, ad, as_of)
-        if lim and lim.get("max_spend_usd") is not None and amount > Decimal(str(lim["max_spend_usd"])):
+        if instructions is None and lim and lim.get("max_spend_usd") is not None and amount > Decimal(str(lim["max_spend_usd"])):
             fails.append(f"{ad}/{scope} gets ${amount}, above the ad limit in force {lim['limit_id']} (${lim['max_spend_usd']})")
     for scope, amount in per_scope.items():
         cap = scopes.get(scope, {}).get("max_spend_usd")
@@ -99,9 +102,11 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
         fails.append("allocations exceed the budget")
 
     # evidence: every cited ID exists and was visible at as_of
-    cited = [r.get("source_id") for r in cells["evidence_refs_json"]]
+    all_refs = [r.get("source_id") for r in cells["evidence_refs_json"]]
+    cited = [source for source in all_refs if isinstance(source, str)]
     hidden = [i for i in cited if i in ctx.hidden_ids]
     unknown = [i for i in cited if i not in ctx.valid_ids and i not in ctx.hidden_ids]
+    unknown += [source for source in all_refs if not isinstance(source, str)]
     if hidden:
         fails.append(f"cites records published after as_of: {hidden}")
     if unknown:
@@ -113,42 +118,28 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record, dataset: 
             warns.append(f"no delivery or outcome report cited for funded pair {pair}")
     checks["evidence_grounded"] = not hidden and not unknown
 
-    # comparisons: required proposals, real test arms, and test arithmetic
-    proposal_issues = check_test_proposals(ctx.test_requirement, cells["comparisons_json"])
+    comparisons = cells["comparisons_json"]
+    proposal_issues = check_test_proposals(ctx.test_requirement, comparisons)
     fails.extend(proposal_issues)
     checks["test_proposal_complete"] = not proposal_issues
-    for comp in cells["comparisons_json"]:
-        if comp.get("status") == "analyzed":
-            test = ctx.tests.get(comp.get("comparison_id"))
-            if test is None:
-                fails.append(f"analyzed comparison {comp.get('comparison_id')} is not visible in this case")
-            elif set(comp.get("arms") or []) - {a["arm_id"] for a in test["arms"]}:
-                fails.append(f"comparison {test['comparison_id']} lists arms that do not exist")
-        elif comp.get("status") == "proposed":
-            est, avail = comp.get("estimated_cost_usd"), comp.get("available_for_test_usd")
-            if avail is not None and Decimal(str(avail)) != case.budget_usd - total:
-                warns.append(f"available_for_test_usd {avail} differs from budget minus rollout {case.budget_usd - total}")
-            if est is not None and avail is not None and "fits_budget" in comp \
-                    and comp["fits_budget"] != (Decimal(str(est)) <= Decimal(str(avail))):
-                fails.append("fits_budget contradicts estimated_cost_usd and available_for_test_usd")
-    checks["comparisons_consistent"] = not any("comparison" in f or "fits_budget" in f for f in fails)
-
-    # decision metrics agree with the evidence
-    for dm in cells["decision_metrics_json"]:
-        m = metrics.get((dm.get("ad_variant_id"), (dm.get("scope") or {}).get("scope_id")))
-        if m is None:
-            warns.append(f"decision metric for unknown pair {dm.get('ad_variant_id')}")
-        elif dm["secondary"].get("status") != m["secondary"]["status"]:
-            warns.append(f"secondary status for {dm['ad_variant_id']} differs from the evidence")
+    if cache is None:
+        cache = KnowledgeCache(Path(__file__).resolve().parents[1] / "knowledge_cache", dataset)
+    audits = audit_reasoning(ctx, cells["creative_recommendations_json"], cells["evidence_refs_json"], comparisons,
+                            case.budget_usd - total, cache)
+    checks["comparisons_consistent"] = not (proposal_issues or any(
+        audits[key].failures for key in ("completed_comparison_claims", "test_feasibility", "test_design")))
+    decision_metrics, allocation = audit_allocation_decision(ctx, cells["decision_metrics_json"], funded, instructions)
+    audits.update(decision_metrics=decision_metrics, allocation_objective=allocation)
+    for name, audit in audits.items():
+        fails.extend(audit.failures)
+        warns.extend(audit.review)
+        checks[name] = not (audit.failures or audit.review)
 
     # trace: what the agent retrieved and did
-    events = trace.get("events", []) if trace else []
-    final = next((e for e in reversed(events) if e.get("stage") == "final"), {})
     if not trace:
         warns.append("no trace for this case")
     elif final.get("source") != "agent":
         warns.append(f"plan came from the deterministic fallback ({final.get('reason', 'agent failed')})")
-    reviews = [e for e in events if e.get("stage") == "review"]
     tools = [e.get("name") for e in events if e.get("stage") == "tool"]
     if reviews and reviews[-1].get("differs_from_baseline"):
         understanding = reviews[-1].get("understanding") or {}
