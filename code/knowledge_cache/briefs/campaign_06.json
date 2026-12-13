@@ -1,0 +1,95 @@
+{
+ "key": "e620894570e1908875984b735c9973751a9a30c21048ec52776c22d2b8105bf7",
+ "source": "campaign_briefs (campaign_06)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_06",
+  "brand": "AT&T",
+  "goal": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones.",
+  "primary_metric": "Cost per household with all four lines active.",
+  "qualifying_outcome": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "Dallas–Fort Worth",
+   "Houston",
+   "households with four eligible, compatible, unlocked phones"
+  ],
+  "budget": {
+   "total_usd": 700,
+   "testing_allowance_usd": 350,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff.",
+  "attribution_and_settlement_windows": [
+   "within seven days of an attributed ad click",
+   "seven-day activation window has closed"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates.",
+   "Use cohorts whose seven-day activation window has closed.",
+   "For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+   "Confirm that all four lines are active and that any required number transfers are complete.",
+   "Count each household once."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [
+   "The promotion applies to households with four eligible, compatible, unlocked phones.",
+   "Keep their existing phones."
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per household with all four lines active."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Confirm that all four lines are active and that any required number transfers are complete."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count each household once."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 700."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 350 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within four days of the reporting cutoff."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "Use cohorts whose seven-day activation window has closed."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "For zero qualifying households, report spend and zero outcomes and leave the ratio blank."
+   },
+   {
+    "field": "other_constraints",
+    "text": "The promotion applies to households with four eligible, compatible, unlocked phones."
+   }
+  ]
+ }
+}

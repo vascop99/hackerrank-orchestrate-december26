@@ -256,6 +256,12 @@ def _allocation_problem(
     rollout_on = date.fromisoformat(rollout["effective_on"]) if rollout.get("effective_on") else facts.as_of
     region = rollout.get("scope_filter", {}).get("region_label")
     allowed_scopes = rollout.get("scope_filter", {}).get("scope_ids")
+    case_scopes = [row for row in evidence.scopes if row["case_id"] == facts.case_id]
+    if allowed_scopes is not None:
+        region = None  # exact scope IDs decide; the label is only descriptive
+    elif region is not None and not any((row.get("region") or "").casefold() == region.casefold() for row in case_scopes):
+        known = sorted({row.get("region") or "" for row in case_scopes} - {""})
+        raise ValueError(f"region_label {region!r} matches no scope of this case; use one of {known} or list scope_ids")
     scopes = {
         row["scope_id"]: row for row in evidence.scopes
         if row["case_id"] == facts.case_id and row["eligible"] == 1

@@ -1,0 +1,71 @@
+{
+ "key": "8fa42033ebfb811c2b09b405e55269ac766f19d3712ced1b0c689bedc8a08236",
+ "source": "campaign_briefs (campaign_02)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_02",
+  "brand": "Target",
+  "goal": "Sell more Apple products at Target during the December gifting window.",
+  "primary_metric": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+  "qualifying_outcome": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+  "exclusions": [
+   "cancellations",
+   "returns"
+  ],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "Twin Cities",
+   "Chicago",
+   "shoppers who can receive their order by the promised date"
+  ],
+  "budget": {
+   "total_usd": 650,
+   "testing_allowance_usd": 320,
+   "other": null
+  },
+  "decision_deadline_rule": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.",
+  "attribution_and_settlement_windows": [
+   "can receive their order by the promised date",
+   "when the reporting window settles"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Up to USD 320 of the total."
+  ],
+  "other_constraints": [
+   "December gifting window",
+   "featured AirPods, Apple Watch and eligible accessories",
+   "can receive their order by the promised date",
+   "within the campaign budget",
+   "next holiday fulfillment window closes first"
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell more Apple products at Target during the December gifting window."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+   },
+   {
+    "field": "test_rules",
+    "text": "Up to USD 320 of the total."
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "key": "b2523645f4010547f32ea7e3044346230a938c293e4cfec05d379afe8173b58f",
+ "source": "campaign_briefs (campaign_07)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_07",
+  "brand": "DailyObjects",
+  "goal": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes.",
+  "primary_metric": "Cost per retained eligible case order.",
+  "qualifying_outcome": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+  "exclusions": [
+   "cancellations",
+   "returns"
+  ],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "serviceable Mumbai and Delhi NCR pin codes",
+   "shoppers in serviceable Mumbai and Delhi NCR pin codes",
+   "cases compatible with the shopper’s device"
+  ],
+  "budget": {
+   "total_usd": 460,
+   "testing_allowance_usd": 230,
+   "other": null
+  },
+  "decision_deadline_rule": "Within 48 hours of the reporting cutoff and before the next stock refresh.",
+  "attribution_and_settlement_windows": [
+   "after cancellations and returns settle"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Testing allowance: Up to USD 230 of the total."
+  ],
+  "other_constraints": [
+   "Campaign covers cases compatible with the shopper’s device."
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per retained eligible case order."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 460."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+   }
+  ]
+ }
+}

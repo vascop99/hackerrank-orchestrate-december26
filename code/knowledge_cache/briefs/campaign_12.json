@@ -1,0 +1,62 @@
+{
+ "key": "b43779ab5cee673b7ff80eb5a898795a80d1717a0520dde8276612650bbdb0df",
+ "source": "campaign_briefs (campaign_12)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_12",
+  "brand": "Ramp",
+  "goal": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo.",
+  "primary_metric": "Cost per attended qualified demo.",
+  "qualifying_outcome": "Count one attended demo per qualifying company for the featured workflow.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "US Northeast",
+   "West Coast",
+   "finance and operations leads",
+   "companies using supported AI providers"
+  ],
+  "budget": {
+   "total_usd": 770,
+   "testing_allowance_usd": 380,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff, once attendance records have settled.",
+  "attribution_and_settlement_windows": [
+   "once attendance records have settled"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Count one attended demo per qualifying company for the featured workflow.",
+   "once attendance records have settled."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [
+   "The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs."
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count one attended demo per qualifying company for the featured workflow."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within four days of the reporting cutoff, once attendance records have settled."
+   },
+   {
+    "field": "other_constraints",
+    "text": "The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs."
+   }
+  ]
+ }
+}

@@ -21,6 +21,7 @@ OPENAI_API_KEY, DEEPSEEK_API_KEY). Nothing here reads, prints or stores a key.
 
 from __future__ import annotations
 
+from http.client import HTTPException
 import json
 import os
 import threading
@@ -406,7 +407,8 @@ class DeepSeekAdapter(AnthropicAdapter):
                         raise LLMUnavailable("DeepSeek rejected the request for insufficient balance") from error
                     if attempt == self.max_retries or (code not in {408, 429} and code < 500):
                         raise LLMUnavailable(f"DeepSeek API error {code} for model {self.model}") from error
-            except (URLError, TimeoutError) as error:
+            except (URLError, TimeoutError, ConnectionError, HTTPException) as error:
+                # Includes a connection reset or an incomplete body in the middle of a response.
                 if attempt == self.max_retries:
                     raise LLMUnavailable("Network error reaching DeepSeek") from error
             except ValueError as error:  # invalid JSON body

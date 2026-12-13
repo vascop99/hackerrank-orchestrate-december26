@@ -9,6 +9,54 @@ python3 code/main.py validate --requests dataset/sample_marketing_requests.csv d
 
 `inspect` reads request facts and reports the visible evidence counts per case. It opens SQLite inputs read-only. `validate` checks case coverage, the published CSV shape, and budget arithmetic. Use `evaluate` to audit plans and traces.
 
+## Reproduce the submitted `output.csv`
+
+Unpack `code.zip` as `code/` in the challenge checkout, next to `dataset/`. Then run from the repository root:
+
+```bash
+export DEEPSEEK_API_KEY=...                              # DeepSeek uses the standard library: no pip install
+python3 code/main.py run --provider deepseek --workers 8  # -> output.csv, code/evaluation/scored_traces.jsonl,
+                                                          #    code/evaluation/usage_report.md
+python3 code/main.py evaluate output.csv                  # -> code/evaluation/evaluation.md
+```
+
+No preparation step is needed: `code/knowledge_cache/` ships the 80 frame-checked media notes and the 30 brief
+digests, which `deepseek-flash` made with `prepare-knowledge` for about $0.12.
+
+Facts of the submitted run:
+- **Model:** `deepseek-flash` through DeepSeek's Anthropic-compatible Messages endpoint.
+- **Plans:** 500 cases, all 500 written by the agent, none by the fallback.
+- **Usage:** 2,888 model calls in the final traces, $7.12 at DeepSeek's published peak rates (about $0.014 per case).
+- **Evaluator:** 317 PASS / 183 WARN / 0 FAIL. The warnings are review notes, mostly creative details that code
+  cannot confirm.
+- **Samples:** on the 37 sample requests, the same setup matched 37/37 worked allocations.
+
+**Nondeterminism and how the file was assembled.** Model output varies between runs, so a fresh run gives different
+wording and occasionally a different decision. `run` saves each finished case under
+`agent_runs/<provider>_<model>_<effort>/`. Running the same command again reuses every saved plan that came from the
+agent and still passes the evaluator, and re-runs the others: fallbacks, crashes, and plans that fail the current
+checks. An earlier result moves to `history/` and is never overwritten. The submitted file came from three runs of
+the command above:
+1. **First run:** 498 cases. Two crashed: a connection reset, and a malformed tool argument. Both are now handled.
+2. **Second run:** re-ran 21 cases, after false alarms in the creative-quote and A/B-finding checks were fixed.
+3. **Third run:** re-ran the last 2 fallbacks.
+
+`--fresh` ignores saved results and runs everything again.
+
+**How comparison results are used.** For a completed A/B test, code pools each arm's visible deliveries and computes
+the arm's metrics and statuses. The agent reports the test in `comparisons_json` as `analyzed`, giving the varied
+and held-fixed elements from the recorded design. The checks then confirm:
+- every recorded arm is reported exactly once;
+- quoted costs, rates and limit results match the arm metrics;
+- nothing claimed as held fixed actually changed between arms;
+- a single element is not credited when several changed.
+
+The result informs the allocation through the pair metrics and through blocked pairs. For a proposed test:
+- code fills the cost, `available_for_test_usd` (the budget minus the rollout) and `fits_budget`;
+- `fits_deadline` comes from signed quotes, as delivery days plus reporting days;
+- the decision rule must state an improvement on the client's objective and the secondary limit, with its operator
+  and threshold.
+
 ## Implementation map
 
 | File | Responsibility |
@@ -59,7 +107,7 @@ The working pipeline is in `campaign_agent/agent.py`. The scaffold stages in `wo
 | `campaign_agent/llm.py` | Provider-agnostic model layer. The loop uses neutral types (`Reply`, `ToolCall`, `ToolResult`, text and image blocks); one adapter per provider translates them: `AnthropicAdapter` (Claude: prompt caching, server-side refusal fallback), `DeepSeekAdapter` (DeepSeek's Anthropic-compatible Messages endpoint over the standard library, no SDK) and `OpenAICompatibleAdapter` (ChatGPT). Also per-provider token and cost accounting. |
 | `campaign_agent/agent.py` | The per-case tool loop (`read_skill`, `get_media_notes`, `view_media`, `run_allocation`, `calculate`, `submit_plan`). Code computes allocations, decision metrics and test-budget fields and validates every ID. A deterministic fallback plan is used if the model fails. |
 | `campaign_agent/runner.py` | Runs cases in parallel and saves each finished case under `agent_runs/`, so a rerun resumes without paying again. |
-| `evaluation/main.py`, `evaluation/decision.py`, `evaluation/reasoning.py` | Code-only verdict per case from the output, trace, source records and checked media notes. |
+| `evaluation/main.py`, `evaluation/decision.py`, `evaluation/reasoning.py`, `evaluation/timing.py`, `evaluation/answers.py` | Code-only verdict per case from the output, trace, source records and checked media notes. |
 | `campaign_agent/test_terms.py` | Test pricing and result dates from explicit request terms and signed quotes visible and effective at the cutoff. |
 
 ### Run (any provider)
@@ -90,6 +138,14 @@ in the trace. Equal-scoring allocations pass. If a standalone CSV has a differen
 the default case model, discrepancies that may depend on unrecorded free-text constraints are flagged
 for review. If the run used a custom checked-media cache, pass the same `--knowledge` directory to
 `evaluate`.
+
+Timing checks (`evaluation/timing.py`) recompute each metric status with plain SQL from the raw
+`reported_on` and `settles_on` dates, without the agent's metric code: a report settling after `as_of` is
+`partial_window`, one with no value yet is `pending`. A result that settles after `decision_deadline` must
+be cited and its date given in the plan, as in the worked answers ("arrives Jun 8, a day late for this
+decision"). "Require at least N confirmed outcomes" is checked against every funded pair, and every ID
+written in free text must exist and be visible at `as_of`. `evaluation/answers.py` re-checks the agent's
+list of asks against the final row and warns when a creative ask has no creative recommendation.
 
 The usage report computes scored totals and averages from the case traces. When the knowledge cache
 has a preparation usage log, the report lists those costs separately.
@@ -145,4 +201,7 @@ Provider differences the code handles:
   report shows tokens with the cost marked "unpriced".
 Checks: `python3 code/tests/compare_samples.py` (metrics and allocation against the worked answers),
 `python3 code/tests/audit_case_files.py` (case files against independent SQL) and
-`python3 code/tests/test_agent_tools.py` (tools, review, and the full loop through each provider's adapter with scripted native responses; no network).
+`python3 code/tests/test_agent_tools.py` (tools, review, and the full loop through each provider's adapter with scripted native responses; no network) and
+`python3 code/tests/test_evaluator.py` (evaluator calibration: no timing or answer issue on the 37 worked answers, and each
+mutation of a worked answer, such as a flipped status, a dropped late date, an uncited late report, an after-cutoff ID or
+funding below a confirmed minimum, is caught).

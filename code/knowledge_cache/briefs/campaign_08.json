@@ -1,0 +1,58 @@
+{
+ "key": "867299840b87131a847b5cad0b5bf950fbf0445866bac9e47531010578a9fefc",
+ "source": "campaign_briefs (campaign_08)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_08",
+  "brand": "Apple",
+  "goal": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.",
+  "primary_metric": "Cost per completed eligible trade-in estimate.",
+  "qualifying_outcome": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "California",
+   "New York",
+   "owners of eligible iPhones and Android phones"
+  ],
+  "budget": {
+   "total_usd": 780,
+   "testing_allowance_usd": 390,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff and before the modeled trade-in values change.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per completed eligible trade-in estimate."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 390 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within four days of the reporting cutoff and before the modeled trade-in values change."
+   }
+  ]
+ }
+}

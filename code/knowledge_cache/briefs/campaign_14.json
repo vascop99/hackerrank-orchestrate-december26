@@ -1,0 +1,69 @@
+{
+ "key": "b55b0dd2033a32902ca7dd916e3d5f0ba9e0452e8f9e94658afa47bfbf8e521d",
+ "source": "campaign_briefs (campaign_14)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_14",
+  "brand": "DraftKings",
+  "goal": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time.",
+  "primary_metric": "Cost per eligible first app open.",
+  "qualifying_outcome": "One attributed first app open after an eligible new install.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "eligible adult football fans",
+   "exercise’s designated US areas",
+   "DraftKings fantasy app"
+  ],
+  "budget": {
+   "total_usd": 600,
+   "testing_allowance_usd": 300,
+   "other": null
+  },
+  "decision_deadline_rule": "Within two days of the reporting cutoff and before the designated game window.",
+  "attribution_and_settlement_windows": [
+   "The exercise ends at the first app open."
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Primary metric: Cost per eligible first app open.",
+   "Qualifying outcome: One attributed first app open after an eligible new install."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [
+   "The exercise ends at the first app open."
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per eligible first app open."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One attributed first app open after an eligible new install."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 300 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within two days of the reporting cutoff and before the designated game window."
+   },
+   {
+    "field": "attribution_and_settlement_windows",
+    "text": "The exercise ends at the first app open."
+   }
+  ]
+ }
+}

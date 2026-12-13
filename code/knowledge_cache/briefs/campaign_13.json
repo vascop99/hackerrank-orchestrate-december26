@@ -1,0 +1,80 @@
+{
+ "key": "f82659969f3f39c4e81a2506e0bb75f879063c69a71df39fd91a8dce01eafaa8",
+ "source": "campaign_briefs (campaign_13)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_13",
+  "brand": "Fanout",
+  "goal": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+  "primary_metric": "Cost per first confirmed cross-post.",
+  "qualifying_outcome": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "small marketing teams",
+   "US Eastern and Pacific time zones",
+   "two test channels"
+  ],
+  "budget": {
+   "total_usd": 560,
+   "testing_allowance_usd": 280,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle.",
+  "attribution_and_settlement_windows": [
+   "scheduled posts have had time to settle"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "One scheduled launch post reaches confirmed publication on both assigned test channels.",
+   "Count each eligible workspace once."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "two test channels",
+   "assigned test channels",
+   "Testing allowance Up to USD 280 of the total."
+  ],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per first confirmed cross-post."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One scheduled launch post reaches confirmed publication on both assigned test channels."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count each eligible workspace once."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 560."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 280 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+   },
+   {
+    "field": "markets_and_audiences",
+    "text": "small marketing teams in the US Eastern and Pacific time zones"
+   },
+   {
+    "field": "test_rules",
+    "text": "two test channels"
+   }
+  ]
+ }
+}

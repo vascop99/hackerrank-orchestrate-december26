@@ -1,0 +1,63 @@
+{
+ "key": "6635b22f92b49ea863a11b1c68ba83079f54ec9f486a25a76d9d27b6daa012ee",
+ "source": "campaign_briefs (campaign_23)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_23",
+  "brand": "Stripe",
+  "goal": "Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode.",
+  "primary_metric": "Cost per completed test checkout.",
+  "qualifying_outcome": "The first completed Stripe test checkout on the Payment Link for the assigned exercise.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "small merchants in the US Eastern and Pacific time zones"
+  ],
+  "budget": {
+   "total_usd": 620,
+   "testing_allowance_usd": 310,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff, using settled test-mode events.",
+  "attribution_and_settlement_windows": [
+   "settled test-mode events"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "using settled test-mode events"
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Each merchant uses the assigned test exercise."
+  ],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per completed test checkout."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "The first completed Stripe test checkout on the Payment Link for the assigned exercise."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 310 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff, using settled test-mode events."
+   },
+   {
+    "field": "test_rules",
+    "text": "Each merchant uses the assigned test exercise."
+   }
+  ]
+ }
+}

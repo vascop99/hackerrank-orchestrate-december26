@@ -1,0 +1,63 @@
+{
+ "key": "346083c280b22732d9dbc954a10b58ce5603874e8e730b788c9730bad321d0ed",
+ "source": "campaign_briefs (campaign_10)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_10",
+  "brand": "NVIDIA",
+  "goal": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.",
+  "primary_metric": "Cost per unique confirmed AI factory guide download.",
+  "qualifying_outcome": "Count the first confirmed delivery of the assigned guide after an eligible attributed click.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "Northeast and West Coast of the US",
+   "infrastructure architects and engineering leaders"
+  ],
+  "budget": {
+   "total_usd": 800,
+   "testing_allowance_usd": 400,
+   "other": "Up to USD 400 of the total."
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Testing allowance: Up to USD 400 of the total."
+  ],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per unique confirmed AI factory guide download."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count the first confirmed delivery of the assigned guide after an eligible attributed click."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 800."
+   },
+   {
+    "field": "budget",
+    "text": "Testing allowance Up to USD 400 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff."
+   }
+  ]
+ }
+}

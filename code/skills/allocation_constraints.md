@@ -9,6 +9,14 @@ amounts: you describe the rules and the optimizer finds the amounts.
 With no instructions it reproduces `computed.baseline_allocation`. Add instructions only for rules that
 the question, brief or records actually state, and attach the exact `source_text`.
 
+Checks and what-ifs are reported in the plan. They do not decide funding. Wording like "test whether a
+second error would still meet the limit", "check whether the pending variant would beat it" or "how much
+room is there" asks for an answer in the rationale or a comparison. Funding still follows today's
+confirmed evidence. Make a check a funding rule only when the question says so, e.g. "fund only if it
+would still pass". A plain description of the buy ("the pickup ad", "the video", "today's booking") is
+not a creative filter either. Block an ad on its creative only when the question or a record names what
+it must show or avoid.
+
 ## Instruction object
 
 ```json
@@ -48,7 +56,7 @@ Every key is optional. Leave out what the case does not state.
 
 | Key | Use it when | Notes |
 | --- | --- | --- |
-| `rollout.scope_filter.region_label` / `scope_ids` | The request limits the rollout to named markets or scopes. | Region labels are matched to `scopes[].region` (case-insensitive). |
+| `rollout.scope_filter.region_label` / `scope_ids` | The request limits the rollout to named markets or scopes. | Prefer `scope_ids`. When they are given they decide alone. Otherwise `region_label` must equal one `scopes[].region` (case-insensitive). For several markets, list their scope IDs. |
 | `rollout.ad_ids` | Only some ads may be bought (e.g. "which existing ad can we fund under the placement review"). | Prefer `blocked_pairs` with a reason when the exclusion comes from a creative check. |
 | `rollout.min_confirmed_outcomes` | "Require at least N confirmed outcomes before funding…" | Pairs below N confirmed outcomes are not funded. |
 | `rollout.effective_on` | The rollout starts on a stated date and a limit becomes effective by then. | A limit must still be published (`reported_on`) by `as_of`. The default is `as_of`. |

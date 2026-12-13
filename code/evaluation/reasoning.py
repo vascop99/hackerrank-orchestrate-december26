@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
@@ -177,14 +178,22 @@ def _check_creative_text(audit, label, ad, media, reference, stamps, refs, sourc
     if not quotes and not stamps and any(_contains(reference, snippet) for snippet in visible):
         return
     if quotes:
-        observations = visible if stamps else [copy, *visible]
+        # The copy runs with the whole ad, so a quote from it is valid with or without a timestamp. A quote
+        # found elsewhere in the checked note (another moment, or the note's description) is a review item;
+        # only a quote that appears nowhere is a contradiction.
+        observations = [copy, *visible]
+        anywhere = json.dumps(media, ensure_ascii=False) if media else ""
         for quote in quotes:
-            if not any(_contains(quote, snippet) for snippet in observations):
-                message = f"{label}: quoted text {quote!r} is absent from the cited copy or frame notes"
-                if media or not ad.get("media_path"):
-                    audit.failures.append(message)
-                else:
-                    audit.review.append(message)
+            if any(_contains(quote, snippet) for snippet in observations):
+                continue
+            if anywhere and _contains(quote, anywhere):
+                audit.review.append(f"{label}: quoted text {quote!r} is in the media notes but not at the cited moment")
+                continue
+            message = f"{label}: quoted text {quote!r} is absent from the cited copy or frame notes"
+            if media or not ad.get("media_path"):
+                audit.failures.append(message)
+            else:
+                audit.review.append(message)
         return
     audit.review.append(f"{label}: independently review whether the cited creative detail supports the recommendation")
 
@@ -195,7 +204,7 @@ _COMPLETED_REQUEST = re.compile(
 )
 _PERCENT = re.compile(r"(?<![\d.])(?:\d+(?:\.\d+)?)\s*%")
 _CPA = re.compile(r"\$(\d+(?:\.\d+)?)\s+(?:per (?:[\w-]+\s+){0,4}(?:order|outcome|pickup|download|workflow)s?|each)\b", re.I)
-_LIMIT_PASSED = re.compile(r"\b(?:passed|cleared|met|within|at or below)\b", re.I)
+_LIMIT_PASSED = re.compile(r"\b(?:pass(?:es|ed)?|clear(?:s|ed)?|meets?|met|meeting|within|at or below|inside)\b", re.I)
 _LIMIT_MISSED = re.compile(r"\b(?:missed|failed|exceeded|above|over)\b", re.I)
 _LIMIT_VALUE = re.compile(r"\b(?:limit|threshold|cap)\b", re.I)
 _DIFFERENCE = re.compile(r"\b(?:difference|points?|lift|improvement|reduction)\b", re.I)
@@ -257,7 +266,12 @@ def _check_finding(audit, comparison_id, finding, ctx, arms):
     keywords = [word for word in ctx.facts.secondary_limit.metric.split("_") if len(word) >= 5 and word not in
                 {"eligible", "failure", "reviewed", "first", "confirmed"}]
     validated = {"primary": set(), "secondary": set()}
-    for clause in re.split(r"(?<=[.!?;])\s+", finding):
+    # The metric's own name ("failed guide delivery rate") must not be read as a verdict on the limit.
+    name_words = [re.escape(word) for word in ctx.facts.secondary_limit.metric.split("_") if len(word) >= 3]
+    name_pattern = re.compile(rf"\b(?:{'|'.join(name_words)})\b", re.I) if name_words else None
+    for clause in re.split(r"(?<=[.!?;])(?<!i\.e\.)(?<!e\.g\.)(?<!vs\.)\s+", finding):
+        # A figure for one delivery inside an arm ("delivery_618 alone ... $8.81 each") is not an arm total.
+        single_delivery = bool(re.search(r"\bdelivery_\d+\b", clause))
         lowered = clause.casefold()
         named = _named_arms(ctx, arms, clause)
         candidates = named or arms
@@ -273,13 +287,15 @@ def _check_finding(audit, comparison_id, finding, ctx, arms):
                     continue
                 if _DIFFERENCE.search(clause):
                     continue
-                _match_metric(audit, comparison_id, "secondary", value, f"{value}%", candidates, validated)
+                _match_metric(audit, comparison_id, "secondary", value, f"{value}%", candidates, validated,
+                              single_delivery)
             if len(named) == 1 and _LIMIT_VALUE.search(clause) and not _CAUSAL_QUALIFIER.search(clause):
-                _check_limit_claim(audit, comparison_id, clause, named[0])
+                verdict = name_pattern.sub(" ", clause) if name_pattern else clause
+                _check_limit_claim(audit, comparison_id, verdict, named[0])
         for match in _CPA.finditer(clause):
             if ctx.facts.objective == "cost_per_outcome":
                 _match_metric(audit, comparison_id, "primary", Decimal(match[1]), f"${match[1]} per outcome",
-                              candidates, validated)
+                              candidates, validated, single_delivery)
         if len(named) == 1 and re.search(r"\b(?:both (?:metrics|results) (?:are )?settled|fully settled)\b", clause, re.I):
             if any(named[0][field]["status"] != "confirmed" for field in ("primary", "secondary")):
                 audit.failures.append(f"{comparison_id}: {named[0]['arm_id']} has a result that is not confirmed")
@@ -292,11 +308,13 @@ def _check_finding(audit, comparison_id, finding, ctx, arms):
         audit.review.append(f"{comparison_id}: explicitly state which results are still unconfirmed for {', '.join(unsettled)}")
 
 
-def _match_metric(audit, comparison_id, field, value, label, arms, validated):
+def _match_metric(audit, comparison_id, field, value, label, arms, validated, single_delivery=False):
     matches = {arm["arm_id"] for arm in arms if (expected := _number(arm[field]["value"])) is not None and _near(value, expected)}
     if not matches:
         target = arms[0]["arm_id"] if len(arms) == 1 else "the visible arms"
-        audit.failures.append(f"{comparison_id}: claimed {label} does not match {target}")
+        message = f"{comparison_id}: claimed {label} does not match {target}"
+        (audit.review if single_delivery else audit.failures).append(
+            message + (" (it is given for a single delivery; verify it)" if single_delivery else ""))
     elif len(matches) == 1:
         validated[field].update(matches)
 
@@ -384,8 +402,10 @@ def audit_test_feasibility(ctx: CaseContext, comparisons: list[Record], availabl
 
 _COMPARATIVE = re.compile(r"\b(?:lowers?|less|cheaper|fewer|reduce[sd]?|decrease[sd]?|drops?|falls?|higher|more|"
                           r"increase[sd]?|improv(?:e[sd]?|ing)|gains?|beats?|exceeds?)\b|[<>]", re.I)
-_DECREASE = re.compile(r"\b(?:lowers?|less|cheaper|fewer|reduce[sd]?|decrease[sd]?|drops?|falls?)\b|<", re.I)
-_INCREASE = re.compile(r"\b(?:raises?|higher|more|increase[sd]?|ris(?:e[sd]?|ing)|gains?|exceeds?)\b|>", re.I)
+_DECREASE = re.compile(r"\b(?:lowers?|less|cheaper|fewer|reduce[sd]?|decrease[sd]?|drops?|falls?|below|under|"
+                       r"at most|improv\w*|beats?|savings?)\b|<|≤", re.I)
+_INCREASE = re.compile(r"\b(?:raises?|higher|more|increase[sd]?|ris(?:e[sd]?|ing)|gains?|exceeds?|above|over|"
+                       r"at least|improv\w*|beats?)\b|>|≥", re.I)
 _COST = re.compile(r"\b(?:cost|costs|cpa|cheaper|costlier|efficiency)\b", re.I)
 _VALUE = re.compile(r"\b(?:contribution|margin|net value|profit)\b", re.I)
 _LOWER = re.compile(r"<=|≤|\b(?:at or below|no (?:more|higher|greater) than|up to|at most|does not exceed|"
@@ -405,6 +425,9 @@ _CREATIVE_FACTORS = {
     "crop": re.compile(r"\b(?:crop|cropping|visible area)\b", re.I),
     "overlay": re.compile(r"\b(?:overlay|on.screen text|end.card|super)\b", re.I),
 }
+_KEEP_CONTROL = re.compile(r"\b(?:keep|stay with|stick with|revert to|fall back to|retain)\s+(?:arm\s+)?"
+                           r"(?:a|the (?:current|control|existing|incumbent)\b|ad_\d+|control)\b|\b(?:do not|don't) switch\b"
+                           r"|\bno switch\b|\breject (?:b|the challenger|the test arm)\b", re.I)
 _METRIC_FILLER = {"rate", "confirmed", "unique", "first", "after", "eligible", "attributed", "reviewed",
                   "seven", "three", "days", "paid", "from", "within", "new", "user", "users", "cohort"}
 
@@ -414,6 +437,7 @@ def _metric_words(name: str) -> set[str]:
 
 
 def _mentions(words: set[str], text: str) -> bool:
+    text = text.replace("_", " ")  # a metric written by its name (seven_day_uninstall_rate) counts as named
     return any(re.search(rf"\b{re.escape(word.rstrip('s'))}\w*\b", text, re.I) for word in words)
 
 
@@ -446,30 +470,80 @@ def audit_test_design(ctx: CaseContext, comparisons: list[Record]) -> Audit:
                                       f"{next(iter(target_factors))}")
 
         rule = _text(proposal.get("decision_rule"))
-        clauses = re.split(r"\b(?:and|but|while|provided(?: that)?|as long as)\b|;|\.(?=\s|$)", rule, flags=re.I)
+        # Sentences, not "and"-clauses: a metric's own description often contains "and". The guardrail part
+        # ("failure rate stays at or below 16%") is cut out before judging the objective's direction.
+        distinctive = (secondary_words - outcome_words) or secondary_words
+        sentences = [_without_guardrail(part.replace("_", " "), distinctive)
+                     for part in re.split(r";|\.(?=\s|$)", rule) if part.strip()]
         kind = {"cost_per_outcome": _COST, "net_value": _VALUE}.get(aim)
-        primary_clauses = [clause for clause in clauses if _COMPARATIVE.search(clause)
-                           and (kind.search(clause) if kind else _mentions(outcome_words, clause))]
-        if not primary_clauses:
+        direction = _DECREASE if aim == "cost_per_outcome" else _INCREASE
+        opposite = _INCREASE if aim == "cost_per_outcome" else _DECREASE
+        primary_sentences = [part for part in sentences if (direction.search(part) or opposite.search(part))
+                             and (kind.search(part) if kind else _mentions(outcome_words, part))]
+        if not primary_sentences:
             audit.failures.append(f"{prefix}: state a measurable improvement on {aim} in the decision rule")
-        else:
-            direction = _DECREASE if aim == "cost_per_outcome" else _INCREASE
-            opposite = _INCREASE if aim == "cost_per_outcome" else _DECREASE
-            if all(opposite.search(clause) and not direction.search(clause) for clause in primary_clauses):
-                audit.failures.append(f"{prefix}: the decision rule reverses the {aim} objective")
-        guard_clauses = [clause for clause in clauses if _mentions(secondary_words, clause) and
-                         (_PERCENT.search(clause) or re.search(r"\b(?:limit|threshold|cap|guardrail)\b", clause, re.I))]
-        if not guard_clauses:
-            audit.failures.append(f"{prefix}: state the {guardrail.metric} guardrail ({guardrail.operator}{guardrail.value_pct}%) in the decision rule")
-            continue
-        for clause in guard_clauses:
-            values = [Decimal(match[0].strip("% ")) for match in _PERCENT.finditer(clause)]
-            wrong_direction = _UPPER if guardrail.operator.startswith("<") else _LOWER
-            right_direction = _LOWER if guardrail.operator.startswith("<") else _UPPER
-            if values and guardrail.value_pct not in values:
-                audit.failures.append(f"{prefix}: the rule uses the wrong {guardrail.metric} threshold. Use {guardrail.value_pct}%")
-            if wrong_direction.search(clause) and not right_direction.search(clause):
-                audit.failures.append(f"{prefix}: the decision rule reverses the {guardrail.metric} limit")
-            if values and not (right_direction.search(clause) or wrong_direction.search(clause)):
-                audit.review.append(f"{prefix}: make the {guardrail.metric} comparison operator explicit")
+        elif all(opposite.search(part) and not direction.search(part) for part in primary_sentences):
+            audit.failures.append(f"{prefix}: the decision rule reverses the {aim} objective")
+        _check_guardrail(audit, prefix, rule, guardrail, secondary_words)
     return audit
+
+
+_RELATIVE_AFTER = re.compile(r"\s*(?:points?\s+)?(?:lower|higher|cheaper|less than|more than|better|worse|"
+                             r"improvement|reduction|lift|drop|gain|relative|of A|below A|above A|under A|"
+                             r"over A|below the|above the|below its|above its)\b", re.I)
+
+
+def _without_guardrail(sentence: str, words: set[str]) -> str:
+    """Remove "<guardrail metric> ... <percent>" spans, so the guardrail's own 'at or below' is not read as
+    the objective's direction."""
+    if not words:
+        return sentence
+    metric = "|".join(re.escape(word.rstrip("s")) for word in words)
+    # The span may not cross a conjunction, so "cost per pickup falls and pickup cancellations <= 8%" keeps "falls".
+    return re.sub(rf"\b(?:{metric})\w*\b(?:(?!\b(?:and|but|while|or if)\b)[^%]){{0,80}}?\d+(?:\.\d+)?\s*%"
+                  rf"(?:\s*or (?:less|lower|more|higher))?",
+                  " ", sentence, flags=re.I)
+_NEGATED_UPPER = re.compile(r"\bnot (?:exceed\w*|above|over|more than|greater than)\b|\bdoes(?:n't| not) exceed\b", re.I)
+_NEGATED_LOWER = re.compile(r"\bnot (?:below|under|less than|fall(?:ing)? below)\b", re.I)
+
+
+def _check_guardrail(audit: Audit, prefix: str, rule: str, guardrail, words: set[str]) -> None:
+    """Read each percentage in context: an improvement target ("15% lower") is skipped, an observed value
+    ("3/42 = 7.14%") has no comparison before it, and a threshold names the metric and compares to it."""
+    upper_limit = guardrail.operator.startswith("<")
+    thresholds, bare = [], []
+    previous_end = 0
+    for match in _PERCENT.finditer(rule):
+        start, end = match.start(), match.end()
+        sentence_start = max(rule.rfind(".", 0, start), rule.rfind(";", 0, start)) + 1
+        before = rule[max(sentence_start, start - 120):start]
+        window = rule[max(previous_end, sentence_start, start - 40):start]
+        previous_end = end
+        if _RELATIVE_AFTER.match(rule, end) or not _mentions(words, before):
+            continue
+        value = Decimal(match[0].strip("% "))
+        if _NEGATED_UPPER.search(window):
+            says_upper_limit = True
+        elif _NEGATED_LOWER.search(window):
+            says_upper_limit = False
+        elif _LOWER.search(window):
+            says_upper_limit = True
+        elif _UPPER.search(window):
+            says_upper_limit = False
+        else:
+            bare.append(value)
+            continue
+        sentence_end = min([i for i in (rule.find(".", end), rule.find(";", end)) if i != -1] or [len(rule)])
+        thresholds.append((value, says_upper_limit, bool(_KEEP_CONTROL.search(rule[end:sentence_end]))))
+    if not thresholds:
+        if guardrail.value_pct in bare:
+            audit.review.append(f"{prefix}: make the {guardrail.metric} comparison operator explicit")
+        elif not (_mentions(words, rule) and re.search(r"\b(?:limit|threshold|cap|ceiling|guardrail)\b", rule, re.I)):
+            audit.failures.append(f"{prefix}: state the {guardrail.metric} guardrail ({guardrail.operator}"
+                                  f"{guardrail.value_pct}%) in the decision rule")
+        return
+    if any(value != guardrail.value_pct for value, _, _ in thresholds):
+        audit.failures.append(f"{prefix}: the rule uses the wrong {guardrail.metric} threshold. Use {guardrail.value_pct}%")
+    # "if B is above 10%, keep A" states the same limit from the other side.
+    if any(says != upper_limit and not keeps for _, says, keeps in thresholds):
+        audit.failures.append(f"{prefix}: the decision rule reverses the {guardrail.metric} limit")

@@ -1,0 +1,89 @@
+{
+ "key": "2abd826823dba9d86f786714fbd9f7cb89da757af58a784cce0498ae36d9c951",
+ "source": "campaign_briefs (campaign_03)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_03",
+  "brand": "Starbucks",
+  "goal": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store.",
+  "primary_metric": "Cost per first fulfilled in-app order from an attributed new install.",
+  "qualifying_outcome": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store.",
+  "exclusions": [
+   "canceled orders",
+   "refunded orders",
+   "duplicate orders"
+  ],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "adults with iPhones in Seattle and Boston"
+  ],
+  "budget": {
+   "total_usd": 580,
+   "testing_allowance_usd": 280,
+   "other": null
+  },
+  "decision_deadline_rule": "Within 48 hours of the reporting cutoff.",
+  "attribution_and_settlement_windows": [
+   "click to install within 24 hours",
+   "install to first paid in-app order within 48 hours",
+   "compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled"
+  ],
+  "creative_requirements": [
+   "The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards."
+  ],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Count each new customer once.",
+   "Exclude canceled, refunded and duplicate orders.",
+   "Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Testing allowance up to USD 280 of the total."
+  ],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per first fulfilled in-app order from an attributed new install."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "The order must be fulfilled at a participating store."
+   },
+   {
+    "field": "exclusions",
+    "text": "Count each new customer once and exclude canceled, refunded and duplicate orders."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 580."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 280 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within 48 hours of the reporting cutoff."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled."
+   },
+   {
+    "field": "creative_requirements",
+    "text": "The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards."
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "key": "e7c12d0c627f3a1113e4c38fd2de70bead7ace1d44e97ca02dee825d69379c2a",
+ "source": "campaign_briefs (campaign_21)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_21",
+  "brand": "PUMA",
+  "goal": "Turn interest in early access and app exclusives into first PUMA app orders.",
+  "primary_metric": "Cost per fulfilled first app order.",
+  "qualifying_outcome": "One paid, fulfilled first order after an attributed new installation.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "mobile shoppers in Colorado and Texas who have yet to place an order through the app"
+  ],
+  "budget": {
+   "total_usd": 740,
+   "testing_allowance_usd": 370,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff and before the featured drop expires.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": []
+ }
+}

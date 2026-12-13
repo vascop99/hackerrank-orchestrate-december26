@@ -1,0 +1,54 @@
+{
+ "key": "1d467ca3082ea310472bd1403f0a1bc702f703aac16ae18fd65c015fa6fc1ef2",
+ "source": "campaign_briefs (campaign_30)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_30",
+  "brand": "GitHub",
+  "goal": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.",
+  "primary_metric": "Cost per first verified completed workflow.",
+  "qualifying_outcome": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "US Northeast",
+   "West Coast",
+   "developers",
+   "maintainers",
+   "GitHub Copilot app"
+  ],
+  "budget": {
+   "total_usd": 530,
+   "testing_allowance_usd": 260,
+   "other": "Up to USD 260 of the total."
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and after workflow verification closes.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Up to USD 260 of the total."
+  ],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff and after workflow verification closes."
+   }
+  ]
+ }
+}

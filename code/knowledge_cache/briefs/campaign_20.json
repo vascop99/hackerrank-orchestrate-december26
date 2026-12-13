@@ -1,0 +1,65 @@
+{
+ "key": "185ec7a6f8df81d16c0b140c68ee3ef8c6aa0392a53777cfe56ca6d127ce98a2",
+ "source": "campaign_briefs (campaign_20)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_20",
+  "brand": "Nike",
+  "goal": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.",
+  "primary_metric": "Cost per retained Air Monarch IV order.",
+  "qualifying_outcome": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "adults shopping for everyday trainers",
+   "eligible California and New York delivery areas"
+  ],
+  "budget": {
+   "total_usd": 540,
+   "testing_allowance_usd": 270,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff, using settled returns from the comparison cohort.",
+  "attribution_and_settlement_windows": [
+   "retained after the exercise return window"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Using settled returns from the comparison cohort."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per retained Air Monarch IV order."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 540."
+   },
+   {
+    "field": "budget",
+    "text": "Testing allowance Up to USD 270 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Decision deadline Within three days of the reporting cutoff, using settled returns from the comparison cohort."
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "key": "bf96e4a7ca65d57ba0966316e09b4021c64e4889beff238a31608a9c15b34c42",
+ "source": "campaign_briefs (campaign_09)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_09",
+  "brand": "Samsung",
+  "goal": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes.",
+  "primary_metric": "Cost per retained Fold8 switcher order.",
+  "qualifying_outcome": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+  "exclusions": [
+   "cancellations",
+   "returns"
+  ],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "eligible California and Texas ZIP codes",
+   "people switching from another phone brand"
+  ],
+  "budget": {
+   "total_usd": 620,
+   "testing_allowance_usd": 310,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and before the promotion changes.",
+  "attribution_and_settlement_windows": [
+   "after cancellations and returns settle"
+  ],
+  "creative_requirements": [
+   "The campaign focuses on keeping everyday conversations and file sharing easy through the switch."
+  ],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "primary_metric",
+    "text": "Cost per retained Fold8 switcher order."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle."
+   },
+   {
+    "field": "creative_requirements",
+    "text": "The campaign focuses on keeping everyday conversations and file sharing easy through the switch."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff and before the promotion changes."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 310 of the total."
+   }
+  ]
+ }
+}

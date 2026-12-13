@@ -1,0 +1,64 @@
+{
+ "key": "90df20bc44210e6a148c8392a084079919cf5d6eccda1991cc4d1343453eca1c",
+ "source": "campaign_briefs (campaign_25)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_25",
+  "brand": "JBL",
+  "goal": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+  "primary_metric": "Cost per retained Soundgear Clips order.",
+  "qualifying_outcome": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "California and Florida",
+   "eligible delivery areas",
+   "adults shopping for open-ear earbuds"
+  ],
+  "budget": {
+   "total_usd": 570,
+   "testing_allowance_usd": 280,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and before the featured stock refresh.",
+  "attribution_and_settlement_windows": [
+   "after the exercise return window"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per retained Soundgear Clips order."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 570."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 280 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff and before the featured stock refresh."
+   }
+  ]
+ }
+}

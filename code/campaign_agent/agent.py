@@ -33,6 +33,7 @@ from .output import to_csv_row, validate_row
 from .skills import SKILLS, read_skill, system_prompt
 from .test_requirements import check_test_proposals, derive_test_requirement
 from .test_terms import derive_test_terms
+from .text_checks import delivery_tag_issues, plan_text_issues, rationale_issues
 from .trace import CaseTrace
 
 MAX_TURNS = 14
@@ -274,9 +275,14 @@ def _num(value) -> Decimal | None:
         return None
 
 
-def assemble_plan(ctx: CaseContext, payload: Record, cache: KnowledgeCache | None = None
-                  ) -> tuple[Plan, list[str], list[str], Record]:
-    """Build the plan from a submission. Returns (plan, errors, warnings, extras for the trace)."""
+def assemble_plan(ctx: CaseContext, payload: Record, cache: KnowledgeCache | None = None,
+                  final_attempt: bool = False) -> tuple[Plan, list[str], list[str], Record]:
+    """Build the plan from a submission. Returns (plan, errors, warnings, extras for the trace).
+
+    Text issues the model can fix by rewriting (late dates, IDs in the text, a missing confirmed-outcome
+    rule) are errors on early attempts. On the final attempt they become warnings, so a plan that is
+    otherwise valid is not replaced by the fallback; the evaluator still reports them.
+    """
     errors: list[str] = []
     warnings: list[str] = []
     allocations, metrics, notes = ctx.allocate(payload.get("instructions") or {})
@@ -386,7 +392,13 @@ def assemble_plan(ctx: CaseContext, payload: Record, cache: KnowledgeCache | Non
     rationale = " ".join((payload.get("rationale") or "").split())
     if not rationale:
         errors.append("rationale is empty")
-    elif len(rationale) > 1500:
+    else:
+        errors.extend(rationale_issues(rationale))
+    deliveries = {row["delivery_id"]: row for row in ctx.evidence.deliveries}
+    free_text = " ".join([rationale, *[r["detail"] for r in refs],
+                          *[str(c.get("finding") or "") for c in comparisons]])
+    errors.extend(f"wrong delivery label: {issue}" for issue in delivery_tag_issues(free_text, deliveries))
+    if rationale and len(rationale) > 1500:
         warnings.append("rationale is long; keep it to three or four sentences")
 
     produced = {"allocations": allocations, "rationale": rationale, "comparisons": comparisons,
@@ -397,6 +409,13 @@ def assemble_plan(ctx: CaseContext, payload: Record, cache: KnowledgeCache | Non
             errors.append(f"asks: answered_in must be one of {sorted(_ANSWER_FIELDS)}, got {field!r}")
         elif field != "allocations" and not produced[field]:
             errors.append(f"asks: '{ask.get('ask')}' is answered in {field}, but {field} is empty")
+
+    reports = {r["report_id"]: r for r in [*ctx.evidence.outcomes, *ctx.evidence.secondary]}
+    text_issues = plan_text_issues(ctx.facts.question, ctx.facts.decision_deadline.isoformat(), free_text,
+                                   {r["source_id"] for r in refs}, [by_pair[p] for p in pairs],
+                                   {(a.ad_id, a.scope_id) for a in allocations}, reports,
+                                   ctx.valid_ids, ctx.hidden_ids)
+    (warnings if final_attempt else errors).extend(text_issues)
 
     plan = Plan(ctx.facts.case_id, allocations, unallocated, decision_metrics, creative, comparisons, refs, rationale)
     if not errors:
@@ -556,8 +575,13 @@ class CaseAgent:
                         raise ToolError("The tool arguments were not valid JSON. Send them again as a JSON object.")
                     if call.name == "submit_plan":
                         submissions += 1
-                        plan, errors, warnings, extras = assemble_plan(ctx, call.input, self.cache)
+                        plan, errors, warnings, extras = assemble_plan(ctx, call.input, self.cache,
+                                                                       final_attempt=submissions >= MAX_SUBMISSIONS)
+                        submitted = {k: call.input.get(k) for k in ("rationale", "creative_recommendations",
+                                                                     "comparisons", "evidence_refs",
+                                                                     "decision_metric_pairs")}
                         trace.record("review", attempt=submissions, errors=errors, warnings=warnings, **extras,
+                                     submitted=submitted,
                                      test_spec=call.input.get("test_spec"), asks=call.input.get("asks"),
                                      understanding=call.input.get("understanding"),
                                      instructions=call.input.get("instructions"))
@@ -578,6 +602,13 @@ class CaseAgent:
                 except ToolError as error:
                     results.append(ToolResult(call.id, str(error), is_error=True))
                     trace.record("tool", name=call.name, ok=False, result=str(error)[:_RESULT_PREVIEW])
+                except (TypeError, AttributeError, KeyError, ValueError, InvalidOperation) as error:
+                    # Malformed arguments (e.g. a number where a list is expected) go back to the model to fix,
+                    # instead of crashing the case.
+                    message = (f"The {call.name} arguments could not be processed ({type(error).__name__}: {error}). "
+                               "Check each field's type against the tool schema and send it again.")
+                    results.append(ToolResult(call.id, message, is_error=True))
+                    trace.record("tool", name=call.name, ok=False, result=message[:_RESULT_PREVIEW], crashed=True)
             messages.append({"role": "tool_results", "results": results})
             if accepted is not None:
                 return accepted

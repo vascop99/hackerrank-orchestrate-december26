@@ -1,0 +1,62 @@
+{
+ "key": "cba054694dc2e36f330071232598f91161fb387ddd1a09e21a7e6101f9b2420a",
+ "source": "campaign_briefs (campaign_16)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_16",
+  "brand": "Amul",
+  "goal": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+  "primary_metric": "Cost per verified in-store purchase.",
+  "qualifying_outcome": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "Parbhani and Nashik, Maharashtra",
+   "nearby shoppers",
+   "participating Amul parlours"
+  ],
+  "budget": {
+   "total_usd": 450,
+   "testing_allowance_usd": 220,
+   "other": null
+  },
+  "decision_deadline_rule": "Within two days of the reporting cutoff and before the next weekend promotion.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per verified in-store purchase."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within two days of the reporting cutoff and before the next weekend promotion."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 450."
+   },
+   {
+    "field": "budget",
+    "text": "Testing allowance Up to USD 220 of the total."
+   }
+  ]
+ }
+}

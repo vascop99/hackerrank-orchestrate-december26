@@ -1,0 +1,61 @@
+{
+ "key": "bf1c5c2315c48350090534f94adb4476f2efba89c1dce29449610cf380f0f6b3",
+ "source": "campaign_briefs (campaign_17)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_17",
+  "brand": "Renault",
+  "goal": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+  "primary_metric": "Cost per attended eligible test drive.",
+  "qualifying_outcome": "One attended test drive in the featured trim per eligible business.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "Greater London",
+   "West Midlands",
+   "owner-operators",
+   "small fleet buyers",
+   "participating dealer"
+  ],
+  "budget": {
+   "total_usd": 810,
+   "testing_allowance_usd": 420,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff and before the next dealer appointment release.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per attended eligible test drive."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One attended test drive in the featured trim per eligible business."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 810."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 420 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+   }
+  ]
+ }
+}

@@ -19,6 +19,7 @@ from campaign_agent.llm import DEFAULT_PROVIDER, PROVIDERS, LLMUnavailable, make
 from campaign_agent.runner import append_phase0_usage, phase0_traces, run_all, write_rows
 from campaign_agent.trace import CaseTrace
 from evaluation.main import evaluate_case, validate_submission, write_evaluation
+from evaluation.timing import RawData
 
 
 CODE_ROOT = Path(__file__).resolve().parent
@@ -127,9 +128,13 @@ def main(argv: list[str] | None = None) -> int:
             if missing:
                 raise ValueError(f"{len(missing)} case(s) missing from {args.csv}")
             cache = KnowledgeCache(args.knowledge, args.dataset)
-            results = [evaluate_case(c, rows[c.case_id], traces.get(c.case_id), args.dataset, store,
-                                     expected.get(c.case_id), cache)
-                       for c in cases]
+            raw = RawData(args.dataset)
+            try:
+                results = [evaluate_case(c, rows[c.case_id], traces.get(c.case_id), args.dataset, store,
+                                         expected.get(c.case_id), cache, raw)
+                           for c in cases]
+            finally:
+                raw.close()
             write_evaluation(args.out, results, f"{args.csv.name} ({len(results)} cases)")
             summary = {v: sum(r["verdict"] == v for r in results) for v in ("PASS", "WARN", "FAIL")}
             print(f"Wrote {args.out}: {summary}")

@@ -1,0 +1,86 @@
+{
+ "key": "dd404a59ba2d94c47b6e88bade4984cf209dadc28008c76c0b23001bedbe6f11",
+ "source": "campaign_briefs (campaign_04)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_04",
+  "brand": "Cadbury",
+  "goal": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift.",
+  "primary_metric": "Cost per confirmed free-gift claim.",
+  "qualifying_outcome": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "eligible UK adults in Greater London and the West Midlands"
+  ],
+  "budget": {
+   "total_usd": 640,
+   "testing_allowance_usd": 320,
+   "other": null
+  },
+  "decision_deadline_rule": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [
+   "Participants scan a QR code at a participating poster and complete a claim while bars are available.",
+   "free Cadbury chocolate bar",
+   "anonymous Christmas gift"
+  ],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates.",
+   "When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+   "Count each confirmed claim once."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [
+   "The promotion closes at 23:59 UK time on 20 December 2026."
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per confirmed free-gift claim."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates."
+   },
+   {
+    "field": "measurement_rules",
+    "text": "When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "Count each confirmed claim once."
+   },
+   {
+    "field": "creative_requirements",
+    "text": "Participants scan a QR code at a participating poster and complete a claim while bars are available."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+   },
+   {
+    "field": "other_constraints",
+    "text": "The promotion closes at 23:59 UK time on 20 December 2026."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 320 of the total."
+   }
+  ]
+ }
+}

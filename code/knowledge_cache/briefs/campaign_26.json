@@ -1,0 +1,70 @@
+{
+ "key": "1d0bce665f7a88d7b20fe017cae342df01d1dc99522321a7e58b9aa4d9c8fa08",
+ "source": "campaign_briefs (campaign_26)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_26",
+  "brand": "Bose",
+  "goal": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+  "primary_metric": "Net contribution from eligible orders after returns and ad spend.",
+  "qualifying_outcome": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "New York",
+   "Massachusetts"
+  ],
+  "budget": {
+   "total_usd": 690,
+   "testing_allowance_usd": 340,
+   "other": null
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and before the next stock allocation.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "Net contribution from eligible orders after returns and ad spend.",
+   "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+   "Account for available stock and returns."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [
+   "Testing allowance Up to USD 340 of the total."
+  ],
+  "other_constraints": [
+   "limited-edition Bose Coastal Collection headphones and earbuds",
+   "available stock and returns"
+  ],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Net contribution from eligible orders after returns and ad spend."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for."
+   },
+   {
+    "field": "budget",
+    "text": "Total budget USD 690."
+   },
+   {
+    "field": "budget",
+    "text": "Testing allowance Up to USD 340 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within three days of the reporting cutoff and before the next stock allocation."
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "key": "8ebb5b4f64512a4aea1eafd9031cf3f619518c037b8d0ce3009c4385597923b7",
+ "source": "campaign_briefs (campaign_01)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_01",
+  "brand": "IKEA",
+  "goal": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+  "primary_metric": "Cost per unique, eligible, confirmed kit request.",
+  "qualifying_outcome": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "New York City",
+   "Chicago",
+   "adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser"
+  ],
+  "budget": {
+   "total_usd": 600,
+   "testing_allowance_usd": 300,
+   "other": null
+  },
+  "decision_deadline_rule": "Within 72 hours of the reporting cutoff.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "The exercise’s fulfillment log confirms an eligible kit request.",
+   "Count each request once."
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "primary_metric",
+    "text": "Cost per unique, eligible, confirmed kit request."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within 72 hours of the reporting cutoff."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 300 of the total."
+   }
+  ]
+ }
+}

@@ -1,7 +1,8 @@
 """Run the agent over many cases, one agent per case, with resumable per-case results.
 
 Each finished case is saved to <run_dir>/<case_id>.json (CSV row + trace). A rerun skips saved cases,
-so an interrupted or partly failed run never pays twice for the same case.
+so an interrupted or partly failed run never pays twice for the same case. When a case is run again,
+the earlier result moves to <run_dir>/history/<case_id>.<UTC time>.json.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import csv
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -22,7 +24,13 @@ from .trace import CaseTrace, ModelUsage
 
 
 def _save(path: Path, row: dict, trace: CaseTrace, mode: str) -> None:
+    """Save a finished case. An earlier result for the case is kept under history/, never overwritten."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        history = path.parent / "history"
+        history.mkdir(exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        path.replace(history / f"{path.stem}.{stamp}.json")
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps({"mode": mode, "row": row, "trace": asdict(trace)}, default=str, ensure_ascii=False),
                    encoding="utf-8")

@@ -1,0 +1,54 @@
+{
+ "key": "f988dc66ad7b97b40c8163cbe62f13620303ed48463f5180a4985643eab8888a",
+ "source": "campaign_briefs (campaign_22)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_22",
+  "brand": "CHAGEE",
+  "goal": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops.",
+  "primary_metric": "Cost per fulfilled featured-drink order.",
+  "qualifying_outcome": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "adults within pickup range of participating CHAGEE shops",
+   "Los Angeles and Orange County are the proposed test markets."
+  ],
+  "budget": {
+   "total_usd": 480,
+   "testing_allowance_usd": 240,
+   "other": "Up to USD 240 of the total."
+  },
+  "decision_deadline_rule": "Within two days of the reporting cutoff and before the next pickup promotion begins.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One fulfilled paid order for either featured drink, deduplicated by order ID."
+   },
+   {
+    "field": "markets_and_audiences",
+    "text": "Los Angeles and Orange County are the proposed test markets."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 240 of the total."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+   }
+  ]
+ }
+}

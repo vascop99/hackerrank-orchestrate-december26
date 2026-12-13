@@ -1,0 +1,32 @@
+{
+ "key": "d1db155f62f1f42678fbff5d8114e183f9db58de434b57f39b4370ace11dd272",
+ "source": "campaign_briefs (campaign_15)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_15",
+  "brand": "Red Bull",
+  "goal": "Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.",
+  "primary_metric": "Cost per verified multipack order.",
+  "qualifying_outcome": "Count a paid, fulfilled order for the featured pack once.",
+  "exclusions": [],
+  "secondary_metric": null,
+  "markets_and_audiences": [
+   "adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands"
+  ],
+  "budget": {
+   "total_usd": 720,
+   "testing_allowance_usd": 360,
+   "other": "Up to USD 360 of the total."
+  },
+  "decision_deadline_rule": "Within three days of the reporting cutoff and before the holiday fulfillment window closes.",
+  "attribution_and_settlement_windows": [],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": []
+ }
+}

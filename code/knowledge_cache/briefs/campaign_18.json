@@ -1,0 +1,61 @@
+{
+ "key": "c33288db5baffdf2ed2df0e977e95a8805ea99cf47e523cbce7f095e0ccce54c",
+ "source": "campaign_briefs (campaign_18)",
+ "model": "deepseek-flash",
+ "prompt_version": "e40cd6ce79aa91ea",
+ "data": {
+  "campaign_id": "campaign_18",
+  "brand": "Amazon",
+  "goal": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+  "primary_metric": "Cost per fulfilled first grocery order.",
+  "qualifying_outcome": "One paid, fulfilled first grocery order per eligible customer.",
+  "exclusions": [],
+  "secondary_metric": {
+   "name": null,
+   "limit_text": null
+  },
+  "markets_and_audiences": [
+   "shoppers who are new to Amazon Grocery",
+   "eligible delivery ZIP codes in Atlanta and Chicago"
+  ],
+  "budget": {
+   "total_usd": 640,
+   "testing_allowance_usd": 320,
+   "other": null
+  },
+  "decision_deadline_rule": "Within four days of the reporting cutoff and after orders from the comparison window settle.",
+  "attribution_and_settlement_windows": [
+   "after orders from the comparison window settle"
+  ],
+  "creative_requirements": [],
+  "creative_restrictions": [],
+  "measurement_rules": [
+   "after orders from the comparison window settle"
+  ],
+  "peer_or_benchmark_notes": [],
+  "test_rules": [],
+  "other_constraints": [],
+  "quotes": [
+   {
+    "field": "goal",
+    "text": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago."
+   },
+   {
+    "field": "primary_metric",
+    "text": "Cost per fulfilled first grocery order."
+   },
+   {
+    "field": "qualifying_outcome",
+    "text": "One paid, fulfilled first grocery order per eligible customer."
+   },
+   {
+    "field": "decision_deadline_rule",
+    "text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+   },
+   {
+    "field": "budget",
+    "text": "Up to USD 320 of the total."
+   }
+  ]
+ }
+}

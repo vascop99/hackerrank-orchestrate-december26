@@ -14,6 +14,8 @@ from campaign_agent.output import JSON_COLUMNS, OUTPUT_COLUMNS, validate_row
 from campaign_agent.test_requirements import check_test_proposals
 from .decision import audit_allocation_decision
 from .reasoning import audit_reasoning
+from .answers import audit_answers
+from .timing import RawData, audit_timing
 
 
 def validate_submission(path: Path, cases: list[CaseFacts]) -> list[str]:
@@ -45,7 +47,7 @@ def validate_submission(path: Path, cases: list[CaseFacts]) -> list[str]:
 
 def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record | None, dataset: Path,
                   store: EvidenceStore | None = None, expected: dict[str, str] | None = None,
-                  cache: KnowledgeCache | None = None) -> Record:
+                  cache: KnowledgeCache | None = None, raw: RawData | None = None) -> Record:
     """Audit one case's row and trace against the raw evidence. Returns a verdict with reasons.
 
     FAIL: a hard rule is broken (contract, budget, ineligible or over-cap funding, hidden or unknown
@@ -130,6 +132,17 @@ def evaluate_case(case: CaseFacts, row: dict[str, str], trace: Record | None, da
         audits[key].failures for key in ("completed_comparison_claims", "test_feasibility", "test_design")))
     decision_metrics, allocation = audit_allocation_decision(ctx, cells["decision_metrics_json"], funded, instructions)
     audits.update(decision_metrics=decision_metrics, allocation_objective=allocation)
+    # timing: statuses recomputed with SQL from reported_on/settles_on, late results, confirmed minimums
+    own_raw = raw is None
+    raw = raw or RawData(dataset)
+    try:
+        audits.update(audit_timing(case, {**cells, "rationale": row["rationale"]}, funded, raw, ctx.valid_ids, ctx.hidden_ids))
+    finally:
+        if own_raw:
+            raw.close()
+    audits["questions_answered"] = audit_answers(case.question, row, cells,
+                                                 reviews[-1].get("asks") if reviews and final.get("source") == "agent" else None,
+                                                 {d["delivery_id"]: d for d in ctx.evidence.deliveries})
     for name, audit in audits.items():
         fails.extend(audit.failures)
         warns.extend(audit.review)
