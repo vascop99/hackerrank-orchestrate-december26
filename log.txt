@@ -24,6 +24,214 @@ tool=Codex
 model=GPT-5
 branch=main; worktree=main; files=AGENTS.md, problem_statement.md
 
+## [2026-12-12T13:30:08Z] SESSION START
+
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Repo Root: /home/joao-pedro/Documents/Hackerrank/hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: none
+
+## [2026-12-12T13:30:08Z] Project overview
+
+User Prompt:
+Summarize what to do in the project in this folder
+
+Agent Response Summary:
+Read README.md, problem_statement.md, AGENTS.md, SUBMISSION.md, agent_trace_instructions.md and dataset/output_json.md, listed the dataset and starter code, and queried the Orchestrate MCP for live deadlines and required files. Summarized the task (a campaign budget-allocation agent plus an evaluator over 500 requests), the deliverables (code.zip, output.csv, chat_transcript.zip), the deadlines, and suggested next steps. No solution code written yet.
+
+Actions:
+- Listed the project folder and read the challenge docs (read-only).
+- Checked the starter: code/main.py is empty; code/evaluation/ holds the placeholder reports.
+- Called get_orchestrate_guide (contest hackerrank-orchestrate-december26, challenge are-the-campaigns-working, project_state=open): submission open, ends 2026-12-13T12:30:00Z.
+- Created this log.txt with a session-start entry, as AGENTS.md requires.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Noted: the MCP output_contract column names (allocation_plan_json, metrics_json, ...) differ from the local README/problem_statement/sample_output header (allocations_json, decision_metrics_json, ...). Open question: which header is authoritative.
+
+## [2026-12-12T14:13:59Z] Input data structure question
+
+User Prompt:
+Read the project in this folder. The agent we should create needs to be able to work with data in any kind of structure or will the input data be organized like in these examples
+
+Agent Response Summary:
+Read the docs and profiled the dataset. Conclusion: the structure is fixed. There are 8 SQLite tables with stable schemas and keys, 30 briefs that share one Markdown layout, a request CSV with 13 columns and a published output contract. Nothing suggests the scored data will arrive in a different format. The variability is in content: the scored question wording never matches the sample templates; there are 82 event names and 33 secondary metrics; 3 objectives and 2 operators; and some questions embed parameters such as test prices, contribution terms, minimum outcomes and fixed booking bundles. Free-text fields also matter (ab_tests assignment_method/changed_element/held_fixed, ad_limits reason, measurement_definition), along with time-versioned snapshots that need as_of filtering. Recommendation: write deterministic SQL/Python for the fixed joins and calculations, and use the LLM to interpret the free text and the question-specific constraints. No code written.
+
+Actions:
+- Read problem_statement.md, README.md and dataset/output_json.md (read-only).
+- Dumped the schemas, row counts and sample rows of all 8 SQLite files with Python (sqlite3 CLI not installed).
+- Profiled the value variety: objectives, operators, metrics and events, sample vs scored question openings (0/500 scored openings match the samples), embedded parameters, and brief section headings (all 30 briefs share the same 3 sections).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. No files changed apart from this log entry.
+
+## [2026-12-12T14:15:48Z] Confirm test data structure
+
+User Prompt:
+So I should expect the data in the tests to be structured like the one in this folder, simply the content changes
+
+Agent Response Summary:
+Confirmed, and clarified one point: no hidden test set is documented. The scored run is the 500 requests already in dataset/marketing_requests.csv, against the SQLite files and briefs already in dataset/, and grading is done on the submitted output.csv. The structure is fixed, and so is the scored content, because it is already present. The difference is between the samples and the scored requests (new wording, extra constraints, more metrics), not between this folder and some unseen data. Reminded the user of the open question about the output header.
+
+Actions:
+- No tool calls beyond appending this log entry; answer based on the files read in the previous turn.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. Open question still unresolved: MCP output_contract column names vs the local output.csv header.
+
+## [2026-12-12T13:40:00Z] Clarify data organization
+
+User Prompt:
+Ok, but then explain me more clearly. The 37 clients are what? Each includes 30 clients? And how does the info about each client organizes
+
+Agent Response Summary:
+Explained that there are 30 clients (campaigns/brands), and that the 37 sample rows and 500 scored rows are requests (cases), each about one campaign. Inspected all SQLite schemas with Python's sqlite3 module (the sqlite3 CLI is not installed) and traced case_01 (Starbucks) through scopes, deliveries, outcomes, secondary reports, A/B test and ad limits to show how the data links.
+
+Actions:
+- Counted requests per campaign: samples = 37 requests over 30 campaigns; scored = 500 requests over 30 campaigns (16-20 each); no case_id overlap.
+- Printed the schema and a sample row for every SQLite table.
+- Traced case_01: 2 scopes, then 4 deliveries, then outcome/secondary reports, then ab-test_01, then ad-limit_01. Noticed secondary-report_05 is dated after as_of, so it must be excluded.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Read-only data exploration; no solution code yet.
+
+## [2026-12-12T14:55:28Z] Readable export of SQLite data
+
+User Prompt:
+how to open sqlite? Can u create a readable file with the info there
+
+Agent Response Summary:
+Explained the ways to open SQLite files (sqlite3 CLI, DB Browser for SQLite, a VS Code extension, Python's sqlite3 module). Exported all 8 tables, read-only, to exports/dataset_readable/: one full CSV per table and a README.md overview. The overview has a diagram of how the tables link, plus per-column type, null count, distinct count and example value, the schema, and the first 5 rows of each table. The dataset/ files are untouched.
+
+Actions:
+- Checked tools: sqlite3 CLI, openpyxl and pandas are not installed; LibreOffice and VS Code are. Used only the Python standard library.
+- Wrote the export script in the session scratchpad (not part of the repo) and ran it: 8 CSVs + README.md.
+- Added exports/ to .git/info/exclude (local only) so the export stays out of version control.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. Noticed an untracked LibreOffice lock file dataset/.~lock.sample_output.csv# (sample_output.csv is open in LibreOffice); left it alone.
+
+## [2026-12-12T13:50:00Z] Check delivery coverage for scored cases
+
+User Prompt:
+But do we have delivery_report for every case even the 500 ones?
+
+Agent Response Summary:
+Checked coverage with a Python script. All 500 scored cases and all 37 samples have scopes, at least 2 (scored) / 1 (sample) deliveries, deliveries dated by as_of, and at least one outcome report by as_of. Scored cases are smaller: median 3 deliveries (max 6), against a median of 16 for the samples. Scopes with a null case_id hold the peer (competitor) benchmark deliveries.
+
+Actions:
+- Joined marketing_requests/sample requests, then case_scopes, delivery_report and outcome_reports, applying the as_of filter.
+- Checked the scopes with no case_id and their deliveries by ad_source.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Read-only data exploration.
+
+## [2026-12-12T14:05:00Z] Explain the data concepts and how the goal uses them
+
+User Prompt:
+But what do all these scopes deliveries and so on represent? And how many scopes per case? And what should I have in mind about the goal and how it interacts with all these infos?
+
+Agent Response Summary:
+Explained scope, delivery, outcome/secondary reports, ad_limits and A/B tests in plain terms. Computed scopes per scored case (1: 44, 2: 355, 3: 92, 4: 9). 408 of 1066 scopes are ineligible, and most cases have only 1-2 eligible scopes. Walked through scored case_37 (PUMA) as an example, including a "planning deck" record that credits the wrong ad. Checked the sample outputs for the three objectives: net_value = outcomes x outcome_value_usd - spend (verified on case_12 and case_27); max_confirmed_outcomes counts outcomes (case_03).
+
+Actions:
+- Python stats over case_scopes, delivery_report and marketing_requests (scopes per case, eligibility, deliveries per scope, secondary metrics, objectives).
+- Dumped every record for case_37.
+- Read the sample requests/outputs for the net_value and max_confirmed_outcomes objectives.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Not yet verified: how incentive_cost_usd enters net_value; the exact allocation rule for case_37.
+
+## [2026-12-12T14:15:00Z] Explain what a scope means in real advertising
+
+User Prompt:
+What does "A slot you could buy ads in" mean in reality
+
+Agent Response Summary:
+Explained a scope as a targeting combination on an ad platform (who sees the ad: location, audience, age, language, device; and where: platform and placement such as the Facebook feed). "Buying" means giving that targeting a budget, and the platform charges per impression or click. Explained that eligible and max_spend come from client or operations approval (stock, store coverage, legal terms, fulfillment capacity), not from the platform. Used scope_655 (PUMA, Colorado) as the example. Conceptual only; no tools beyond this log append.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T14:20:00Z] Clarify paying the platform vs. the challenge output
+
+User Prompt:
+So we need to pay facebook to target some audiences for example?
+
+Agent Response Summary:
+Explained that in real life, yes: the advertiser pays the platform to show ads to the chosen audience (per impression or click). In this challenge nothing is paid or launched: the agent only writes a recommendation (allocations_json) saying how much the client should spend on each ad and scope. All numbers are synthetic. Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T14:30:00Z] Explain allocation amounts, ad IDs and unallocated budget
+
+User Prompt:
+So the money depends on how much we want it to be played in either place? And what is ad_Number? I.e where is it in the folder? What is unallocated_budget_usd?
+
+Agent Response Summary:
+Explained that allocation is the agent's choice per ad and scope, limited by eligibility, scope caps, ad limits and the budget. Showed that ad IDs are rows in dataset/ads.sqlite (table ads), with media files under dataset/media/<brand>/, using ad_97/ad_98 (PUMA) as examples. Explained unallocated_budget_usd = budget_usd - sum of allocations, with case_01 from the samples (180 - 55 - 110 = 15).
+
+Actions:
+- Queried ads.sqlite for ad_97 and ad_98; listed dataset/media/puma (2 jpg files).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T14:45:00Z] Walk through reasoning on one case
+
+User Prompt:
+Ok, so wait explain me how to reason about one case? How many scopes btw on average
+
+Agent Response Summary:
+Gave the averages for scored cases: 2.13 scopes per case (1066/500) and 1.32 eligible (658/500). Walked step by step through sample case_01 (Starbucks), from the question to the final plan, and checked each step against the worked answer in sample_output.csv: Boston video fails the 10% uninstall limit (12%); Boston text is capped at $55 by ad-limit_01; Seattle video is funded to the $110 scope cap; Seattle text's uninstall result is pending at as_of; $15 is left unallocated. Covered the A/B finding, the proposed opening-shot test (video-segment_02, 00:03-00:04), evidence refs and rationale.
+
+Actions:
+- Printed the case_01 row of sample_output.csv, ads ad_12/ad_13 and ab-test_01 rows.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T14:55:00Z] Campaign-level vs case-level information
+
+User Prompt:
+So this case belongs to a campaign by starbucks. What info is in the campaign vs case specific stuff
+
+Agent Response Summary:
+Read campaign_briefs/starbucks.md and compared it with the 19 campaign_03 cases (2 samples + 17 scored). Campaign level: brief (goal, target audience, qualifying-outcome definition, total budget $580, testing allowance $280, decision deadline) and the ad catalog (ads.sqlite rows with campaign_id, 9 for campaign_03 including peer ad_17 from Dunkin). Case level: the request row (question, as_of, budget, objective, secondary metric and limit), its own scopes (scope IDs are never shared across cases), and therefore its own deliveries, outcome/secondary reports, A/B tests, ad limits and video segments. Noted that budgets (0-180) and the secondary limit (10 vs 14) vary per case, so the request overrides the brief; each case should be solved independently without pooling across cases.
+
+Actions:
+- Read starbucks.md; listed campaign_03 cases, their budgets/limits, the ads and regions used, and the campaign_03 ad catalog.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
 ## 2026-12-12T15:01:47+00:00 Implementation plan and agent review loop
 
 User Prompt:
@@ -42,6 +250,21 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=problem_statement.md, dataset/output_json.md, code/main.py, code/evaluation/main.py
 
+## [2026-12-12T15:05:00Z] Cost per outcome formula and how ad spend relates to views
+
+User Prompt:
+lowest cost per outcome, where the outcome is the first fulfilled app order after an ad-attributed install-> This is literally Cost/Number of successes. Also when we put some money on Boston e.g will the true money depend on the number of views or no? So I pay 70 dollars to facebook and then I can get arbitrary views up to some limit or does the money depend on views? i guess this is not that important for the problem at hand
+
+Agent Response Summary:
+Confirmed cost per outcome = delivery spend / qualifying outcomes from that same delivery (e.g. $72 / 12 = $6). The care is in the denominator: only the success_event, only rows reported by as_of, settled cohorts. Explained that on real platforms you set a budget and the auction charges per impression or click, so views vary with price and the budget is a cap. Agreed this is not modeled in the challenge: an allocation is just a dollar amount, and the implicit assumption is that past cost per outcome carries forward. Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
 ## 2026-12-12T15:12:06+00:00 Challenge glossary and record relationships
 
 User Prompt:
@@ -59,6 +282,22 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=problem_statement.md, dataset/campaign_briefs/starbucks.md, dataset/sample_marketing_requests.csv, dataset/output_json.md
 
+## [2026-12-12T15:15:00Z] Spend-where-it-works intuition and why as_of matters
+
+User Prompt:
+But I want to put more where I get more successful events no? ANd the date of the case is important why?
+
+Agent Response Summary:
+Agreed, with one refinement: rank by successes per dollar (lowest cost per outcome), not by total successes, since total counts depend on how much was spent. Caps and the secondary limit still apply, and the objective varies (net_value, max_confirmed_outcomes). Explained as_of as the "what did we know on decision day" cutoff and quantified it on the 500 scored cases: 54 outcome reports (53 cases) and 11 secondary reports (11 cases) are dated after as_of; 32 outcome and 12 secondary reports are visible but not yet settled; 184 ad_limits (142 cases) have effective_on after as_of; no deliveries or A/B test rows are after as_of.
+
+Actions:
+- Python script comparing reported_on/settles_on/effective_on/delivery_date with each scored case's as_of.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open question: whether ad_limits with effective_on after as_of should apply (they may describe the upcoming booking window). To check against the samples.
+
 ## 2026-12-12T15:22:13+00:00 Entity relationship data model
 
 User Prompt:
@@ -75,6 +314,36 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=problem_statement.md, dataset/marketing_requests.csv, dataset/output.csv, dataset SQLite schemas
+
+## [2026-12-12T15:25:00Z] Meaning of as_of vs decision_deadline
+
+User Prompt:
+But the as_of is the date of the request? Because I guess we dont need to respond to the request on that same date. Is that assumed?
+
+Agent Response Summary:
+Explained that as_of is the reporting cutoff (the data snapshot the client hands over), not the deadline for answering; decision_deadline is when the plan must be booked (1-4 days later, mostly 3). Evidence stays frozen at as_of even if more reports arrive before the deadline, as the problem statement says ("base today's allocation on the evidence available by as_of") and sample case_04 shows ("Using only today's evidence... one uninstall report will arrive tomorrow"). Counted reports dated after as_of but on or before the deadline: 22 outcome + 1 secondary in scored cases, 0 + 59 in samples.
+
+Actions:
+- Python script: as_of to decision_deadline gaps, reports in (as_of, deadline], split by sample/scored; read case_04's question.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T15:30:00Z] Show the case_01 question
+
+User Prompt:
+What is the question for the starbucks case we were analysing
+
+Agent Response Summary:
+Printed the full case_01 row from sample_marketing_requests.csv and explained each part of the question and how the worked answer addresses it.
+
+Actions:
+- Read the case_01 row from dataset/sample_marketing_requests.csv.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
 
 ## 2026-12-12T15:32:15+00:00 Client and campaign cardinality
 
@@ -172,6 +441,22 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=dataset/case_scopes.sqlite, dataset/sample_marketing_requests.csv
 
+## [2026-12-12T15:45:00Z] Explain decision_deadline and A/B tests
+
+User Prompt:
+Explain better this decision_deadline and the AB test thing, what is it?
+
+Agent Response Summary:
+Explained what an A/B test is (two arms, one changed element, everything else held fixed, random split), the difference between a completed test (in ab_tests.sqlite, to be analysed) and a proposed test (designed by the agent for later), and how decision_deadline and request-stated prices feed the proposed-test feasibility fields (estimated_cost_usd, available_for_test_usd, fits_budget, fits_deadline). Used sample cases case_636/case_637 (same $50 test fits with $60 left, does not fit with $30 left) and scored case_121 (Nike: $27/arm + $6 setup fee). Counted 200 scored questions mentioning a test or experiment, and about 10 with explicit fees or timing.
+
+Actions:
+- Searched sample_output.csv for comparisons with cost/deadline fields; searched scored questions for test fee and timing wording.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+No sample includes fits_deadline, so how test timing is computed still has to be worked out from the scored questions and the problem statement.
+
 ## 2026-12-12T15:46:47+00:00 Natural-language request field
 
 User Prompt:
@@ -220,6 +505,40 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=dataset/ads.sqlite, dataset/delivery_report.sqlite, dataset/ad_limits.sqlite, dataset/sample_output.csv
 
+## [2026-12-12T15:58:52Z] Allocation logic: best scope gets everything?
+
+User Prompt:
+So in principle if historically we have a better success/cost in a scope we want to put all money in that scope. We're only constrained by money caps and so on
+
+Agent Response Summary:
+Answered that this is mostly right, as a greedy fill. Rank the (ad, scope) pairs, not scopes, by the request's primary metric. Fill the best pair up to the smallest of its caps, then move to the next. Before ranking, filter out pairs that fail the gates: eligibility, the secondary limit, evidence settled by as_of, minimum-evidence rules in the question, and ad-limit reasons. Spend that no qualifying pair can take stays unallocated. Illustrated with case_01 from the raw data and the worked sample.
+
+Actions:
+- Queried case_01 scopes, ad_limits, deliveries, outcome and secondary reports with Python (read-only).
+- Compared them with the case_01 worked plan in sample_output.csv: Boston video ($6/order) is excluded for 12% uninstalls; Boston text funded $55 (ad_limit, below the $70 scope cap); Seattle video $110 (scope cap); Seattle text excluded (uninstall report settles 2026-06-08, after the 2026-06-05 as_of); $15 unallocated.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. No repo files changed apart from this log entry.
+
+## [2026-12-12T15:55:00Z] Explain "order-ahead phone shot first"
+
+User Prompt:
+order-ahead phone shot first->What does this mean?
+
+Agent Response Summary:
+Explained that it means re-editing the Starbucks video (ad_13, media/starbucks/scheduled-pickup-1094349916323568.mp4) so it opens with the shot shown at 00:03-00:04 (a phone with the on-screen line "Order ahead in the app", as described in the worked answer). Used video_segment_metrics for delivery_03 (Seattle): 1180 playbacks at 0s, down to 690 by 3s (42% gone before the shot); the 1-second 3-4s segment drew 36 CTA clicks (about 5.2 per 100 playbacks at segment start vs 1.2 for 0-3s). Hence the proposed test: current opening vs. phone shot first, judged on cost per fulfilled order and uninstalls, not on clicks.
+
+Actions:
+- Queried video_segment_metrics for delivery_01/delivery_03; listed media/starbucks.
+- Could not view the video frames: ffmpeg, cv2 and imageio_ffmpeg are not installed. Did not install anything.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+The agent will need a way to inspect video frames (e.g. ffmpeg) if creative inspection is required.
+
 ## 2026-12-12T15:59:52+00:00 Case budget as an allocation problem
 
 User Prompt:
@@ -267,6 +586,327 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=problem_statement.md, dataset/output_json.md
+
+## [2026-12-12T16:05:00Z] Other kinds of tests and comparisons
+
+User Prompt:
+Are there more tests other than the A/B test?
+
+Agent Response Summary:
+Explained that the only formal experiment type is the two-arm A/B test: ab_tests.sqlite holds 98 completed comparisons, all with exactly 2 arms; 14 arms span 2 deliveries (to be pooled when the evidence supports it). Sample outputs contain 2 analyzed and 7 proposed comparisons, all two-arm. Listed the other, non-experimental evidence the challenge uses: observational comparisons between deliveries (compare whole ads or regions, but don't credit a single element), peer benchmarks (only when goal, audience and window are comparable), and video segment metrics (idea generation for tests). Flagged that assignment_method text varies (e.g. "Account experiment export", "Owner-signed pilot audit") and may decide whether a test is trustworthy.
+
+Actions:
+- Python survey of sample comparisons_json (statuses, fields, varied elements) and of ab_tests (comparisons, arms, deliveries per arm, assignment_method).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open question: whether some A/B tests are flawed (e.g. non-random assignment, roster problems) and should not be credited.
+
+## [2026-12-12T16:20:00Z] When to propose an A/B test vs delivery comparison
+
+User Prompt:
+In which scenarios do we suggest the AB test? Also how does it compare to the delivery vs delivery?
+
+Agent Response Summary:
+Checked all 37 samples: comparisons_json is non-empty in only 7 (case_01, 30, 32, 33, 34, 636, 637), all of which explicitly ask to propose, draft or design a test or follow-up; the other 30 have []. Other uses of "test" are false positives (case_08 "stress-test", case_24 Stripe "test mode", case_31 "rebuild the comparison" is a delivery comparison, not in comparisons_json). Used case_32 (CHAGEE) as the key example: the finished test changed flavor and cup count together, so the cup-count claim can't be credited and a follow-up isolating it is proposed. Explained the difference between observational delivery-vs-delivery comparisons (drive today's allocation, judge whole ads) and A/B tests (isolate one change, can credit an element).
+
+Actions:
+- Python: matched question keywords to comparison statuses in sample_output.csv; read questions, rationales and comparisons for case_08/24/30/31/32.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Agent rule derived: only fill comparisons_json when the question asks for a test or the case has a relevant completed A/B test; watch for false-positive "test" wording.
+
+## [2026-12-12T16:30:00Z] Clarify ads vs videos vs cities within a case
+
+User Prompt:
+Wait but your point is that within a case, there are two scopes in different cities with different videos? Because I only see one video per city
+
+Agent Response Summary:
+Clarified with case_01: each city has two ads, not one video. The same video file (ad_13) runs in both Boston and Seattle, and ad_12 is text-only (empty media_path) with the same copy. An ad = copy + CTA + optional media, so several ad IDs can share one video file (the Starbucks scheduled-pickup mp4 is used by 5 ads). Clarified that "delivery vs delivery" can mean two ads in the same city or the same ad in two cities. Stats for scored cases: ads per scope 1 (552) or 2 (511); ads per case 2 (355), 3 (143), 4 (2); case shapes: different ads in each scope 250, same ad in 2+ scopes 206, single scope 44.
+
+Actions:
+- Python stats joining case_scopes, delivery_report and ads for scored cases; counted media file reuse for Starbucks.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T16:35:00Z] Scope vs ad vs (ad, scope) pair
+
+User Prompt:
+Wait but boston+video is a scope no? The pair
+
+Agent Response Summary:
+Clarified that a scope is only the "where/whom" (Boston, new iPhone customers, Facebook feed) and the ad is the "what"; the (ad, scope) pair is the unit you fund and score, a delivery is a past run of one pair, and allocations_json names both IDs. Also noted that caps exist at both levels (scope max_spend_usd shared by all ads in the scope; ad_limits per pair). Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T16:40:00Z] Many video ads; a delivery refers to one ad
+
+User Prompt:
+Ok, but there can be many video ads right? Does the delivery delivery refer to one specific video e.g
+
+Agent Response Summary:
+Confirmed: each campaign has 5-11 client ads (all campaigns: 107 image, 92 video, 8 text-only client ads), and each delivery row has exactly one ad_id (no nulls), so a delivery = one specific ad (and therefore one specific media file, or none) in one scope on one date. Delivery comparisons are between specific ad IDs, never "video vs image" in general.
+
+Actions:
+- Python: counted client ads by media type and per campaign; checked delivery_report for null ad_id.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T16:55:00Z] What happens to catalog ads that don't appear in a case; how A/B tests fit
+
+User Prompt:
+And what does it make for the other ads? Does it mean they are not running? Because the AB test will then make comparisons between them? I havent still understood how this works
+
+Agent Response Summary:
+Explained that a case only concerns the ads that were delivered in that case's scopes; the rest of the campaign's catalog has no evidence in that case and is ignored (e.g. case_36: campaign_02 has 6 client ads, only ad_09 and ad_11 ran). Verified in the samples that all 59 funded (ad, scope) pairs have a delivery for that exact pair in that case. Explained that an A/B test does not compare arbitrary catalog ads: its arms are deliveries already in the case, run as a controlled split. Every A/B test belongs to exactly one case; 96 of the 500 scored cases have one.
+
+Actions:
+- Python: checked sample allocations against (case, ad, scope) deliveries; compared catalog vs delivered ads for case_36; counted A/B tests per scored case and tests spanning several cases (0).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Agent rule derived: candidate pairs for funding = (ad, scope) pairs with a delivery in the case.
+
+## [2026-12-12T17:00:00Z] How A/B tests are stored and linked to cases
+
+User Prompt:
+What do u mean by " Every A/B test sits inside one case."? Aren't the A/B tests stored in a file for every case and then every case uses them according to the as_of?
+
+Agent Response Summary:
+Clarified that all A/B tests are stored together in one file (dataset/ab_tests.sqlite), but there is no case_id column: each arm points to a delivery_id, which points to a scope_id, which belongs to exactly one case. So each test is reachable from one case only (verified earlier: 0 tests span several cases), and the as_of filter (reported_on <= as_of) is then applied inside that case. A case does not borrow tests from other cases, even of the same campaign. Conceptual; based on the earlier checks.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:05:00Z] How the shared files link by IDs
+
+User Prompt:
+But the deliveries are also in a file of their own?
+
+Agent Response Summary:
+Confirmed: every table is one shared file holding rows for all cases (delivery_report.sqlite has 2155 deliveries for all cases). Only case_scopes has a case_id; everything else is reached via scope_id (delivery_report, ad_limits) or delivery_id (outcome, secondary, ab_tests, video segments); ads link by campaign_id/ad_id. Described the per-case retrieval as a chain of filters, i.e. the core of the agent's retrieval tool.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:20:00Z] Run the retrieval chain for case_01 concretely
+
+User Prompt:
+Do all these steps for our starbucks and show me concretely how they look like
+
+Agent Response Summary:
+Wrote a throwaway script (scratchpad, not in the repo) that runs the retrieval chain for one case and flags rows dated after as_of, then ran it on case_01. Output: request row; 2 scopes; 4 deliveries; 8 outcome reports; 5 secondary reports (secondary-report_05 dated 2026-06-08 is after as_of and dropped; secondary-report_04 is visible but has a null numerator with settles_on 2026-06-08, so it is pending); ab-test_01 with 2 arms; 4 video segments for delivery_03; ad-limit_01 ($55 for ad_12 in Boston, effective on as_of); ads ad_12 (text) and ad_13 (video). Walked through each step's rows.
+
+Actions:
+- Created /tmp/claude-1000/s/851358872666/scratchpad/show_case.py and ran it on case_01 (python3 -I).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+The script is a prototype of the agent's evidence-retrieval tool; not yet in code/.
+
+## [2026-12-12T17:30:00Z] Explain delivery and outcome columns
+
+User Prompt:
+impressions │ clicks │ video_starts │ spend ; stage  │ count-> What are these?
+
+Agent Response Summary:
+Explained the delivery_report columns (impressions, clicks, interactions, video_starts, spend_usd) and the outcome_reports stage/count columns, with case_01 numbers. Checked the data: stages are funnel (2289 rows) and outcome (2282 rows); 62 outcome rows have a null count (pending); 522 rows carry a measurement_definition (some outcome rows measure something other than the client's event, e.g. a Garmin event); video_starts is null for 1252 of 2155 deliveries (non-video ads).
+
+Actions:
+- Python queries on outcome_reports (stages, null counts, measurement_definition) and delivery_report (video_starts nulls).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Agent rule: pick the outcome row by matching event to the request's success_event, not just stage = outcome.
+
+## [2026-12-12T17:40:00Z] Do funnel counts matter?
+
+User Prompt:
+attributed_new_install is funnel because it's just installing, and outcome and first_fulfilled_attributed_app_order is someone ordering? The counts of the last one gives the success. We dont care about the counts of the funnel?
+
+Agent Response Summary:
+Confirmed the understanding: the outcome row matching success_event gives the successes for the main metric. Explained that funnel counts are still useful: as the denominator of many secondary rates, for sanity checks, for explaining where people drop off, and when a question asks for them. Checked: of 2193 secondary reports with a denominator, 1255 equal a funnel count of the same delivery, 3 an outcome count, 935 neither (reviewed cohorts etc.), so the secondary rate should be computed from the secondary report's own numerator/denominator.
+
+Actions:
+- Python: matched secondary_reports denominators against outcome_reports counts per delivery.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:45:00Z] Can an A/B arm differ by scope?
+
+User Prompt:
+arm is a change in the ad. And this change can be video vs text or video vs different video. Can an arm be a difference in scope? Answer quickly and shortly
+
+Agent Response Summary:
+Checked ab_tests joined to delivery_report: counted tests whose arms sit in different scopes and tests using the same ad in both arms. Answered briefly.
+
+Actions:
+- Python query over ab_tests + delivery_report.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:48:00Z] A/B arms as (ad, scope) pairs
+
+User Prompt:
+but the test is between (ad, scope) pairs in the same case?
+
+Agent Response Summary:
+Confirmed briefly: each arm is one delivery (or two pooled deliveries), i.e. one (ad, scope) pair, and both arms belong to the same case (verified earlier: 0 tests span cases). Usually the same scope with different ads (94 of 98).
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:52:00Z] Can A/B arms be different videos?
+
+User Prompt:
+But can it be different videos?
+
+Agent Response Summary:
+Classified the 98 completed A/B tests by the media of their two arms (same file with another change, two different videos, two different images, mixed types) and answered briefly.
+
+Actions:
+- Python query joining ab_tests, delivery_report and ads.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:55:00Z] A/B tests vs delivery comparisons (clarification)
+
+User Prompt:
+But these are all delivery tests not AB tests right?
+
+Agent Response Summary:
+Clarified that the 98 tests in the previous table are the A/B tests from ab_tests.sqlite. Their arms point at deliveries, but they were run as controlled experiments (random split, same audience, dates and spend). A "delivery comparison" is any other pair of deliveries not listed in ab_tests: observational, not controlled.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T17:57:00Z] A/B test = deliberately designed pair of deliveries
+
+User Prompt:
+Ah but the AB-tests are also two specially picked deliveries?
+
+Agent Response Summary:
+Confirmed, with the nuance that the pair was designed before running (random split, one change, same audience/dates/spend), not picked afterwards; ab_tests records which deliveries were the arms. Picking two ordinary deliveries afterwards does not make them an A/B test. Mentioned that assignment_method/held_fixed text should be checked to confirm the test was clean.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:02:00Z] Why a multi-change test is still an A/B test
+
+User Prompt:
+But then why is it considered an AB test if u change more than one thing? Anything could be an AB test then
+
+Agent Response Summary:
+Explained that an A/B test is defined by how it is run (random split of the same audience, same time, placement and spend), not by how many things change. Randomization makes the ad the only systematic difference, so the result validly compares ad A vs ad B as whole packages. Changing one element additionally lets you credit that element; changing several (CHAGEE: flavor + cup count) still answers "which ad is better" but not "which element caused it". Ordinary delivery pairs lack the random split, so audience, timing or budget could explain the difference.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:10:00Z] Arms, deadline, and where budget lives
+
+User Prompt:
+Ok, only AB tests have an arm associated? Also I havent yet understood the thing with the deadline... Also, a scope ad pair identifies delivery, but then the budget is identified in the case?
+
+Agent Response Summary:
+(1) Confirmed that arm IDs exist only in ab_tests; proposed tests just name their arms in text. (2) Re-explained decision_deadline with a timeline: it is when the booking is due, it doesn't change the allocation, and reports arriving between as_of and the deadline are still unusable. Its other role is the timing check for proposed tests when the question gives a date for the result. (3) Checked deliveries per (ad, scope) pair: 2135 pairs have 1 delivery, 10 have 2, so a pair almost always identifies one delivery. Explained the money levels: case budget_usd (total to split now), scope max_spend_usd, pair ad_limits; delivery spend_usd is past money.
+
+Actions:
+- Python: counted deliveries per (scope_id, ad_id) in delivery_report.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:20:00Z] Are scopes and pairs time-independent?
+
+User Prompt:
+Case is a thing that depends on time. Is scope and pair timeless?
+
+Agent Response Summary:
+Explained that case_scopes has no date columns, but each scope belongs to one case, so its eligibility and cap describe the situation at that case's as_of. Ads have no dates (timeless creative). The pair has no table of its own, but its ad_limits are versioned in time: 230 pairs have 1 limit row, 20 have 2, 174 have 3, typically a provisional limit, an updated approval, then a "next release" published before it takes effect (e.g. scope_1017/ad_50: $125, then $0, then $125 effective 12-21, reported 12-17). Likely rule: use the latest limit with effective_on <= as_of and reported_on <= as_of; a future release is not usable today. Still to be verified against the samples.
+
+Actions:
+- Python: counted ad_limits rows per (scope, ad), checked for null ad_id, printed versioned examples; listed case_scopes columns.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+This likely answers the earlier open question about ad_limits with effective_on after as_of (to verify on the samples).
+
+## [2026-12-12T18:30:00Z] Are time-varying limits repeated in every case?
+
+User Prompt:
+But then the limits associated to a scope that are not timeless appear on each case no?
+
+Agent Response Summary:
+Explained that limits are not shared across cases: each ad_limits row points to a scope_id, and each scope belongs to one case, so a limit row belongs to exactly one case. The several versions of a limit are a timeline inside that one case, and the agent picks the version in force at as_of. Showed scored case_557 (Barnes & Noble, as_of 2026-12-17): Northeast ad_50 has limits $125 (12-11), $0 (12-16), $125 effective 12-21 (published 12-17), so the limit in force is $0; Midwest ad_51 limit $62. This matches the question's "which additional spend can we actually use".
+
+Actions:
+- Python: found the case for scope_1017 (case_557); the first query had a bug that printed all ad_limits (output discarded); reran correctly, joining case_scopes and ad_limits for case_557.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:35:00Z] Scope = place + case
+
+User Prompt:
+Wait so scope is not just the place? Scope is place+case?
+
+Agent Response Summary:
+Confirmed: a scope is a targeting setup (place, audience, platform, placement, device, language) as it stands in one specific case. The same real-world setup appearing in several cases gets a different scope_id in each, with its own eligibility, cap, deliveries and limits. Showed the Starbucks "Seattle / new eligible iPhone customers / facebook_feed" setup across cases.
+
+Actions:
+- Python query on case_scopes for that targeting combination.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
 
 ## 2026-12-12T18:35:24+00:00 Proposed normalized request format
 
@@ -688,6 +1328,51 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=problem_statement.md, dataset/output_json.md
 
+## [2026-12-12T18:40:00Z] What hangs off one scope
+
+User Prompt:
+And to one of these scopes, so really: "Seattle, new eligible iPhone customers, Facebook feed, case ->There corresponds a delivery and so on
+
+Agent Response Summary:
+Confirmed with one correction: a scope has one or more deliveries (one per ad that ran there, usually 1-2), not just one. Each delivery then has its outcome/secondary reports and possibly A/B arm and video segment rows; ad_limits hang off the scope + ad. Illustrated with scope_29 (case_01), using data already retrieved.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:42:00Z] Every delivery belongs to one case
+
+User Prompt:
+So essentially each delivery is dependent on a case
+
+Agent Response Summary:
+Confirmed: delivery -> scope -> case, so every delivery (and its reports, A/B arms, video segments) belongs to exactly one case. Exception: the 45 peer scopes with a null case_id hold the competitor benchmark deliveries, which belong to no case. Only ads and campaign briefs are shared across cases.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T18:44:00Z] Delivery = (scope, ad, date)
+
+User Prompt:
+Delivery =(scope,ad,time)?
+
+Agent Response Summary:
+Confirmed: a delivery is one run of (scope, ad, delivery_date) with its results (impressions, clicks, spend), and the case is implied by the scope. 2135 pairs have one delivery, 10 have two on different dates.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
 ## 2026-12-12T18:44:39+00:00 Add request normalization to skills.md
 
 User Prompt:
@@ -740,6 +1425,22 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/skills.md
 
+## [2026-12-12T18:55:00Z] Proposed tests, their deadline, and their (non-)effect on the plan
+
+User Prompt:
+Ok, and about the deadline? So in theory the client asks for a test but I need to suggest a test? WHat do u mean? ANd this must test must end before the deadline? And if we do the test, it does not afffect anything else in this work right?
+
+Agent Response Summary:
+Explained that "propose a test" means designing it on paper (arms, varied, held fixed, decision rule, cost/timing checks); nothing is run. The test does not have to finish before decision_deadline: timing is only checked, and reported as fits_deadline true/false, when the request gives a date for using the result. A test that doesn't fit is still proposed and flagged. Confirmed that it doesn't change allocations_json or unallocated_budget_usd; the dependency goes the other way (available_for_test_usd = budget - rollout allocations). Found 14 scored questions with test timing wording, typically "whether the budget and any stated review date support it" (e.g. case_91, 121, 122). The question text itself gives no explicit date, and the Nike brief only says "within three days of the reporting cutoff, using settled returns", so where the review date comes from is still unclear.
+
+Actions:
+- Python regex search of scored questions for test timing wording; grep of campaign_briefs/nike.md for dates/windows.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open question: source of the "stated review date" for fits_deadline (question text, brief, decision_deadline or elsewhere). No sample includes fits_deadline.
+
 ## 2026-12-12T19:00:51+00:00 Build the campaign agent file scaffold
 
 User Prompt:
@@ -776,6 +1477,67 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/skills.md
 
+## [2026-12-12T19:02:00Z] Is decision_deadline only about test suggestions?
+
+User Prompt:
+So the deadline is only about this test suggestions?
+
+Agent Response Summary:
+Answered: essentially yes. For the allocation, decision_deadline only says when the plan is due; evidence is limited by as_of. Checked for a possible exception: 116 ad_limits rows (all in scored cases, 0 in samples) take effect after as_of but on or before the deadline, but they are also published after as_of (reported_on = effective_on), so they are unknown on decision day and should not be used. That supports "as_of decides evidence, the deadline is only for test timing".
+
+Actions:
+- Python: counted ad_limits with as_of < effective_on <= decision_deadline; checked case_557's deadline (2026-12-20).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:06:00Z] What "plan" means; deadline for the money split
+
+User Prompt:
+what do u mean by plan? Is there any deadline for choosing how to split the money?
+
+Agent Response Summary:
+Defined "plan" as the agent's answer to one case, i.e. one output.csv row: allocations, unallocated budget, metrics, creative recommendations, comparisons, evidence and rationale. Explained that, in the story, decision_deadline is the date by which the client must decide/book the money split. For us it has no practical effect: we generate all plans now, and the plan just has to be based on data up to as_of. Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:09:00Z] Proposed tests have no results
+
+User Prompt:
+And so that I would give the results of that test at the deadline in the report
+
+Agent Response Summary:
+Corrected: you never report results for a proposed test; it hasn't run and has no data. You report its design plus feasibility (fits_budget, and fits_deadline = whether results could be ready by the date if the client ran it). Results are only reported for completed tests already in ab_tests.sqlite (status "analyzed", with a finding). Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:14:00Z] Correction: decision_deadline is not the test-result date
+
+User Prompt:
+No, but why is the deadline of the report the same as the deadline for the test to be run by the client
+
+Agent Response Summary:
+Acknowledged the user is right and corrected my earlier explanations, which blurred the two dates. decision_deadline = when today's booking must be decided (1-4 days after as_of). The test timing check uses a separate "date for using the result" that the request states (problem statement: "If the request gives a date for using the result..."; output guide: "Include fits_deadline only when the request gives a deadline for the test result"). Without such a date, no timing check. Noted that a test could almost never finish within the 1-4 days before decision_deadline anyway (7-day uninstall windows, return windows), so using it would make every test fail by construction. Where the "stated review date" appears in the 14 timing questions is still to be found.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Correction to earlier turns: don't use decision_deadline for fits_deadline unless the request explicitly ties the test result to it.
+
 ## 2026-12-12T19:19:14+00:00 Explain the inspect command
 
 User Prompt:
@@ -809,6 +1571,37 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/README.md, code/main.py, code/campaign_agent/, code/evaluation/main.py, SUBMISSION.md
+
+## [2026-12-12T19:25:00Z] Does decision_deadline matter at all?
+
+User Prompt:
+so decision_deadline has any relevance at all?
+
+Agent Response Summary:
+Checked the samples. The deadline never changes the allocation, but it does matter for explaining pending results: case_13 (Ramp) asks for "one pending Northeast candidate the buyer could revisit before the deadline"; its rationale says "Revisit ad_56 once its Jan 20 report lands... The West Coast report arrives Jan 23, a day after the booking deadline." Other samples (case_08, 15, 23) cite when pending reports are expected (on the deadline date). So the deadline's role is to classify pending evidence as "may arrive before booking, revisit" vs "arrives after booking, can't affect this decision", in the rationale/evidence text. Today's allocation still uses as_of data only.
+
+Actions:
+- Python: searched sample outputs for their decision_deadline date and the word "deadline"; printed the matching snippets and case_13's question.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Agent rule: for each pending report, compare its expected date (settles_on / later reported_on) with decision_deadline and say so in the rationale when the question asks.
+
+## [2026-12-12T19:30:00Z] Deadline affects the explanation, not the split
+
+User Prompt:
+What do u mean by affecting the rationale? We still dont change the money split?
+
+Agent Response Summary:
+Confirmed: the money split never changes because of decision_deadline. "Affecting the rationale" means only that the written explanation (rationale text, evidence notes) tells the client whether a pending result arrives before the booking deadline (so they could revisit it then) or after (so it can't matter for this booking). Illustrated with case_13. Conceptual only.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
 
 ## 2026-12-12T19:31:33+00:00 Status of deterministic allocation
 
@@ -858,6 +1651,21 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/skills.md, code/campaign_agent/workflow.py, code/campaign_agent/comparisons.py
 
+## [2026-12-12T19:36:00Z] Rationale with and without the deadline comparison
+
+User Prompt:
+And how would the rationale change? Write here with Jan 20 and without
+
+Agent Response Summary:
+Pulled sample case_13 (Ramp: budget $200, as_of Jan 19, deadline Jan 22, no-show rate <= 15%; worked answer allocates nothing, $200 unallocated). Showed the real worked rationale (with the Jan 20 / Jan 23 vs deadline comparison) and a version written without it, keeping the same allocation, and pointed out what the question asks for that only the first version answers.
+
+Actions:
+- Read the case_13 rows from sample_marketing_requests.csv and sample_output.csv.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
 ## 2026-12-12T19:37:16+00:00 When rollout preserves budget for a test
 
 User Prompt:
@@ -889,6 +1697,21 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/campaign_agent/comparisons.py
+
+## [2026-12-12T19:40:00Z] What "_id" means; ad_id
+
+User Prompt:
+so scope_id, id stands for case and so on. What about ad_id?
+
+Agent Response Summary:
+Clarified that "id" means identifier (a unique label for one row), not "case". scope_id names one scope (which belongs to one case), case_id names one case, ad_id names one ad in ads.sqlite. Unlike scopes and deliveries, ad_ids are shared across all cases of the same campaign (e.g. ad_13 appears in all 19 Starbucks cases). Listed the main IDs and whether each is per case or shared.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
 
 ## 2026-12-12T19:44:38+00:00 Implement deterministic case budget allocation
 
@@ -927,6 +1750,22 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=.gitignore, code/tests/test_allocation.py
 
+## [2026-12-12T19:48:00Z] Meaning of "state what it would need to clear"
+
+User Prompt:
+and state what it would need to clear->What is the meaning of this
+
+Agent Response Summary:
+Explained "clear" = pass a threshold. For case_13, ad_56 in the Northeast has its no-show rate pending (secondary-report_226: numerator null, denominator 9, settles Jan 20), with limit <= 15%. So it would need at most 1 no-show out of 9 (1/9 = 11.1% passes, 2/9 = 22.2% fails). The worked answer just says "if it meets the 15% cap"; converting the limit to a maximum count is a more concrete version. The same idea appears in sample case_03 ("largest number of late orders the cohort could tolerate").
+
+Actions:
+- Printed case_13 decision_metrics_json and evidence_refs_json; queried secondary-report_226.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Agent capability needed: for a pending secondary metric with a known denominator, compute max allowed numerator = floor(limit% x denominator) (for <=).
+
 ## 2026-12-12T19:51:35+00:00 Status of test proposal generation
 
 User Prompt:
@@ -942,6 +1781,436 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/campaign_agent/planning.py, code/campaign_agent/comparisons.py
+
+## [2026-12-12T19:52:00Z] Questions read like exam questions
+
+User Prompt:
+So this is like an examiner question no?
+
+Agent Response Summary:
+Agreed: each question is like a multi-part exam question with a scenario, a trap and specific sub-tasks, and the worked samples are the answer key. Scoring (per README) checks eligibility, budget reconciliation, objective and secondary limit, and whether metrics, recommendations, comparisons, citations and rationale follow from evidence by as_of. Implication for the agent: split each question into its sub-asks and make sure every one is answered in the right output field.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:00:00Z] Is the decision_deadline scenario realistic?
+
+User Prompt:
+Ok so as one of the side quests the client can ask for a test and we need to suggest the test check how long it takes to run and so on and give it to the client. But that only uses one of the deadlines. Then the other deadline, the example you gave it does not feel like a real world scenario
+
+Agent Response Summary:
+Confirmed the user's summary of the test side task (design it; check cost when prices are given; check timing only against a result date the request states, not decision_deadline). Agreed that the decision_deadline scenario is partly artificial: in real life an analyst would just wait one day for the Jan 20 report. The challenge freezes evidence at as_of on purpose, to test that the agent doesn't use future data, and decision_deadline mostly adds a "can this still change before booking?" note. Practical takeaway: treat decision_deadline as minor narrative context and only use it when a question explicitly asks about revisiting before the deadline.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:20:00Z] Start building: what to extract per case
+
+User Prompt:
+Ok, let's start to build this. First of all, we're gonna parallelize stuff by case, the minimal unit of parallelization. Then, per case what info is there to be extracted? Like scopes ads, cost, constraints, which belong to some big genre of cost related stuff, but also questions like the ones we've been discussing. What info is there to be extracted then?
+
+Agent Response Summary:
+Agreed on per-case parallelism (cases are independent). Inventoried what each case needs, grouped by source and by how to get it: (A) request parameters (CSV); (B) brief definitions; (C) structured evidence from the DBs filtered at as_of; (D) derived metrics per (ad, scope); (E) question-derived constraints and sub-asks (need an LLM); (F) creative details (multimodal, only when asked); (G) A/B test details. Found that questions are templated: 652 distinct normalized sentences, and about 14 recurring families (e.g. "Use X as the reference extract" 57, "Explain which breakdown matters" 44, "Can we commit the last $N today?" + "Require at least N confirmed outcomes" 40, "A past campaign report looks stronger" 38, shared caps over time 18, peer creative idea 19, test feasibility 14). Some numeric constraints exist only in the question text (shared caps with dates, minimum confirmed outcomes, test prices/fees, closed markets). From the samples: decision_metrics_json has ~7 rows per case, covering every eligible (ad, scope) pair (270 rows, 0 in ineligible scopes) with spend_usd and qualifying_outcomes; creative recs and comparisons are non-empty in 7/37; evidence refs cite mostly outcome/secondary reports, plus deliveries, scopes, the case, ads, ad limits, video segments, A/B tests.
+
+Actions:
+- Python: inventoried keys used per JSON column in sample_output.csv and cited source types.
+- Python: normalized and counted recurring question sentences in marketing_requests.csv.
+- Python: checked that sample decision_metrics only cover eligible scopes.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Proposed architecture: deterministic extraction/metrics (A-D, G) + LLM question parser to a fixed schema (E) + optional creative inspection (F) + LLM writer for text fields + deterministic validator. Not yet coded.
+
+## [2026-12-12T18:39:38Z] Scope of deliverables
+
+User Prompt:
+So all that we have to do, essentially, is to fill in the csv and give them the agend that does that?
+
+Agent Response Summary:
+Answered: mostly, but there is more to it. output.csv must be generated by running the agent; hand edits are not allowed. Each row needs all 8 columns, not just allocations. Two more deliverables are required: an evaluator, with one verdict per case plus a token/cost report, and chat_transcript.zip containing log.txt and the coding-agent traces. Listed the three uploads and their contents. Repeated the deadline recorded in the first session's MCP check (2026-12-13T12:30:00Z).
+
+Actions:
+- Read SUBMISSION.md and agent_trace_instructions.md (read-only).
+- Checked the starter files: code/main.py, code/evaluation/main.py, evaluation.md and usage_report.md are all empty.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. Deadline taken from the earlier log entry and not re-verified this turn.
+
+## [2026-12-12T20:28:00Z] Should the question parsing be done by the LLM?
+
+User Prompt:
+Wait but u agree the parsing should be done by the llm
+
+Agent Response Summary:
+Recommended yes for the question text (and the free-text DB fields: changed_element, held_fixed, assignment_method, ad_limits reason, measurement_definition), with guardrails: fixed JSON schema output, temperature 0, few-shot examples (one per question family), a code check that every extracted number/ID literally appears in the text or the case's records, and caching. Regex alone would cover the common templates but break on the long tail (652 distinct sentences), and the challenge expects an agent whose traces show its reasoning. Structured DB columns stay in code, never the LLM.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:40:00Z] Components of the parsing level
+
+User Prompt:
+Yes, that is the correct plan. But I think we need to find a very strong plan to parse the questions for each case and create a .md with instructions for the agent to follow. So there is extracting all input, parsing the questions and what else is there at this parsing level?
+
+Agent Response Summary:
+Listed the parsing-level components beyond input extraction and question parsing: event/metric mapping (verified deterministic: success_event and secondary_metric match verbatim in all 537 cases, and each case has exactly one outcome-stage event name); entity linking of question mentions to scope/ad/delivery IDs; family/trap classification to select a playbook section; brief parsing; reading the free-text DB fields; time-status resolution (confirmed/pending/partial/after-cutoff, limit version in force); deciding which output fields and extras are required; and a grounding/consistency check of the parse. Proposed the structure of an agent instructions .md (general rules, per-family playbooks mined from the samples, output contract, self-check list).
+
+Actions:
+- Python: checked success_event and secondary_metric against each case's outcome/secondary rows.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:45:00Z] Why input extraction is code, not LLM
+
+User Prompt:
+Request row, brief text, evidence bundle (scopes, deliveries, reports, tests, limits, ads, segments)->So this you need to read the case file and look for scopes and so on. why is this done with code?
+
+Agent Response Summary:
+Clarified that no case file exists beforehand: a case's data is scattered across the CSV and 9 SQLite tables, linked by IDs, and the case file is what this step builds. It's pure ID lookup + date filtering (the chain shown for case_01), so code is exact, instant, free and reproducible. An LLM would need thousands of rows in its context and could miss or invent rows. The LLM reads the resulting case file, not the raw tables.
+
+Actions:
+- Appended this entry to log.txt.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:55:00Z] Inventory of natural-language content
+
+User Prompt:
+So what is there in natural language and in which files
+
+Agent Response Summary:
+Scanned every text column in the 9 DBs (skipping IDs, dates and codes) plus the CSVs, briefs and media. Natural language: marketing_requests.question (500 + 37 samples); campaign_briefs/*.md (30 files, 3539 words); ab_tests.assignment_method / changed_element / held_fixed (210 rows each, ~200 chars, 195/126/118 distinct); ad_limits.reason (792 rows, 263 distinct); outcome_reports.measurement_definition (522 rows, 166 distinct); ads.ad_copy (218, 168 distinct) and cta (19 distinct labels). Short labels: case_scopes.audience (225 distinct), region, platform, age_band. Visual: media/ with 60 jpg + 28 mp4. Everything else is numbers, IDs or dates.
+
+Actions:
+- Python scan of all string columns across dataset/*.sqlite; counted briefs/words and media file types.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:00:39Z] CORRECTION: timestamps of earlier entries
+
+Note added by the agent: the per-turn timestamps of the entries after the SESSION START entry (2026-12-12T13:30:08Z) were estimated by the agent, not read from the system clock. They are inaccurate, and several are later than the real time (the clock read 2026-12-12T19:00:39Z when this note was written). The order of entries is correct. The exact times of each turn are in the Claude Code session file for this session (f540ecfa-51c9-43ad-95e8-d9703fdfd8c1.jsonl). From here on, each entry's timestamp is taken from date -u.
+
+## [2026-12-12T19:00:39Z] Review agent_trace_instructions.md
+
+User Prompt:
+Check agent_trace_instructions.md
+
+Agent Response Summary:
+Re-read agent_trace_instructions.md and the trace mentions in README/SUBMISSION/AGENTS. Summarized: export finished coding-agent sessions (Claude Code JSONL from ~/.claude/projects/) into agent-trace/claude-code/, review them for secrets, zip as agent-trace.zip, and bundle it with log.txt in chat_transcript.zip. Sessions must be closed before copying, so the current session's final trace has to be collected from a later session. Distinguished this from the "scored agent traces" required inside code.zip: traces of our campaign agent's run per case, which the evaluator must review. Design implication: the agent must log every step (retrieval, LLM prompts/responses, tool calls, token counts) per case. Listed the Claude Code session files found for this challenge (file names only, contents not read). Found that earlier log timestamps were estimates and appended the correction above.
+
+Actions:
+- Read agent_trace_instructions.md; grepped trace requirements in README.md, SUBMISSION.md, AGENTS.md.
+- Listed ~/.claude/projects/ folders for this challenge: -home-joao-pedro-Documents-Hackerrank (c68181f7-....jsonl modified 13:21, f540ecfa-....jsonl = this session) and -home-joao-pedro-Documents-Hackerrank-hackerrank-orchestrate-december26 (774391db-....jsonl modified 18:42).
+- Checked the clock with date -u.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open question for the user: whether sessions c68181f7 and 774391db contributed to the solution and should be included in agent-trace.zip.
+
+## [2026-12-12T19:02:10Z] Make sure the trace/log rules are followed
+
+User Prompt:
+So be sure we that we follow this
+
+Agent Response Summary:
+Put the trace and log rules into practice: added local git excludes so log.txt, staged traces, zips, the root output.csv and submission-stage/ stay out of version control (AGENTS.md: "Keep the log, staged traces, and generated submission files out of version control"); saved a memory note so later sessions keep logging with real timestamps and know which sessions to export; set the requirement that the campaign agent writes per-case traces. Explained what can't be done yet (exporting this session's trace before it closes).
+
+Actions:
+- git status: only log.txt and a LibreOffice lock file (dataset/.~lock.sample_output.csv#) were untracked; no .gitignore exists.
+- Appended to .git/info/exclude: log.txt, agent-trace/, agent-trace.zip, chat_transcript.zip, code.zip, /output.csv, submission-stage/, .~lock.*#. Verified with git check-ignore (dataset/output.csv stays tracked).
+- Wrote memory file orchestrate-trace-and-log-rules.md and its MEMORY.md pointer (in ~/.claude/projects/-home-joao-pedro-Documents-Hackerrank/memory/).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Still open: whether sessions c68181f7 and 774391db should be included.
+
+## [2026-12-12T19:13:36Z] Build step 1: campaign brief loader
+
+User Prompt:
+Ok let's create our agent. I think the first thing it should do is readingh campain briefs and collect all the info there. Do u agree?
+
+Agent Response Summary:
+Agreed, with a nuance: the request row overrides the brief on budget, objective and limits, so the brief mainly adds definitions (qualifying outcome, windows), audience/context and the testing allowance. Found that all 30 briefs share an identical Markdown layout (title, Campaign ID, about paragraph, Primary metric, Qualifying outcome, Total budget, Testing allowance, Decision deadline; 98-130 words), so they are parsed deterministically with code and the free-text fields are kept verbatim for the LLM. Implemented code/agent/briefs.py and validated it.
+
+Actions:
+- Surveyed brief headings and field formats across dataset/campaign_briefs/*.md.
+- Created code/agent/__init__.py and code/agent/briefs.py (Brief dataclass, parse_brief, load_briefs; raises BriefParseError on missing fields or duplicates).
+- Validation run: 30/30 briefs parsed; every campaign_id in both request files has a brief and none are unused; total budgets USD 440-810; testing allowance <= total for all.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Files: code/agent/briefs.py, code/agent/__init__.py. Next: per-case evidence bundle (retrieval chain + as_of filtering).
+
+## [2026-12-12T19:14:56Z] Which code files are ours vs provided
+
+User Prompt:
+So code was created by us
+
+Agent Response Summary:
+Checked git: the starter repo provided code/main.py, code/evaluation/main.py, code/evaluation/evaluation.md and code/evaluation/usage_report.md, all empty (0 bytes). Created by us this session: code/agent/__init__.py (empty package marker) and code/agent/briefs.py. Added __pycache__/ to .git/info/exclude so Python caches don't show up.
+
+Actions:
+- git ls-files code; git status --untracked-files=all code; wc -c on the starter files.
+- Appended __pycache__/ to .git/info/exclude.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:20:25Z] Check the agent and summarize progress (previous request interrupted)
+
+User Prompt:
+[Interrupted my previous turn: building a per-case JSON "case file" (I had only run a read-only query about peer ads; nothing written).] Check the agent and summarize what's been done
+
+Agent Response Summary:
+Found that the code under code/ had changed: a new campaign_agent scaffold is present [redacted at user request]. The code/agent/ package written earlier in this session (briefs.py, __init__.py) and the empty code/evaluation/evaluation.md and usage_report.md are no longer in the working tree. log.txt is intact. Read the whole new scaffold (code/main.py, README.md, skills.md, campaign_agent/*.py, evaluation/main.py; 833 lines) and smoke-tested it. Working: request parsing (models.py), cutoff-filtered evidence store (evidence.py), CSV writer/validator (output.py), trace + usage report writers (trace.py), threaded per-case workflow with one review/revision loop (workflow.py), CLI inspect/validate/run. Stubs raising NotImplementedError: normalization (LLM -> CaseSpec using skills.md), metrics, allocation, comparisons, creative, planning, review, evaluator verdicts. No LLM provider integration yet. Gaps noted: evidence store keeps limits by reported_on only (the in-force version must still be chosen at as_of, e.g. case_557 next-release limit); peer deliveries are not retrieved; no per-case JSON case files.
+
+Actions:
+- Checked git history [redacted at user request], file mtimes, .gitignore (now contains "log.txt"), and git status (two tracked report files deleted in the working tree).
+- Read all files under code/.
+- Ran: inspect on case_01 + case_637 (OK; case_01 shows 4 secondary snapshots, so secondary-report_05 after as_of is correctly excluded); validate on sample_output.csv (passed for 37 cases); inspect on all 500 scored cases (0 cases with zero deliveries or outcome snapshots); run on the samples with outputs redirected to the scratchpad (stops at "normalization: implement free-text CaseSpec extraction", as designed).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Did not restore code/agent/ or the deleted report files; asked the user. [redacted at user request]
+
+## [2026-12-12T19:25:25Z] How the agent extracts and stores case information
+
+User Prompt:
+So how does this agent extract the info and where does it store it
+
+Agent Response Summary:
+Explained the extraction path in the current code (models.read_requests -> CaseFacts; EvidenceStore loads briefs as raw Markdown at startup; EvidenceStore.for_case attaches the 9 SQLite files read-only to an in-memory connection and runs cutoff-filtered queries -> CaseEvidence) and where results live: only in memory during the run. The only thing written to disk is the per-case trace (stage events with counts and source IDs) in code/evaluation/scored_traces.jsonl at the end of a run, plus output.csv and usage_report.md. No per-case JSON case file; question parsing (CaseSpec) not implemented yet. Noted what the queries leave out: post-cutoff rows dropped without a trace, peer deliveries, limits not yet resolved to the version in force.
+
+Actions:
+- Explanation based on code/campaign_agent/evidence.py, models.py, workflow.py, trace.py (read earlier this session).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:28:16Z] Per-case JSON files for isolated per-case workers
+
+User Prompt:
+But what do u think about a per case json file so that then each subagent only deals with the corrsponding case?
+
+Agent Response Summary:
+Recommended it. Benefits: isolation (each worker/LLM call sees only its case: small context, no cross-case leakage), an inspectable snapshot, resume/caching of failed cases, the evaluator can audit against the exact data the agent saw, and simple parallelism (file in, row + trace out). Design points: a build step writes all case files once, and workers read only their file; the file holds only as_of-visible data, with resolved helpers (limit in force, report status) kept in a separate block from raw rows; post-cutoff rows only as IDs/dates, or omitted; store outside code/ (derived copies of the dataset must not go into code.zip) and regenerate with the run command. Clarified that the "subagents" are the pipeline's per-case workers and LLM calls, not coding-assistant subagents. Proposed fitting it into the existing scaffold (new build-cases command + case_file.py; workflow reads the JSON).
+
+Actions:
+- No files changed (design discussion).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:30:49Z] Make case-file building agentic, guided by a skill file
+
+User Prompt:
+Ok, but you should create an agent that does this. Maybe some skills.md file where you explain it to do it? That's the point of the project no?
+
+Agent Response Summary:
+Agreed the project is about an agent: the problem statement asks for tools to retrieve the brief, query performance and inspect creatives, and the evaluator must check "what evidence it retrieved". Recommended the hybrid pattern: an LLM agent that retrieves evidence by calling deterministic tools (get_request, get_brief, list_scopes, get_deliveries, get_reports, get_ab_test, get_ad_limits, get_ad, inspect_media, ...), guided by a skill file, and assembles the case file; followed by a code completeness/grounding check against the full SQL bundle that flags or fills anything missed and rejects any value not returned by a tool. Tools enforce as_of themselves, so the agent can't see post-cutoff values. Proposed a skills/ folder (one skill per stage: retrieval, normalization (the existing skills.md), metrics, planning, review). Checked the environment: no LLM SDK installed (anthropic/openai missing) and no API key env vars set (only checked whether they are set, values not printed). Asked the user which provider/model to use and how the key will be supplied.
+
+Actions:
+- Checked for anthropic/openai Python packages and ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY presence; Python 3.14.4.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Blocked on: LLM provider/model choice and API key setup.
+
+## [2026-12-12T19:34:06Z] Natural-language reading happens inside the agent at runtime
+
+User Prompt:
+But where is the part of reading the natural language done? It must be the agent right? Someone gives it a prompt and it checks skills and so on ad reads that. It's not done beforehand.I.e it's input is the natural text (+tables and so on)
+
+Agent Response Summary:
+Agreed: the agent's input is the case prompt (question text + request fields), and it reads and interprets the natural language itself at runtime. Nothing is pre-parsed. Described the per-case loop: the system prompt lists the available skills; the agent reads the question, loads the relevant skill(s) through a read_skill tool, records its interpretation (sub-asks, constraints) with a record_understanding tool so it appears in the trace, calls retrieval tools and reads the free-text fields they return (assignment_method, limit reasons, measurement definitions, ad copy), calls calculation tools for metrics/caps, and submits the plan with submit_plan. Code only provides the tools and validates the submission. Walked through case_01 as an example.
+
+Actions:
+- No files changed (design clarification).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Still blocked on LLM provider/model and API key.
+
+## [2026-12-12T19:37:40Z] Reusing parsed natural language across requests (caching)
+
+User Prompt:
+Ok so now we're dealing with the natural language part. We want it to convert the files to jsons and so on as we talked? So I guess if some person asks the agent to do smth, it will parse all this natural language, but the second time someone asks smth it does not need to parse anything no? So it should deal with this somehow
+
+Agent Response Summary:
+Agreed and proposed a cache keyed by level. Campaign-level, time-independent knowledge (parsed brief: 30 campaigns; ad copy/CTA notes: 221 ads; media descriptions with timestamps: 88 files) is parsed once and reused by every case of that campaign. Case-level interpretations (A/B validity from assignment_method/held_fixed, limit reasons, measurement definitions) are cached per case. Question understanding is cached per exact question text. Keys = hash of source content + skill/prompt version + model, so editing a skill or a source invalidates the entry. The agent checks the cache through its tools before reading raw text. Rules: never put case- or time-dependent facts in campaign-level entries (prevents cross-case leakage); the usage report must count both the parse cost and cache hits honestly. Separately, provider prompt caching cuts the cost of resending the static system prompt/skills on every call.
+
+Actions:
+- No files changed (design discussion).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:39:50Z] Lazy (on-demand) parsing vs reading everything upfront
+
+User Prompt:
+So with this technique we wouldn't read everything in the beginning right? We'd read along the way
+
+Agent Response Summary:
+Confirmed: on-demand ("lazy") parsing with memoization. Something is read only when a case needs it, and then reused. Benefit: expensive optional work (media descriptions, needed in only ~7/37 sample cases) is done only where needed. Caveat with parallel workers: two cases of the same campaign may request the same unparsed item at once, so use a per-key lock (single-flight: the first worker parses, the others wait and reuse it) and atomic file writes. Suggested a small optional warm-up for items every case needs (the 30 briefs) and lazy parsing for the rest.
+
+Actions:
+- No files changed (design discussion).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:44:18Z] Risk of missing information with lazy reading
+
+User Prompt:
+But can't we risk missing some info from some file we didnt read?
+
+Agent Response Summary:
+Acknowledged the risk and separated two things. Retrieval of a case's records is cheap and deterministic, so it is never lazy: code assembles the complete as_of-filtered bundle, and a completeness check flags any record the agent didn't look at. Laziness applies only to expensive LLM interpretation (mainly media). Small text (question, brief, the case's free-text rows, ad copy) is always read in full, being a few hundred words per case. Media is read when triggered by the question (timestamp/image/copy/creative/peer wording) or by the data (video segment rows, a creative-related A/B change). The review step blocks a plan if a sub-ask needs evidence that wasn't read. Proposed measuring it on the 37 samples by comparing the sources the agent read with the worked answers' evidence_refs (which cite video segments 4 times, ads 15 times, ad limits 10 times).
+
+Actions:
+- No files changed (design discussion; counts from the earlier sample evidence_refs inventory).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:47:12Z] Plan: prepare shared (generic) knowledge upfront, then per-case runs
+
+User Prompt:
+Ok, so the plan is to check all generic files in the beginning iof they've been read and if not create all json's and so on.
+
+Agent Response Summary:
+Agreed, and refined it into two phases. Phase 0 (prepare, idempotent): for every shared, time-independent source (30 briefs, 221 ads' copy/CTA, 88 media files), check the knowledge cache by content hash + skill version + model; parse only what is missing or changed and write JSON atomically; record usage. Phase 1 (per case, parallel): workers only read shared knowledge and only write their own case file, trace and plan row. This removes the need for locks, and the upfront cost is bounded (~340 small items, parsed once). This replaces the earlier lazy-media idea: eager is affordable at this size and simpler. Prerequisites: LLM provider/model + API key, and a way to extract video frames (ffmpeg is not installed).
+
+Actions:
+- No files changed (design decision).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T19:49:33Z] Budget constraint: one agent per case, no multi-agent setup
+
+User Prompt:
+Ok, we'll have to go case by case, I can't pay for multi agents
+
+Agent Response Summary:
+Agreed to a single agent per case, with no extra LLM roles (no LLM reviewer or sub-agents): review and validation become code checks only. Clarified that cost depends on total tokens, not on how many cases run at the same time. Running a few cases concurrently costs the same as running them one after another, only faster, which matters with the submission deadline at 2026-12-13 12:30 UTC. Concurrency can be set to 1 if preferred. Listed cost levers: deterministic code for retrieval/metrics/allocation/validation; a small, fixed number of LLM calls per case; a cheaper model; provider prompt caching for the static system prompt and skills; the Phase 0 cache; developing on the 37 samples before the single 500-case run. Did not quote prices (to be checked against the provider's current pricing once a model is chosen).
+
+Actions:
+- No files changed (design/budget discussion).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Still needed: provider/model, API key, spending limit.
+
+## [2026-12-12T19:53:03Z] Implement the plan, part 1: deterministic stages + case files
+
+User Prompt:
+Implement our plan
+
+Agent Response Summary:
+Started implementing inside the existing code/campaign_agent scaffold, beginning with the deterministic stages (no LLM cost), verified against the 37 worked sample answers. Metrics: one record per eligible (ad, scope) pair; latest visible snapshot of success_event/secondary_metric per delivery; pooling over multiple deliveries; statuses confirmed/pending/partial_window/unavailable; half-even rounding to cents (the worked answers round 5.125 to 5.12). Result: 270/270 decision-metric rows match. Allocation: candidates = primary confirmed + secondary confirmed and meeting the limit; rank by objective (cost asc, outcomes desc, net value per $ desc); fill best first in whole dollars up to min(budget left, shared scope cap, ad limit in force at as_of); hooks for question-derived constraints (excluded scopes/ads, min confirmed outcomes, shared caps, pair caps, max total). Result: 37/37 allocations + unallocated match. Probed variants (one ad per scope: 35/37; capacity-based cap: no change). Case files: build-cases command writes case_files/<case_id>.json with request, brief, scopes, ads, deliveries, reports, grouped A/B tests, video segments, ad limits with status (in_force / superseded / announced_not_yet_effective), peer benchmarks, after_cutoff IDs+dates only, and computed metrics/baseline allocation/per-pair reasons.
+
+Actions:
+- Rewrote code/campaign_agent/metrics.py and code/campaign_agent/allocation.py (were NotImplementedError stubs).
+- Added code/tests/compare_samples.py (harness vs sample_output.csv): 270/270 metric rows, 37/37 allocations.
+- Added code/campaign_agent/case_file.py and a build-cases command in code/main.py; added case_files/ to .git/info/exclude.
+- Built 537 case files in ~7 s (median 10.9k chars, max 49.9k; 181 with peer deliveries). Checked case_01 (after_cutoff = secondary-report_05; baseline 110 + 55, 15 unallocated) and case_557 (/bin/bash limit in force, 25 marked announced_not_yet_effective; only Midwest ad_51 funded at 2).
+- Scratchpad probe script for allocation variants (not part of the solution).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Next: skills files, knowledge cache (Phase 0), LLM client + per-case agent loop, code-only review, evaluator. LLM provider/key still not chosen.
+
+## [2026-12-12T20:10:47Z] CORRECTION to the entry "Implement the plan, part 1"
+
+Agent Response Summary:
+Two errors in the previous entry, corrected here (the log is append-only). (1) Shell expansion damaged the case_557 text. It should read: "case_557 ($0 limit in force, $125 marked announced_not_yet_effective; only Midwest ad_51 funded at $62)". (2) "Rewrote ... allocation.py (were NotImplementedError stubs)" was wrong for allocation.py. A teammate commit (e2eca89, 2026-12-12 19:47 UTC, "add optimizer and allocation steps": allocation.py + optimizer.py, an exact-cent LP allocator) landed just before, and the rewrite overwrote it in the working tree. It was restored this turn (see the next entry).
+
+Actions:
+- None (correction note only).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T20:10:47Z] Implement the plan, part 2: LLM agent layer, case-file audit, evaluator
+
+User Prompt:
+(continuation of "Implement our plan"). Mid-turn messages: "Check that the tools to read all tables and so on that have info about the case and should be in the json are properly created" and "What do u think we should do with the other natural language parts? How to handle that info? Like the questions about tests and so on?"
+
+Agent Response Summary:
+Found that the teammate's allocation.py (commit e2eca89) had been overwritten by the earlier rewrite. Tested it on the samples: 37/37 with no instructions, and it is more general (exact cents, overlapping caps, whole-block bookings, region/scope filters, test reserves). Restored it. The earlier helpers moved into case_file.py and the sample test now calls the teammate's choose_allocations. Answered the case-file question with an independent SQL audit of all 537 files against every table and column. Everything matched except that campaign catalogue ads with no delivery in the case were missing; they were added as other_campaign_ads, and the re-audit is clean. Answered the natural-language question: the agent reads all of it at runtime and turns it into (1) optimizer instructions for constraints that change money (filters, minimum outcomes, shared caps, booking quotes, signed per-ad terms taken from ad_limits.reason), (2) a structured test_spec whose arithmetic and conditions code computes (cost = arms x media per arm + fees, money left after rollout, fits_budget, settled-zero condition), and (3) an "asks" checklist that code verifies was answered; the brief and counting rules serve as checks and citations. Built the LLM layer on the Anthropic SDK (the claude-api skill was loaded first): Phase-0 knowledge cache, skill playbooks, a single tool-using agent per case with code-only review and a deterministic fallback, a resumable runner, and a code-only evaluator. No model call was made: the SDK is not installed (no pip on this machine) and no API key is set. Everything was tested offline and with a scripted fake model.
+
+Actions:
+- git checkout of code/campaign_agent/allocation.py (teammate version restored; my version kept in the scratchpad only).
+- metrics.py: extracted pool_deliveries() (used for A/B arms) and added outcomes_status. Fixed a bug: in the 16 scored net-value cases with no outcome_value_usd, signed per-ad terms could never fund a pair.
+- case_file.py: uses choose_allocations; adds limit_in_force, pair_decisions, other_campaign_ads, computed.arm_metrics.
+- New code/skills/: agent_core.md (system prompt), question_families.md (14 families), allocation_constraints.md, comparisons.md, creative.md, write_plan.md, knowledge_brief.md, knowledge_media.md.
+- New code/campaign_agent/: skills.py, llm.py (prompt caching, refusal fallback, token/cost accounting), knowledge.py (Phase 0: 30 briefs + 88 media; video frames at 1 fps via GStreamer, no ffmpeg needed), agent.py (tools read_skill, get_media_notes, view_media, run_allocation, calculate, submit_plan; ID/arm/after-cutoff/asks/test checks; max 3 submissions, 14 turns), runner.py (parallel, per-case resume under agent_runs/).
+- trace.py: usage records and report now include cache write/read tokens and a purpose field.
+- main.py: new prepare-knowledge and evaluate commands; run now drives the agent (--model, --effort, --offline, --case-id, --run-dir, --fresh).
+- evaluation/main.py: evaluate_case (PASS/WARN/FAIL from row + trace + raw data) and write_evaluation.
+- code/README.md: agent section and commands.
+- Tests: code/tests/audit_case_files.py (537 files, no discrepancies), code/tests/test_agent_tools.py (10 tests OK), compare_samples.py (270/270, 37/37). Offline run on samples: valid CSV, 37/37 allocations. Evaluator on sample_output.csv: 0 FAIL, only "no trace" warnings.
+- .git/info/exclude: knowledge_cache/, agent_runs/.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Measured prompt sizes: system + tools ~2.1k tokens, skills ~6.9k tokens in total (read on demand), first case message median ~3.8k tokens (max ~25k chars). Rough cost for 500 cases: Opus 5.5 ~$100-150, Sonnet 5.5 about half, Haiku 5.5 a few dollars (to be measured on the 37 samples first). Waiting on the user: install the anthropic SDK (python3-pip/venv or uv), credentials, model choice.
+
+## [2026-12-12T21:59:01Z] Ignore log file in git
+
+User Prompt:
+Add logs.txt to the gitignore
+
+Agent Response Summary:
+No change needed. .gitignore already exists and is tracked; its first line is "log.txt", and git check-ignore confirms log.txt is ignored. Read "logs.txt" as a typo for the actual log.txt and did not add a separate logs.txt entry. Noticed that the repository moved on during this session: two new commits by a teammate (d14ce87, e2eca89), which re-added .gitignore and added the campaign agent and evaluation, plus uncommitted changes and new files under code/. My previous turn's statement that the starter files were empty is therefore out of date. Left all of that work untouched.
+
+Actions:
+- Read .gitignore (contains log.txt and /code/tests/), its git history, git status and git check-ignore -v log.txt.
+- No files changed apart from this log entry.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Branch: main; Worktree: main. Uncommitted changes under code/ were not made by this session.
 
 ## 2026-12-12T22:02:38+00:00 Audit the recent pull and recheck test results
 
@@ -1065,6 +2334,40 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/campaign_agent/test_requirements.py, code/campaign_agent/agent.py, code/campaign_agent/runner.py, code/evaluation/main.py, code/skills/write_plan.md, code/tests/test_test_requirements.py
 
+## [2026-12-12T22:26:28Z] Catch-up (summary of 7 explanation turns, logged late)
+
+User Prompt:
+(summarized; seven turns, in order) "But what do u mean by the ads missing? What info do u read about the ads?" / "But what is case_01's file for? And what do we need the video for?" / "Ok, but currently how does the workflow go from parsing files to do stuff with them" / "A structured digest: ... ->But how is this stored?" / "What is get_media_notes really?" / "But what is your criterium to store: "STARBUCKS REWARDS · Order ahead in the app · [FUNKY MUSIC]"}" / "But the whole point of this is for those questions where smth about the video is needed. But how do u know what it is? You can miss the necessary detail---"
+
+Agent Response Summary:
+Explained: the ads table fields (copy, CTA, media path, source, brand). Ads belong to campaigns, not cases. "Missing" meant catalogue ads of the campaign with no delivery in that case (case_01: ad_14, ad_15, ad_16, ad_146, ad_192, ad_193), now in other_campaign_ads as creative reference only. Explained the case file as the per-case agent's only input (cutoff-safe, small, auditable), and why video matters (the worked case_01 answer cites 00:03-00:04; placement-review questions decide fundability from the creative). Walked through the end-to-end flow (Phase 0 -> case file -> agent tools -> code review -> outputs -> evaluator), the brief-digest file format (code-written wrapper with key/model/prompt_version around model-written data; none generated yet, illustrative example labeled as such), and get_media_notes (a cache lookup, no model call). Acknowledged the user's point: notes written without the question can miss the needed detail, and the storage criterion was a prompt, not a precise rule. Measured the videos (28 videos, median 16 s, max 54 s, 576 s in total). Proposed question-driven inspection: view the whole video when needed, notes only as an index.
+
+Actions:
+- Read-only queries on ads/delivery/case files. Extracted video frames at 1 fps into knowledge_cache/frames/ (code only, no model, 16 s).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T22:26:28Z] Question-driven video inspection + reusable findings
+
+User Prompt:
+Is there a question that depends on narration? I agree with you, go look at the video when needed and store info found about the specific point as well so next run u can just find what's written
+
+Agent Response Summary:
+Searched all 537 questions and the 30 briefs for audio terms: no question depends on narration. The hits were product names (Soundgear/soundcore), "caption" meaning the ad's text caption (case_52) and "the designer says" (case_32). The only sound reference (case_237) asks for a placement that works without sound, judged on what is visible. Implemented the agreed design: view_media returns the whole video (1 fps, labeled timestamps, max 60 frames) unless specific seconds are requested. A new tool, record_media_finding, saves a point-specific finding (topic, visible observation with verbatim text, found yes/no, seconds/window) to knowledge_cache/findings/<media>.jsonl, which later runs and other cases read through get_media_notes. Code accepts a finding only for seconds (or the image) the agent actually viewed in that case, and stores the seconds viewed, case ID, model and UTC time. Findings record visible facts, not case judgments. Phase-0 notes are labeled "index only, not evidence".
+
+Actions:
+- code/campaign_agent/knowledge.py: findings store (thread-safe append; findings_path/findings/add_finding).
+- code/campaign_agent/agent.py: whole-video view_media, per-case viewed-seconds tracking, record_media_finding tool with the viewing check, get_media_notes returns verified_findings + index-only description.
+- code/skills/creative.md ("How to inspect a creative" procedure) and agent_core.md step 4 updated.
+- code/tests/test_agent_tools.py: 2 new tests (no finding without viewing or for unviewed seconds; a finding is reused by another ad sharing the same MP4). 12/12 OK.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Still waiting on the user: anthropic SDK install (no pip on this machine), credentials, model choice.
+
 ## 2026-12-12T22:28:07+00:00 Audit each workflow diagram stage
 
 User Prompt:
@@ -1083,6 +2386,39 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; commit=53ee20c; files=code/main.py, code/campaign_agent/agent.py, code/campaign_agent/case_file.py, code/campaign_agent/runner.py, code/evaluation/main.py
+
+## [2026-12-12T22:32:41Z] No API; global coverage check (nothing escapes)
+
+User Prompt:
+I'm not going to use the api. Forget that. They are gonna be run case by case. But ok, after reading everything, we have all data in the campaign jsons and the case jsons which use the campaign ones? Except the videos data. Nothing can escape us
+
+Agent Response Summary:
+Noted: no API. Cases will be run one by one. Clarified that no campaign JSONs exist (the brief digests were planned for the API Phase 0), but each case file is self-contained and includes its campaign's full brief text verbatim, so nothing from the briefs is lost. Ran a reverse coverage check: every row of every table reaches at least one case file. Case scopes 1239/1239, ads 221/221, deliveries 2155/2155, video segments 594/594 and A/B rows 210/210 are visible. Outcome reports 4517 visible + 54 and secondary reports 2122 + 71, ad limits 676 + 116 appear only as after_cutoff IDs (published after their case's as_of, values withheld by design). 0 rows are missing. Outside the case files: media content (videos and images), 11 media files no ad references, withheld post-cutoff values, and other cases' data for the same ads (excluded by design).
+
+Actions:
+- Read-only coverage query over the 537 case files and all 8 SQLite tables. No code changed.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-12T22:33:37Z] Carousel ads found and supported (same turn as the coverage check)
+
+User Prompt:
+(same turn as the previous entry)
+
+Agent Response Summary:
+While counting media, ads referenced 80 distinct media values but only 77 resolved to single files. The 3 extra values are carousel ads, whose media_path holds several image paths separated by newlines: ad_33/ad_36/ad_153 (DailyObjects, 8 images), ad_103/ad_104 (CHAGEE, 3 images) and ad_106 (CHAGEE, 3 images). All 14 images exist, so all 88 media files are used by some ad; the earlier "11 unreferenced" were carousel images. The media code treated media_path as one file, so viewing those 6 ads would have failed. Fixed.
+
+Actions:
+- code/campaign_agent/knowledge.py: media_files() splits carousels and media_key() names their cache and findings files; media_sources() now counts 80 media items.
+- code/campaign_agent/agent.py: view_media shows a carousel as image 1/N ... N/N.
+- code/skills/creative.md: mentions carousels.
+- Checked on case_59 (ad_104, ad_106: 3 images each) and case_89 (ad_36: 8 images); tests 12/12 OK.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
 
 ## 2026-12-12T22:33:44+00:00 Interpret missing proposals in the offline audit
 
@@ -1220,6 +2556,111 @@ tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/README.md, code/campaign_agent/llm.py
 
+## [2026-12-12T23:50:39Z] Model-agnostic API harness (Claude, ChatGPT, DeepSeek)
+
+User Prompt:
+Ok then implement again assuming we have an API and makle it agnostic: please include deepseek as a possible model (claude and chatgpt as well)
+
+Agent Response Summary:
+(Summary covers this turn and the explanation turns before it, about agents, harnesses, tools, skills and the case file; those turns changed no code.)
+Rewrote the model layer as a neutral interface plus one adapter per provider. The agent loop, Phase 0 and the media tools now use neutral types only (Reply, ToolCall, ToolResult, text/image blocks). AnthropicAdapter covers Claude (prompt caching, refusal fallback). OpenAICompatibleAdapter covers ChatGPT (official openai SDK, Chat Completions function tools) and DeepSeek (same SDK, DeepSeek's OpenAI-compatible endpoint, DEEPSEEK_API_KEY). Decisions: DeepSeek is text-only, so view_media and record_media_finding are withdrawn for it and it relies on findings saved by vision-capable runs. The knowledge cache key no longer includes the model, so any provider reuses digests. ChatGPT needs an explicit --model because no current model ID was verified. Prices are built in for Claude only; other providers come from CAMPAIGN_AGENT_PRICES or are shown as "unpriced", not invented. run and prepare-knowledge now stop early if the SDK or key is missing, instead of producing 500 fallback plans.
+
+Actions:
+- code/campaign_agent/llm.py: rewritten (neutral types, ModelAdapter, AnthropicAdapter, OpenAICompatibleAdapter, make_adapter, make_usage, price loading).
+- code/campaign_agent/agent.py: loop uses llm.complete and neutral types; tool list filtered for text-only models; invalid JSON arguments handled.
+- code/campaign_agent/knowledge.py: neutral image blocks; Phase 0 via llm.complete; carousel-aware; skips media for text-only models; model-independent keys.
+- code/campaign_agent/trace.py: ModelUsage.priced flag; usage report marks unpriced models.
+- code/main.py: --provider (anthropic|openai|deepseek), --model optional with per-provider defaults, SDK/key preflight.
+- code/tests/test_agent_tools.py: scripted adapters returning native Anthropic/OpenAI/DeepSeek responses; full loop per provider, tool-message ordering, images in tool results, text-only behaviour, factory and prices. 15/15 OK.
+- Checks: offline samples valid CSV, evaluator 0 FAIL, compare_samples 270/270 metrics and 37/37 allocations. No real API call made (no SDK installed, no keys).
+- code/README.md: agent section updated for providers.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open: no SDK installed locally (no pip), so the adapters are tested only against scripted responses.
+
+## [2026-12-13T00:12:17Z] Frame-checked media notes for all 80 media items (for text-only models such as DeepSeek)
+
+User Prompt:
+Ok, then collect all info about the videos and media needed by the 537 cases in the case files you were collecting before (what where they?). So that deepseek can use this version. You just need to collect what is needed for the cases
+
+Agent Response Summary:
+The case files are case_files/*.json (537, from build-cases). Every case file lists the case ads, the other campaign ads and peer ads, so all 80 media items in the dataset (videos, images and carousels) are needed. Claude Code viewed every item: videos as per-second contact sheets, images whole, carousels card by card. It then wrote one structured note per item. Videos have a timeline with verbatim on-screen text, first product/brand appearance and CTA moment. Images have visible text, people, products and layout with positions. Carousels have per-card text. For the Amul parlour images, the text positions were measured from pixels: in the full image the 'Nashik' storefront asset shows a Sambhajinagar address at 81-85.5% of its height, and a top-76% crop removes it (case_638). Notes record discrepancies between file names and content, e.g. airpods-max-product-still shows AirPods earbuds, pet-accessory-first-order is a fitness twist disc, and some files are byte-identical. Decision: these notes are labeled frame_checked_description and may be cited; model-written Phase 0 notes stay index-only.
+
+Actions:
+- knowledge_cache/media/*.json: 80 notes saved via code/tools/save_media_note.py (method viewed_all_frames, model "claude-opus-5-5 (Claude Code)"); prepare-knowledge --status: media_stale 0.
+- code/campaign_agent/knowledge.py: KnowledgeCache.media_record() returns the note with its provenance.
+- code/campaign_agent/agent.py: get_media_notes returns frame_checked_description plus description_provenance when method is viewed_all_frames (else general_description_index_only). Tool description and the text-only system note updated. media_index in the first message gains frame_checked.
+- code/skills/creative.md: explains frame_checked_description and when it can be cited.
+- code/tests/test_agent_tools.py: new test for the labeling; 16/16 OK. code/tests/audit_case_files.py: 537 case files, no discrepancies.
+- Simulated a text-only (DeepSeek) agent offline on case_638 and case_452: no view_media tool; all ads show frame_checked and notes include measured layout. No API call made.
+- code/README.md: documents the notes and tools; corrected the media count to 80.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open: notes cover only what is visible (videos have no audio for the agent).
+
+## [2026-12-13T00:27:01Z] Ship the knowledge cache inside code/ (DeepSeek needs the media notes) and add requirements.txt
+
+User Prompt:
+So ok, now this code reads everything and runs all the tasks and creates all the responses? Anything missing?
+(next turn) Ok do 4 and 5, and mke the note of deepseek needing those files and that's why we put them there
+
+Agent Response Summary:
+Checked the real state. The pipeline runs all 500 cases; an offline (no-model) run produced 500 plans that pass the CSV contract, and the evaluator rated them PASS 0 / WARN 500 / FAIL 0. Still missing: a real model run (no SDK installed, no API key set), output.csv at the repo root, evaluation.md / usage_report.md, packaging. Then fixed items 4 and 5. Item 4: the media notes were outside code/, so code.zip would not contain them. They now live in code/knowledge_cache/media because DeepSeek cannot view images or video and has no creative evidence without them. Video frames (15 MB, regenerable) stay outside code/. Item 5: code/requirements.txt added.
+
+Actions:
+- Moved knowledge_cache/media (80 notes) to code/knowledge_cache/media.
+- code/main.py: --knowledge default is code/knowledge_cache, with a comment on why. New --frames option (default knowledge_cache/frames at the repo root, not shipped).
+- code/campaign_agent/knowledge.py: KnowledgeCache takes an optional frames_root. The module docstring explains the layout and that DeepSeek depends on the shipped notes.
+- code/tools/save_media_note.py, code/tools/contact_sheets.py, code/tests/test_agent_tools.py: new paths.
+- code/requirements.txt: anthropic, openai, Pillow (unpinned, with the reason), and the GStreamer system dependency.
+- code/README.md: pip install -r line; "Why the knowledge cache is inside code/" note; paths corrected.
+- Checks: tests 16/16 OK; prepare-knowledge --status media_stale 0; simulated text-only (DeepSeek) get_media_notes on case_638 returns frame_checked_description; offline 500-case run passes the CSV contract. A test zip in the scratchpad, built with the README command, contains all 80 notes and requirements.txt (179 KB). No code.zip created in the repo.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open: real DeepSeek run (needs openai SDK and DEEPSEEK_API_KEY), output.csv, evaluation reports, packaging.
+
+## [2026-12-13T00:41:11Z] Provider questions; pushed the work to a GitHub branch
+
+User Prompt:
+So is there any code that is deepseek only?
+(next turn) No, but can this code run properly with a chatgpt or claude agent?
+(next turn) Ok, push this to github
+
+Agent Response Summary:
+(Summary covers three turns; the first two were answers only, with no code changes.) DeepSeek-only code is confined to llm.py: DeepSeekAdapter, deepseek_family(), the DeepSeek prices and the provider entry. The rest of the pipeline is shared by all providers. Claude and ChatGPT are supported and pass the scripted loop tests, but have not been run against a live API (no SDK or key installed); ChatGPT needs an explicit --model. Pushed the current work to a new branch instead of main, following the rule to branch first when on the default branch.
+
+Actions:
+- Scanned the diff and new files for keys and personal data: none found. log.txt, output.csv and code/tests/ stay out of git (repo .gitignore / local exclude).
+- Branch model-agnostic-media-notes, commit 078dd18 (llm.py, agent.py, knowledge.py, trace.py, main.py, skills, README, requirements.txt, code/tools/, 80 media notes in code/knowledge_cache/media), pushed to origin.
+- Pre-merge safety stash kept locally.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open: merging the branch into main (pull request or fast-forward) is the team's decision.
+
+## [2026-12-13T00:43:31Z] Fast-forwarded main on GitHub to the pushed branch
+
+User Prompt:
+No, push to main
+
+Agent Response Summary:
+Fetched first: main had no new commits, so it could fast-forward. Pushed commit 078dd18 to origin/main, with no merge commit and nothing overwritten. The local main now tracks it.
+
+Actions:
+- git push origin model-agnostic-media-notes:main (ca3012d..078dd18); local main fast-forwarded and checked out.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Open: the model-agnostic-media-notes branch is still on GitHub (same commit as main) and can be deleted.
+
 ## 2026-12-13T00:47:40+00:00 Audit remaining implementation work after the provider merge
 
 User Prompt:
@@ -1315,3 +2756,171 @@ Context:
 tool=Codex
 model=gpt-6.2-sol
 branch=main; worktree=main; files=code/campaign_agent/agent.py, code/campaign_agent/allocation.py, code/campaign_agent/trace.py, code/evaluation/decision.py, code/evaluation/reasoning.py
+
+## [2026-12-13T01:29:05Z] Evaluator calibration plan, and how to test deadlines and late-result suggestions
+
+User Prompt:
+So the agent is fine now, all that we need to improve is the validator? What do we need to include to validate stuff? How do we reason about this
+(next turn) So how can we test the times for deadlines and the suggestion to the open qustions, like to suggest what to do with a late delivery?
+
+Agent Response Summary:
+(Answers only, with no code changes.) Calibrate the evaluator two ways. False alarms: run it on the 37 worked answers. Misses: mutate worked answers and check each break is caught. The existing evaluator caught budget, scope, funding-failing-secondary and dropped-test breaks, but missed metric, status and reasoning breaks. Timing is factual: status follows from reported_on/settles_on against as_of. In the worked answers all 270 primary and 206 secondary metrics are confirmed and 64 secondary are pending, all explained by that rule. A result settling after decision_deadline is "late for this decision" (case_01, case_13). Open suggestions are tested by properties instead of wording: grounded (names the record and date), safe (money follows settled evidence only), a next step with a trigger, every ask answered, consistent with the numbers.
+
+Actions:
+- Measured the worked-answer statuses against raw report dates. Counted timing words in the 500 questions (before 184, deadline 43, awaiting 34, late 6).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-13T01:29:05Z] Implemented the code-checkable timing and answer checks in the evaluator
+
+User Prompt:
+Check what I've done and implement these checks
+(follow-up) The ones that can be checked by code)
+
+Agent Response Summary:
+Reviewed the new upstream commit 3fe69ac "add evaluator corrections" (decision.py: decision metrics compared field by field; reasoning.py: creative timestamps and quotes against frame-checked notes, completed-comparison findings, test feasibility including fits_deadline from signed quotes, test design; test_terms.py). It covers checks 1-4 from the earlier list, so they were not rebuilt. It broke one local test fixture: a decision rule without the guardrail metric name, now rejected by the new test-design rule. Fixed the fixture. Added what was still missing: timing checks with independent SQL and an answers check, plus a calibration test suite.
+
+Actions:
+- code/evaluation/timing.py (new): statuses recomputed with plain SQL from reported_on/settles_on, not with the agent's metric code (FAIL on mismatch). Results settling after decision_deadline must be cited and have their date given (WARN). "Require at least N confirmed outcomes" checked for every funded pair (FAIL). IDs written in free text must exist and be visible at as_of (FAIL).
+- code/evaluation/answers.py (new): the trace's asks re-checked against the final row (FAIL if the named field is empty). A creative ask with no creative recommendation gives a WARN.
+- Wired both into evaluation/main.py; main.py opens the raw tables once per evaluate run; README documents the checks.
+- First version of the late check was too loose (the word "settles" appears in almost every evidence note, so it passed all 41 late cases in the offline output). Now it requires the late date itself. Also fixed a crash on relative dataset paths, and rationale not being included in the checked text.
+- code/tests/test_evaluator.py (new, 7 tests): no timing or answer issue on the 37 worked answers. Caught every one of 540 status flips, the dropped late dates, uncited late reports, unknown and after-cutoff IDs, funding one outcome below an added minimum (both directions), emptied claimed fields, and dropped creative asks.
+- Results: worked answers 0 FAIL (37 WARN, all "no trace"). Offline fallback output for the 500 cases: late-date WARN on 41 cases, creative-ask WARN on 120; the 76 FAILs are the existing test-proposal rule. test_agent_tools 17/17, compare_samples 270/270 and 37/37.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Not committed or pushed. fits_deadline arithmetic is covered by the upstream reasoning.audit_test_feasibility (no worked answer has fits_deadline, so it is checked by rule only). Whether a suggestion is sensible stays outside code checks.
+
+## [2026-12-13T01:54:27Z] Status check, DeepSeek setup, first live runs, and fixes found by them
+
+User Prompt:
+What is missing?
+(next turns) Ok, what is the command to run with the deepseek key / I've exported it, can you run them now? / But where do I put the key in that command / Ok done / How much money have we wasted
+
+Agent Response Summary:
+Listed what was missing: no key or live run yet, no output.csv, evaluation/usage reports, packaging and submission. Gave the DeepSeek commands. The key exported in the user's terminal was not visible to the agent's shell. The user stored it in a private file outside the repo with a hidden prompt (read -s). Commands read it with $(cat ...) so the key never appears in the chat or logs. Ran the brief notes, a 2-case trial and the 37 sample cases. Spend so far is about $1.40 at DeepSeek's published peak rates (briefs $0.12, trial $0.03, two 37-case runs about $1.08, targeted re-runs about $0.15). The 500 cases are estimated at about $7.
+
+Actions:
+- prepare-knowledge --provider deepseek: 30/30 briefs, 0 failed (media notes already cached).
+- Trial case_43 and case_638: both by the agent, about $0.014 per case. case_638 found the Sambhajinagar address and kept the approved top-76% crop.
+- Sample run 1: 27 PASS / 3 WARN / 7 FAIL. Fixes from it:
+  (1) evaluation/timing.py ID pattern matched "limit_01" inside "ad-limit_01" (false FAIL on 5 cases);
+  (2) reasoning.py decision-rule check missed metrics written by name (underscores) and flagged "if above 10%, keep A" as reversing the limit;
+  (3) skills/allocation_constraints.md: checks and what-ifs ("test whether a second error would still meet the limit", "the pickup ad") are reported, not used as funding filters. This fixed case_04 and case_28.
+- Fresh sample run 2 showed new problems:
+  (4) allocation.py dropped every scope when scope_ids were combined with a region_label that matched only some of them (case_06, case_21: rationale funded both markets, allocation did not). scope_ids now decide alone, and an unmatched region_label is an error the model sees.
+  (5) The decision-rule check split rules at every "and", cutting metric descriptions apart (case_01, case_30 fell back). It now reads each percentage in context (improvement target, observed value or threshold with its operator).
+- Tests: test_evaluator.py gained a decision-rule test (rules from real runs pass; reversed limit, wrong threshold, reversed objective and missing guardrail fail). All suites pass; compare_samples 270/270 and 37/37.
+- Final sample result: 29 PASS / 8 WARN / 0 FAIL, all 37 plans from the agent, 37/37 allocations match the worked answers. The warnings are review notes on creative references and citations.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+The full run of 500 cases has not been started. Changes are not committed. The key file stays outside the repo; delete it after the runs.
+
+## [2026-12-13T01:59:34Z] Reviewed the 8 sample warnings; found and fixed a placeholder rationale (case_07)
+
+User Prompt:
+The 8 remaining warnings ask a human to glance at a creative reference or a citation->Where should I look
+
+Agent Response Summary:
+Checked every flagged claim against the dataset and the frame-checked notes before pointing the user anywhere. Seven were correct: the ad_13 timestamps and segment counts (case_01, case_34), the Amul copy quotes and the Parbhani address band (case_17), the ad_139 copy and on-screen text (case_636, case_637, case_30), and the case_32 arm numbers. One was a real defect the checks only warned about. case_07's rationale was the word "placeholder", and an evidence note labelled delivery_101 as scope_48 (it is scope_92), with the model's self-talk left in the note.
+
+Actions:
+- campaign_agent/text_checks.py (new): the rationale must not be a placeholder and must be at least 60 characters (the shortest worked rationale is 127). A delivery tagged "(ad_X, scope_Y)" must match its real ad and scope. Used by submit_plan (sent back to the model as an error) and by the evaluator (FAIL).
+- test_evaluator.py: test for both. test_agent_tools.py: the example rationale was lengthened to meet the minimum.
+- Re-ran case_07 ($0.007): correct rationale, cites outcome-report_204/220, PASS.
+- Sample result now 30 PASS / 7 WARN / 0 FAIL, 37/37 allocations match. Total DeepSeek spend about $1.45.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+
+## [2026-12-13T02:45:10Z] Questions on the samples, run history and in-run text checks, then started the 500-case run
+
+User Prompt:
+What do u mean by a drinkshot? It's some woman holding a starbucks cup
+(next turns) What do u mean by the rationale? / and try the order-ahead phone shot as its opener->This is suggesting an AB test? What do u mean writing Placeholder->Does it even make sense? / So u run with deepseek again and it wrote properly? / Which as is this? / What is Copy and why is it different for the same ad / But where is this wording? / But every media has an associated text? / How many times did deepseek got smth wrong related to writing text on the first run? / But was it you that rerun everything? And what was the difference between the input to deepseek between the placeholder answer and the good one / If the evaluator finds something wrong does it try to fix it? / So u added the placeholder correction to the agent and not to the evaluator? / Does it make sense to make deepseek check itself in the agent run? / Explain better point 1 and 2 / Ok sure add these two points and run the 500
+
+Agent Response Summary:
+Answered from the data and the frame-checked notes:
+- The case_01 opener is a woman holding an iced Starbucks drink. "Drink shot" was the model's loose wording, in the creative recommendation's reason, not the rationale.
+- case_34 placed the pickup selector at 00:04; it appears at 00:05, a one-second slip the checks cannot catch.
+- case_01's "try the order-ahead phone shot" is a proposed A/B test; today's money stays on the current video.
+- "placeholder" was DeepSeek's output and makes no sense. It is now blocked in both the agent and the evaluator. The cause can't be shown because a fresh re-run overwrote the record. Between the two runs the input differed only by one edited row in an instruction file.
+- Ad copy is the ad's text in ads.sqlite (ad_copy). Several ads share one media file with different copy (80 media files for 213 ads with media).
+- In the latest 37 runs the checks caught 9 text mistakes in 5 cases, all fixed on retry.
+- The evaluator only reports. Fixes happen in submit_plan, with up to 3 tries.
+- Advised against a general self-review step: code checks caught every real mistake. Implemented the two agreed points.
+
+Actions:
+- runner.py: an earlier result for a case moves to <run_dir>/history/ instead of being overwritten.
+- agent.py: each submit_plan attempt stores the submitted rationale, creative recommendations, comparisons, evidence refs and metric pairs in the trace.
+- text_checks.plan_text_issues, run in submit_plan:
+  - a result settling after the decision deadline must be cited and its date given;
+  - "at least N confirmed outcomes" must hold for every funded pair;
+  - IDs written in the text must exist and be visible.
+  These are errors on attempts 1-2 and warnings on the final attempt, so a valid plan is not replaced by the fallback.
+- The new trace record showed case_30's sound rules still rejected: "below A's", "10% below A's" read as the guardrail, "cost_per_outcome" and "improvement" not recognised. Fixed the objective check in reasoning.py: it is judged per sentence with the guardrail span removed, using only the guardrail's distinctive words, and the cut never crosses "and". Replaying all 18 test proposals from the 37 traces: 0 rejected. Added regression tests (agent 19/19, evaluator 9/9).
+- Sample result: 31 PASS / 6 WARN / 0 FAIL, all agent plans, 37/37 allocations match. Total DeepSeek spend about $2.10 before the full run.
+- Started the full 500-case run (deepseek-flash, 8 workers) at about 02:45Z.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Not committed or pushed.
+
+## [2026-12-13T04:00:54Z] Completed the 500-case DeepSeek run: output.csv, evaluation.md, usage_report.md
+
+User Prompt:
+So are u running the 500? / How many tests by now? / What now? / Continue, is it done?
+
+Agent Response Summary:
+Finished the scored run. All 500 plans in output.csv come from the agent, none from the fallback. The CSV contract passes and the evaluator gives 317 PASS / 183 WARN / 0 FAIL. The warnings are review notes: 197 creative-detail notes, 55 "verify remaining arm metrics", and a few others. The final traces cost $7.12 at DeepSeek's published peak rates (2,888 calls, about $0.014 per case). Total DeepSeek spend for the session, including samples and retries, is roughly $10.
+
+Actions:
+- Pass 1 (8 workers): 498 of 500 finished, 478 by the agent and 18 fallbacks. Two crashes blocked output.csv:
+  - case_86: a connection reset mid-response. The DeepSeek adapter retried only URLError; it now also retries ConnectionError and HTTPException. A new test fakes the reset, and it also caught a name clash with a local variable called http.
+  - case_153: a malformed tool argument raised TypeError. Bad tool input now goes back to the model as a fixable error instead of crashing the case.
+- Fallback analysis, using the new submitted-text trace record: 9 of 15 were false alarms in reasoning.py, now fixed.
+  - A quote from the ad copy was rejected when the reference also had a timestamp.
+  - A quote found elsewhere in the media note was rejected; it is now a warning.
+  - "failed" in the metric name was read as a failed limit, and "meets" was not recognised.
+  - A correct single-delivery figure was rejected; "i.e." also split the sentence.
+  The rest were real DeepSeek mistakes: invented quotes, timestamps outside the segment or beyond the video, and empty plans.
+- Pass 2 retried 21 cases: 19 by the agent, 2 fallbacks (case_283 "You're glowing"; case_383 quoted ad_171's copy as ad_85's). Pass 3 retried those 2: both by the agent.
+- Files: output.csv (root), code/evaluation/evaluation.md, code/evaluation/usage_report.md, code/evaluation/scored_traces.jsonl. Earlier attempts are kept under agent_runs/.../history/.
+- Tests: agent 19/19, evaluator 9/9.
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+Not committed or pushed. Packaging and submission not started (each needs explicit approval). The key file ~/.deepseek_key should be deleted once no more runs are needed.
+
+## [2026-12-13T04:08:22Z] Readiness review and submission preparation (README, commit, code.zip, transcript script)
+
+User Prompt:
+Do u think this is ready for submission?
+(next turn) Prepare all that
+
+Agent Response Summary:
+Compared the work with SUBMISSION.md and the problem statement. output.csv, both reports and the scored traces were ready. The README reproduction notes, code.zip, agent-trace.zip and chat_transcript.zip were not. Prepared all of them. No upload or submission was made.
+
+Actions:
+- code/README.md: new section "Reproduce the submitted output.csv". It gives the command (--provider deepseek --workers 8, then evaluate), the run facts (deepseek-flash, 500/500 agent plans, 2,888 calls, $7.12, 317/183/0), how the file was assembled over three resumable runs, nondeterminism, and how comparison results are used.
+- Committed and pushed to main: 101891b (code, skills, knowledge cache briefs and findings, evaluation.md, usage_report.md). scored_traces.jsonl (16 MB) is kept out of git and ships only in code.zip. Scanned the staged diff for secrets: none found.
+- code.zip: staged code/ in submission-stage/ without __pycache__ and zipped it with "zip -r ../code.zip ." (240 files, 2.5 MB). Test from a clean folder (unzipped as code/ next to dataset/):
+  - validate passes on the submitted output.csv, and evaluate gives the same 317/183/0;
+  - an offline run works, and a live DeepSeek run of case_36 gave an agent plan ($0.007);
+  - compare_samples 270/270 and 37/37; test_evaluator OK.
+- Sessions for agent-trace: c68181f7 (checkout setup) and f540ecfa (this development session, with its subagents and tool-results folders). Scan: the DeepSeek key does not appear (only the path ~/.deepseek_key) and no other key patterns were found. The account email appears in Claude Code's attached context (2 and 10 times), not in log.txt.
+- make_chat_transcript.sh (repo root, excluded from git) stages the sessions into agent-trace/claude-code/, optionally redacts the email (REDACT_EMAIL=1), aborts if the key is found, and builds agent-trace.zip and chat_transcript.zip. A test run built both (51 MB trace zip; log.txt and agent-trace.zip at the root).
+
+Context:
+tool=Claude Code (CLI)
+model=claude-opus-5-5
+The final chat_transcript.zip must be rebuilt after this session is closed, so the session file is complete. The teammate's coding sessions are not on this machine and are not included. Upload and final submission need separate approval.
